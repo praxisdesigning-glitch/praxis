@@ -63,11 +63,47 @@ details.card>summary small{color:var(--dim);font-size:11px}
 .guide{border:1px solid var(--red);padding:14px;display:none;gap:8px}
 .guide.on{display:grid}
 .guide ol{margin:0;padding-left:20px}
+/* tabs + split view with live preview */
+.tabs{display:flex;gap:4px}
+.tabs button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--dim)}
+.tabs button[aria-pressed=true]{color:var(--black);background:var(--paper);border-color:var(--paper)}
+.split{display:block}
+.pane{display:none}
+.pvbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;border-bottom:1px solid var(--line);background:#0c0c0b}
+.pvbar select{width:auto;flex:1;min-width:140px;padding:8px;font-size:14px}
+.pvframe{flex:1;display:grid;place-items:start center;background:repeating-linear-gradient(45deg,#0b0b0a 0 6px,#090908 6px 12px);overflow:auto;min-height:0}
+.pvframe iframe{border:0;background:#070707;width:100%;height:100%;display:block}
+.pvframe.phone iframe{width:390px;max-width:100%;height:100%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+@media(min-width:1000px){
+  .split{display:grid;grid-template-columns:minmax(380px,520px) minmax(0,1fr);height:calc(100svh - 64px)}
+  .split>.wrap{overflow-y:auto;max-width:none;width:100%;padding-bottom:110px}
+  .pane{display:flex;flex-direction:column;border-left:1px solid var(--line);position:relative}
+  #bPrev{display:none}
+  body{padding-bottom:0}
+  .dock{left:0;right:auto;width:min(520px,40vw)}
+}
+.pvover{position:fixed;inset:0;z-index:20;background:var(--black);display:none;flex-direction:column}
+.pvover.on{display:flex}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sw button{border:1px solid var(--line);background:none;padding:0;cursor:pointer;text-align:left;display:grid}
+.sw button:hover{border-color:var(--paper)}
+.sw .chips{display:flex;height:44px}
+.sw .chips i{flex:1}
+.sw span{padding:6px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:10px;align-items:center}
+.rng input{accent-color:var(--red);width:100%;height:32px}
+.rng output{text-align:right;font-size:13px}
+.sample{border:1px solid var(--line);padding:14px;background:#0c0c0b;overflow:hidden;white-space:nowrap}
+.sample b{display:block;font-size:44px;line-height:.9;font-weight:900}
+.sample small{display:block;margin-top:8px;font-size:14px;white-space:normal}
+.logoprev{border:1px solid var(--line);padding:16px;display:flex;align-items:center;gap:12px;min-height:72px;background:#0c0c0b}
+.logoprev img{max-height:60px;max-width:200px}
 @media(max-width:520px){.frame{grid-template-columns:72px minmax(0,1fr)}.thumb{width:72px}h1{font-size:28px}}
 </style>
 </head>
 <body>
-<header class="top"><div><h1>Praxis Editor</h1><small id="src">Loading…</small></div><a class="btn sm" href="./" target="_blank" rel="noopener">View site ↗</a></header>
+<header class="top"><div><h1>Praxis Editor</h1><small id="src">Loading…</small></div><div class="tabs" role="group" aria-label="Editor mode"><button id="tContent" aria-pressed="true">Content</button><button id="tDesign" aria-pressed="false">Design</button></div></header>
+<div class="split">
 
 <div class="wrap">
   <div class="intro">
@@ -90,6 +126,9 @@ details.card>summary small{color:var(--dim);font-size:11px}
   </div>
   <div id="app"></div>
 </div>
+<aside class="pane" id="pane" aria-label="Live preview"></aside>
+</div>
+<div class="pvover" id="pvover" role="dialog" aria-label="Live preview"></div>
 
 <div class="dock">
   <span class="st" id="st">No changes</span>
@@ -113,7 +152,23 @@ details.card>summary small{color:var(--dim);font-size:11px}
   const slug = s => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'project';
   const RATIOS = [['16/9','Wide 16:9'],['21/9','Cinema 21:9'],['4/3','Landscape 4:3'],['3/2','Photo 3:2'],['1/1','Square 1:1'],['4/5','Portrait 4:5'],['9/16','Phone 9:16']];
   const LAYOUTS = [['spread','Magazine spreads'],['strip','Film strips'],['sheet','Contact sheet']];
-  let D = null, dirty = false, newImages = {}, imgTarget = null;
+  let D = null, dirty = false, newImages = {}, imgTarget = null, tab = 'content';
+  const DEF = {accent:'#E3341C', paper:'#ECE6DA', bg:'#070707', grain:100, titles:'fit-phone', displayFont:'Archivo', textFont:'IBM Plex Mono', titleCaps:true, titleSize:100, textSize:100, labelSize:100, spacing:100, corners:0, logoText:'PRAXIS', logoImage:'', logoHeight:22, openingWord:'Praxis', motion:'full'};
+  const PRESETS = [
+    ['Darkroom','#070707','#ECE6DA','#E3341C'],
+    ['Silver gelatin','#1B1C1E','#D9DCDF','#E3341C'],
+    ['Sepia toner','#1A120B','#EFDDBE','#C4572B'],
+    ['Cyanotype','#0F2A4A','#E9F1F7','#F28C6B'],
+    ['Fixer bath (light)','#ECE6DA','#151311','#D2361F'],
+    ['Contact print (light)','#F4F3F0','#0E0E0E','#1F4FE0']
+  ];
+  const DFONTS = {'Archivo':['Archivo:wdth,wght@62..125,800..900',900],'Anton':['Anton',400],'Bebas Neue':['Bebas+Neue',400],'Oswald':['Oswald:wght@700',700],'Big Shoulders Display':['Big+Shoulders+Display:wght@900',900],'Unbounded':['Unbounded:wght@800',800],'Syne':['Syne:wght@800',800],'Space Grotesk':['Space+Grotesk:wght@700',700],'Inter Tight':['Inter+Tight:wght@800',800],'Playfair Display':['Playfair+Display:wght@800',800],'Fraunces':['Fraunces:wght@800',800],'DM Serif Display':['DM+Serif+Display',400],'Instrument Serif':['Instrument+Serif',400]};
+  const TFONTS = {'IBM Plex Mono':'IBM+Plex+Mono:wght@400;500','JetBrains Mono':'JetBrains+Mono:wght@400;500','DM Mono':'DM+Mono:wght@400;500','Space Mono':'Space+Mono:wght@400;700','Inter':'Inter:wght@400;500','Manrope':'Manrope:wght@400;500','IBM Plex Sans':'IBM+Plex+Sans:wght@400;500','Work Sans':'Work+Sans:wght@400;500'};
+  const loaded = new Set(['Archivo','IBM Plex Mono']);
+  const loadFont = (name, spec) => { if (loaded.has(name) || !spec) return; loaded.add(name); const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family='+spec+'&display=swap'; document.head.appendChild(l); };
+  const setTab = t => { tab = t; $('tContent').setAttribute('aria-pressed', t==='content'); $('tDesign').setAttribute('aria-pressed', t==='design'); render(); app.parentElement.scrollTop = 0; scrollTo(0,0); };
+  $('tContent').onclick = () => setTab('content'); $('tDesign').onclick = () => setTab('design');
+  const savePending = () => { const m = {}; Object.keys(newImages).filter(k=>!k.includes('#')).forEach(k=>m[k]=newImages[k]); try { localStorage.setItem('praxis-pending', JSON.stringify(m)); } catch(_){} };
 
   /* ---------- load: saved draft on this phone, else the live content.json ---------- */
   async function boot(){
@@ -142,9 +197,9 @@ details.card>summary small{color:var(--dim);font-size:11px}
     queueMicrotask(()=>{ const el=$(id); if(el) el.oninput=()=>{ obj[key]=el.value.split('\n').map(s=>s.trim()).filter(Boolean); touch(); }; });
     return `<label class="f"><span>${esc(label)}</span><textarea id="${id}" rows="5">${esc((obj[key]||[]).join('\n'))}</textarea><em>${esc(hint||'One per line')}</em></label>`;
   }
-  function select(obj, key, label, options){
+  function select(obj, key, label, options, on){
     const id='f'+(++uid);
-    queueMicrotask(()=>{ const el=$(id); if(el) el.onchange=()=>{ obj[key]=el.value; touch(); }; });
+    queueMicrotask(()=>{ const el=$(id); if(el) el.onchange=()=>{ obj[key]=el.value; touch(); on?.(); }; });
     return `<label class="f"><span>${esc(label)}</span><select id="${id}">${options.map(([v,t])=>`<option value="${esc(v)}" ${obj[key]===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
   }
   const act = (fn) => { const id='a'+(++uid); queueMicrotask(()=>{ const el=$(id); if(el) el.onclick=e=>{e.preventDefault();e.stopPropagation();fn(el)}; }); return id; };
@@ -211,7 +266,90 @@ details.card>summary small{color:var(--dim);font-size:11px}
         <button class="btn" id="${act(()=>{s.socials.push({label:'',url:'https://'});touch();render();})}">+ Social link</button>`, openS.has('Contact')) +
       sec('Departments', `${D.departments.map(d=>`<div class="card"><header><strong>${esc(d.no)} · ${esc(d.short)}</strong></header>${field(d,'name','Full name')}${field(d,'short','Short name')}${d.layout!=='lab'?select(d,'layout','Project layout',LAYOUTS):''}${field(d,'intro','Introduction',{long:true})}</div>`).join('')}<em style="color:var(--dim);font-size:12px">A department with no projects is hidden on the site.</em>`, openS.has('Departments')) +
       sec('Laboratory', field(s,'labIntro','Laboratory introduction',{long:true}), openS.has('Laboratory'));
+    if (tab === 'design') app.innerHTML = designUI(openS);
+    buildPreview();
   }
+
+  /* ---------- DESIGN tab (stored in content.json as "design") ---------- */
+  function range(obj, key, label, min, max, step, unit, hint){
+    const id='f'+(++uid);
+    queueMicrotask(()=>{ const el=$(id); if(el) el.oninput=()=>{ obj[key]=+el.value; $(id+'o').textContent=el.value+unit; touch(); }; });
+    return `<label class="f"><span>${esc(label)}</span><div class="rng"><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${esc(obj[key])}"><output id="${id}o">${esc(obj[key])}${unit}</output></div>${hint?`<em>${esc(hint)}</em>`:''}</label>`;
+  }
+  function color(obj, key, label, hint){
+    const id='f'+(++uid);
+    queueMicrotask(()=>{ const el=$(id), tx=$(id+'t'); if(!el) return;
+      el.oninput=()=>{ obj[key]=el.value.toUpperCase(); tx.value=obj[key]; touch(); };
+      tx.onchange=()=>{ const v=tx.value.trim(); if(/^#?[0-9a-fA-F]{6}$/.test(v)){ obj[key]=('#'+v.replace('#','')).toUpperCase(); el.value=obj[key]; touch(); } else tx.value=obj[key]; }; });
+    return `<label class="f"><span>${esc(label)}</span><div class="row"><input type="color" id="${id}" value="${esc(obj[key])}" style="width:64px;height:44px;padding:2px;background:var(--panel);border:1px solid var(--line)"><input type="text" id="${id}t" value="${esc(obj[key])}" style="width:130px" aria-label="${esc(label)} hex code"></div>${hint?`<em>${esc(hint)}</em>`:''}</label>`;
+  }
+  function designUI(openS){
+    const ds = D.design = Object.assign({}, DEF, D.design||{});
+    const df = DFONTS[ds.displayFont]; loadFont(ds.displayFont, df?.[0]); loadFont(ds.textFont, TFONTS[ds.textFont]);
+    const T=['Theme & colour','Typography','Sizes & spacing','Layout & motion','Logo & identity'], any=T.some(t=>openS.has(t));
+    const has = t => any ? openS.has(t) : t==='Theme & colour';
+    const logoSrc = newImages[ds.logoImage] || (/^(https:\/\/|work\/)/.test(ds.logoImage||'') ? ds.logoImage : '');
+    return sec('Theme & colour', `
+        <label class="f"><span>Presets · tap to apply</span></label>
+        <div class="sw">${PRESETS.map(([n,bg,tx,ac])=>`<button id="${act(()=>{ds.bg=bg;ds.paper=tx;ds.accent=ac;touch();render();toast(n+' applied');})}"><span class="chips"><i style="background:${bg}"></i><i style="background:${tx}"></i><i style="background:${ac}"></i></span><span>${esc(n)}</span></button>`).join('')}</div>
+        ${color(ds,'bg','Background','The darkroom black. Default #070707')}
+        ${color(ds,'paper','Text & lines','The warm off-white of the type; lines and panels are mixed from it. Default #ECE6DA')}
+        ${color(ds,'accent','Accent','The signal red: labels, safelight, highlights. Default #E3341C')}
+        ${range(ds,'grain','Film grain',0,200,10,'%','100% is the original; 0% turns it off')}`, has('Theme & colour')) +
+      sec('Typography', `
+        ${select(ds,'displayFont','Display font · big titles',Object.keys(DFONTS).map(k=>[k,k]),render)}
+        <div class="sample" style="font-family:'${esc(ds.displayFont)}',sans-serif"><b style="font-weight:${df?.[1]||900};text-transform:${ds.titleCaps===false?'none':'uppercase'}">Archive Praxis</b></div>
+        ${select(ds,'textFont','Text font · body and labels',Object.keys(TFONTS).map(k=>[k,k]),render)}
+        <div class="sample" style="font-family:'${esc(ds.textFont)}',monospace"><small>With over 6 years of experience in graphic design and photography. FRAME 05A · PRX 5063</small></div>
+        <div class="chk"><label><input type="checkbox" id="${act(el=>{ds.titleCaps=el.checked;touch();render();})}" ${ds.titleCaps!==false?'checked':''}>Titles in CAPITALS</label></div>
+        <em style="color:var(--dim);font-size:12px">Only Archivo has the stretching width animation; other fonts keep a fixed width.</em>`, has('Typography')) +
+      sec('Sizes & spacing', `
+        ${range(ds,'titleSize','Title size',50,150,5,'%','All big display type: room titles, project titles, the darkroom print')}
+        ${range(ds,'textSize','Text size',80,140,5,'%','Paragraphs, introductions, contact details')}
+        ${range(ds,'labelSize','Label size',80,150,5,'%','The small technical labels and edge codes')}
+        ${range(ds,'spacing','Side margins',50,200,10,'%','Space between content and the screen edges')}
+        ${range(ds,'corners','Corner rounding',0,32,2,'px','0 keeps frames and buttons sharp like prints')}`, has('Sizes & spacing')) +
+      sec('Layout & motion', `
+        ${select(ds,'titles','Big titles on screen',[['fit-phone','Fit on phones, cropped on computers'],['fit','Always fit the screen'],['crop','Always cropped past the edges']])}
+        ${select(ds,'motion','Motion',[['full','Full: developing titles, moving grain, transitions'],['calm','Calm: no animation']])}`, has('Layout & motion')) +
+      sec('Logo & identity', `
+        ${field(ds,'logoText','Wordmark text',{hint:'Shown top left when there is no logo image, and in the closing credits'})}
+        <label class="f"><span>Logo image (optional)</span></label>
+        <div class="logoprev">${logoSrc?`<img src="${esc(logoSrc)}" alt="">`:`<span style="font:900 24px var(--disp);letter-spacing:.02em">${esc(ds.logoText||'PRAXIS')}</span>`}</div>
+        <div class="row"><button class="btn sm" id="${act(()=>{imgTarget={set:n=>{ds.logoImage=n;}};$('pickImg').click();})}">${ds.logoImage?'Change logo':'Upload logo'}</button>${ds.logoImage?`<button class="btn sm" id="${act(()=>{ds.logoImage='';touch();render();})}">Use wordmark instead</button>`:''}</div>
+        <em style="color:var(--dim);font-size:12px">PNG or SVG with a transparent background works best, in the text colour. It also becomes the browser tab icon.</em>
+        ${newImages[ds.logoImage]?'<span class="note">New logo: upload it to the work folder on GitHub</span>':''}
+        ${range(ds,'logoHeight','Logo height',12,60,1,'px')}
+        ${field(ds,'openingWord','Darkroom opening word',{hint:'The giant word that develops on the first screen'})}`, has('Logo & identity')) +
+      `<div style="padding:20px 0"><button class="btn red" id="${act(el=>{ if(!el.dataset.arm){el.dataset.arm=1;el.textContent='Tap again to reset all design settings';return;} D.design=Object.assign({},DEF); touch(); render(); toast('Design reset to the original'); })}">Reset design to original</button></div>`;
+  }
+
+  /* ---------- live preview ---------- */
+  let pvRoom = 'archive', pvPhone = false;
+  function pvHTML(where){
+    const rooms = [['darkroom','Darkroom'],['archive','Archive'],['lab','Laboratory'],['practice','Practice'],['contact','Contact']]
+      .concat(D.departments.filter(d=>d.id!=='lab').map(d=>['dept-'+d.id,'Dept · '+d.short]))
+      .concat(D.projects.map(p=>['p-'+p.id,'Project · '+p.title]));
+    return `<div class="pvbar"><select id="pvSel${where}" aria-label="Room to preview">${rooms.map(([v,t])=>`<option value="${esc(v)}" ${v===pvRoom?'selected':''}>${esc(t)}</option>`).join('')}</select>
+      ${where==='P'?`<button class="btn sm" id="pvW${where}">${pvPhone?'Full width':'Phone width'}</button>`:''}
+      <button class="btn sm" id="pvR${where}">Reload</button>
+      <a class="btn sm" href="./?preview#${esc(pvRoom)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center">New tab ↗</a>
+      ${where==='O'?`<button class="btn sm pri" id="pvX">Back to editing</button>`:''}</div>
+      <div class="pvframe ${pvPhone&&where==='P'?'phone':''}"><iframe id="pvI${where}" title="Live preview of your site" src="./?preview#${esc(pvRoom)}"></iframe></div>`;
+  }
+  function wirePv(where){
+    const sel=$('pvSel'+where); if(!sel) return;
+    sel.onchange=()=>{ pvRoom=sel.value; const f=$('pvI'+where); f.src='./?preview#'+pvRoom; };
+    $('pvR'+where).onclick=()=>{ save(); savePending(); $('pvI'+where).contentWindow.location.reload(); };
+    if($('pvW'+where)) $('pvW'+where).onclick=()=>{ pvPhone=!pvPhone; buildPreview(true); };
+    if($('pvX')) $('pvX').onclick=()=>{ $('pvover').classList.remove('on'); $('pvover').innerHTML=''; };
+  }
+  function buildPreview(force){
+    const pane=$('pane'); if (!pane || getComputedStyle(pane).display==='none') return;
+    if (!force && pane.dataset.built) return;
+    pane.innerHTML = pvHTML('P'); pane.dataset.built = 1; wirePv('P');
+  }
+  addEventListener('resize', ()=>buildPreview());
 
   function renumber(){ D.projects.forEach((p,i)=>p.code=String(i+1).padStart(2,'0')); }
   function addProject(){
@@ -225,8 +363,9 @@ details.card>summary small{color:var(--dim);font-size:11px}
   $('pickImg').onchange = () => {
     const file = $('pickImg').files[0]; $('pickImg').value=''; if (!file || !imgTarget) return;
     const name = 'work/' + file.name;
-    imgTarget.f.src = name; newImages[name] = URL.createObjectURL(file); newImages[name+'#file'] = file.name;
-    touch(); render();
+    if (imgTarget.set) imgTarget.set(name); else imgTarget.f.src = name;
+    newImages[name] = URL.createObjectURL(file); newImages[name+'#file'] = file.name;
+    savePending(); touch(); render();
     toast(`Image set. Upload ${file.name} to the work folder on GitHub.`);
   };
 
@@ -240,7 +379,7 @@ details.card>summary small{color:var(--dim);font-size:11px}
     $('guide').classList.add('on'); $('guide').scrollIntoView({behavior:'smooth'});
     dirty = false; status(); st.textContent = 'Saved to Downloads · now upload it to GitHub';
   };
-  $('bPrev').onclick = () => { save(); window.open('./?preview#archive','_blank'); };
+  $('bPrev').onclick = () => { save(); savePending(); const o=$('pvover'); o.innerHTML = pvHTML('O'); o.classList.add('on'); wirePv('O'); };
   $('bMore').onclick = () => {
     const box = document.createElement('div');
     box.className='card'; box.style.cssText='position:fixed;left:16px;right:16px;bottom:84px;z-index:8;max-width:500px;margin:auto';
