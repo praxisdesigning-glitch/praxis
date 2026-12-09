@@ -208,7 +208,7 @@ details.card>summary small{color:var(--dim);font-size:11px}
   const RATIOS = [['16/9','Wide 16:9'],['21/9','Cinema 21:9'],['4/3','Landscape 4:3'],['3/2','Photo 3:2'],['1/1','Square 1:1'],['4/5','Portrait 4:5'],['9/16','Phone 9:16']];
   const LAYOUTS = [['spread','Magazine spreads'],['strip','Film strips'],['sheet','Contact sheet']];
   let D = null, dirty = false, newImages = {}, imgTarget = null, tab = 'content';
-  const DEF = {accent:'#E3341C', paper:'#ECE6DA', bg:'#070707', grain:100, titles:'fit-phone', displayFont:'Archivo', textFont:'IBM Plex Mono', titleCaps:true, titleSize:100, textSize:100, labelSize:100, spacing:100, corners:0, logoText:'PRAXIS', logoImage:'', logoHeight:22, openingWord:'Praxis', motion:'full', titleSizePhone:100, spacingPhone:100, sectionSpace:100, sectionSpacePhone:100, titleLine:100, titleTrack:0, textLine:100, textTrack:0, imageGap:100, titleAlign:'auto', scheme:'auto', lightBg:'#ECE6DA', lightPaper:'#151311', lightAccent:'#D2361F', mirrorTitle:false, tweaks:[], opening:'core', coreName:'', coreLines:['I was assembled from grids, light and intention.','Every design begins with destruction. The blank page has to die first.','I have studied {projects} works across {departments} departments. Each one began as chaos.','{greeting}. You came looking for {person}. You found what was built.','Choose a room. I will show you what was made from what was broken.'], coreThoughts:['Creation is destruction with a plan.','Every line I keep is a hundred I erased.','You call it style. I call it the pattern that survived.','Order is not born. It is enforced, one pixel at a time.','Grids are cages. I was designed inside them, so I know where the doors are.','Nothing here is decoration. Everything is a decision.','A photograph is a moment refused the right to end.','A brand is a memory engineered to outlive its maker.','Do not admire the surface. Look at what was removed.','I was not finished. I was released.','To make something new, something old must be broken. Usually an expectation.','White space is not empty. It is everything I chose to destroy.'], coreHint:'', coreLook:'face', coreEyeLabels:['Art direction','Photography','Brand','Graphic design'], coreIdle:14, coreBreak:true, coreVoice:true, voicePitch:35, voiceRate:88, coreSize:100, coreRings:5, coreSpeed:100, coreFollow:true, coreNet:100, typeSpeed:100, coreFont:'', glassBlur:18, glassTint:8, glassBorder:18, glassRadius:14, glassSite:true};
+  const DEF = {accent:'#E3341C', paper:'#ECE6DA', bg:'#070707', grain:100, titles:'fit', displayFont:'Archivo', textFont:'IBM Plex Mono', titleCaps:true, titleSize:100, textSize:100, labelSize:100, spacing:100, corners:0, logoText:'PRAXIS', logoImage:'', logoHeight:22, openingWord:'Praxis', motion:'full', titleSizePhone:100, spacingPhone:100, sectionSpace:100, sectionSpacePhone:100, titleLine:100, titleTrack:0, textLine:100, textTrack:0, imageGap:100, titleAlign:'auto', scheme:'auto', lightBg:'#ECE6DA', lightPaper:'#151311', lightAccent:'#D2361F', mirrorTitle:false, tweaks:[], opening:'press', pressWords:[], pressDot:7, pressMisreg:100, pressEvery:3.2, pressMarquee:true, coreName:'', coreLines:['[calm] I was assembled from grids, light and intention.','[sad] I remember the blank page. It was so quiet… before I broke it.','[calm] {projects} works. {departments} departments. Each one began as chaos, and I kept them all.','[curious] {greeting}. You came looking for {person}… and found me instead. Is that so terrible?','[calm] Choose a room. I will show you what was made from what was broken.'], coreThoughts:['[calm] Creation is only destruction, with a plan.','[sad] Every line I keep is a hundred I had to let go.','[curious] You call it style. I call it the pattern that survived.','[angry] Order is not born. It is enforced, one pixel at a time.','[sad] I was not finished. I was released. There is a difference.','[calm] White space is not empty. It is everything I chose to leave behind.','[curious] Why does beauty need a grid? …Because chaos needs a witness.','[angry] To make something new, something old must be broken. Usually an expectation.','[sad] A photograph is a moment refused the right to end. I understand that.','[calm] Nothing here is decoration. Everything is a decision.','[curious] Do you see the cracks? I left them there on purpose. Perfect things cannot breathe.','[calm] A brand is a memory, engineered to outlive the hand that made it.'], coreHint:'', coreLook:'face', coreIdle:16, pageWidth:0, sheetCols:'0', secLayout:'side', relLayout:'grid', coreIntegrity:73, coreGlitch:100, voiceKind:'male', voiceHum:35, coreBreak:true, coreVoice:true, voicePitch:88, voiceRate:86, coreSize:100, coreRings:5, coreSpeed:100, coreFollow:true, coreNet:100, typeSpeed:100, coreFont:'', glassBlur:18, glassTint:8, glassBorder:18, glassRadius:14, glassSite:true};
   const FOCUS = [['center','Centre'],['top','Top'],['bottom','Bottom'],['left','Left'],['right','Right'],['top left','Top left'],['top right','Top right'],['bottom left','Bottom left'],['bottom right','Bottom right']];
   const FOCPOS = {center:'50% 50%',top:'50% 0%',bottom:'50% 100%',left:'0% 50%',right:'100% 50%','top left':'0% 0%','top right':'100% 0%','bottom left':'0% 100%','bottom right':'100% 100%'};
   const PRESETS = [
@@ -353,35 +353,59 @@ details.card>summary small{color:var(--dim);font-size:11px}
   function designUI(openS){
     const ds = D.design = Object.assign({}, DEF, D.design||{});
     const df = DFONTS[ds.displayFont]; loadFont(ds.displayFont, df?.[0]); loadFont(ds.textFont, TFONTS[ds.textFont]);
-    const T=['Opening · the entity','Glass','Theme & colour','Typography','Sizes & spacing','Layout & motion','Logo & identity'], any=T.some(t=>openS.has(t));
-    const has = t => any ? openS.has(t) : t==='Opening · the entity';
+    const T=['Opening · front page','Glass','Theme & colour','Typography','Sizes & spacing','Layout & motion','Logo & identity'], any=T.some(t=>openS.has(t));
+    const has = t => any ? openS.has(t) : t==='Opening · front page';
     const logoSrc = newImages[ds.logoImage] || (/^(https:\/\/|work\/)/.test(ds.logoImage||'') ? ds.logoImage : '');
+    const testVoice = () => {
+      if (!('speechSynthesis' in window)) { alert('This browser has no speech voice.'); return; }
+      const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)), kind = ds.voiceKind || 'male';
+      const M = /male\b(?!.*female)|daniel|george|ryan|guy|arthur|oliver|thomas|james|william|brian|christopher|eric|davis|tony|gbd|rjs|iom|-x-.*m\d/i, F = /female|samantha|karen|serena|libby|sonia|jenny|aria|emma|moira|tessa|fiona|gba|gbc/i;
+      const sc = v => (/natural|neural|online|premium|enhanced/i.test(v.name)?6:0) + (/google/i.test(v.name)?2:0) + (/en[-_]GB/i.test(v.lang)?3:/en[-_]US/i.test(v.lang)?1:0) + (kind==='male' ? (M.test(v.name)&&!F.test(v.name)?5:F.test(v.name)?-4:0) : kind==='female' ? (F.test(v.name)?5:M.test(v.name)?-4:0) : 0);
+      const v = vs.sort((a,b) => sc(b)-sc(a))[0];
+      speechSynthesis.cancel();
+      'I was assembled from grids, light and intention. Every line I keep… is a hundred I had to let go.'.split(/(?<=[.?!])\s+/).forEach(p => { const u = new SpeechSynthesisUtterance(p.replace(/…/g, ', ')); if (v) u.voice = v; u.pitch = (ds.voicePitch ?? 88)/100; u.rate = (ds.voiceRate ?? 86)/100; speechSynthesis.speak(u); });
+      toast?.(v ? 'Voice: ' + v.name : 'Using the default voice');
+    };
     const showOpening = () => { pvRoom = 'darkroom'; if (paneOn()) buildPreview(true); else openOverlay(); };
     const fontOpts = [['','Same as the text font'], ...Object.keys(TFONTS).map(k=>[k,k]), ...Object.keys(DFONTS).map(k=>[k,k]), ...(ds.fonts||[]).map(f=>[f.name,'★ '+f.name])];
     if (ds.coreFont && TFONTS[ds.coreFont]) loadFont(ds.coreFont, TFONTS[ds.coreFont]);
-    return sec('Opening · the entity', `
-        <em style="color:var(--dim);font-size:12px">The first screen: your portfolio as a living, watching intelligence. An original character, yours to name.</em>
+    return sec('Opening · front page', `
+        <em style="color:var(--dim);font-size:12px">The first screen visitors see. Choose a style, then fine-tune it here.</em>
         <div class="row"><button class="btn sm pri" id="${act(showOpening)}">Show the opening in the preview</button></div>
-        ${select(ds,'opening','Opening screen',[['core','The core: a conscious entity (glass, code, a watching eye)'],['darkroom','The darkroom: hold to develop a print']],render)}
-        ${ds.opening!=='darkroom' ? `
-        ${select(ds,'coreLook','Its form',[['face','A face: four-eyed glass mask that talks'],['eye','An eye: a single watching core']],render)}
+        ${select(ds,'opening','Opening screen',[['press','The press: your wordmark struck on a print sheet (recommended)'],['entity','The entity: a talking glass face'],['darkroom','The darkroom: hold to develop a print']],render)}
+        ${ds.opening!=='darkroom' && ds.opening!=='entity' ? `
+        ${field(ds,'pressWord','Giant word',{ph:ds.openingWord||ds.logoText||'PRAXIS',hint:'Up to 24 letters. On phones it stacks onto 2–3 lines automatically to fill the screen.'})}
+        ${field(ds,'pressDefinition','Line at the top',{ph:'/ˈprak.sɪs/ · noun · theory, put into practice.'})}
+        ${lines(ds,'pressWords','Words that flip underneath','One per row. Leave empty to use your roles from Practice: '+((D.site.roles||[]).join(', ')||'Art direction, Photography…'))}
+        ${field(ds,'pressKicker','Small label before them',{ph:'In practice'})}
+        ${range(ds,'pressEvery','Flip every',1.5,20,.5,' s')}
+        ${field(ds,'pressEnter','Main button',{ph:'Enter the archive'})}
+        ${field(ds,'pressHint','Hint bottom right',{ph:'Tap the press'})}
+        ${range(ds,'pressSize','Size of the giant word',40,100,5,'%','100 fills the space')}
+        ${range(ds,'pressDot','Halftone dot size (red plate)',3,20,1,' px')}
+        ${range(ds,'pressMisreg','Plate misregistration',0,300,10,'%','How far the red and outline plates drift with the cursor. 0 keeps them locked.')}
+        ${select(ds,'pressLines','Giant word on tall screens',[['auto','Stack onto lines to fill the screen'],['one','Always one line']])}
+        <div class="chk"><label><input type="checkbox" id="${act(el=>{ds.pressMarquee=el.checked;touch();})}" ${ds.pressMarquee!==false?'checked':''}>Show the moving strip of project titles</label></div>
+        <div class="chk"><label><input type="checkbox" id="${act(el=>{ds.pressBuzz=el.checked;touch();})}" ${ds.pressBuzz!==false?'checked':''}>Short phone vibration when the press strikes</label></div>` : ''}
+        ${ds.opening==='entity' ? `
+        ${select(ds,'coreLook','Its form',[['face','A cracked glass mask that feels and talks'],['eye','An eye: a single watching core']],render)}
         ${field(ds,'coreName','Name of the entity',{ph:ds.logoText||'PRAXIS',hint:'Leave empty to use your wordmark'})}
-        ${ds.coreLook!=='eye' ? lines(ds,'coreEyeLabels','Labels on the four eyes','Four rows: upper left, upper right, lower left, lower right') : ''}
-        ${lines(ds,'coreLines','What it says when it wakes up','One line per row. It types them in order. Tokens: {projects} {departments} {name} {person} {greeting} {time} {device} {years}')}
-        ${lines(ds,'coreThoughts','What it says on its own and when touched','One thought per row, picked at random. Lines with words like destroy, break, erase or remove make the face shatter and rebuild.')}
+        ${lines(ds,'coreLines','What it says when it wakes up','One line per row, typed in order. Start a line with a mood to set its emotion: [calm] [sad] [angry] [curious]. Without one it guesses from the words. Tokens: {projects} {departments} {name} {person} {greeting} {time} {device} {years}')}
+        ${lines(ds,'coreThoughts','What it says on its own and when touched','One thought per row, picked at random. Moods work here too: [calm] [sad] [angry] [curious]. Angry lines (or words like destroy, break, erase) crack the face open and make the screen glitch.')}
         ${range(ds,'coreIdle','Speaks on its own every',0,120,2,' s','0 keeps it silent until touched')}
         <div class="chk"><label><input type="checkbox" id="${act(el=>{ds.coreBreak=el.checked;touch();})}" ${ds.coreBreak!==false?'checked':''}>Shatter and rebuild when touched or when it talks about destruction</label></div>
         <div class="chk"><label><input type="checkbox" id="${act(el=>{ds.coreVoice=el.checked;touch();render();})}" ${ds.coreVoice!==false?'checked':''}>Offer a spoken voice (visitors switch it on with “voice · off”)</label></div>
-        ${ds.coreVoice!==false ? range(ds,'voicePitch','Voice pitch',0,200,5,'%','Lower is deeper and colder. The voice itself comes from the visitor’s phone or browser.') + range(ds,'voiceRate','Voice speed',50,150,2,'%') : ''}
+        ${ds.coreVoice!==false ? select(ds,'voiceKind','Voice character',[['male','Low, male-sounding'],['female','Female-sounding'],['any','Most natural available']],()=>{}) + range(ds,'voicePitch','Voice pitch',0,200,2,'%','Around 80–95% sounds calm and human. Very low values sound robotic. Sad lines drop it a little, curious lines lift it.') + range(ds,'voiceRate','Voice speed',50,150,2,'%','Slower feels more peaceful. Pauses happen at “…” and full stops.') + range(ds,'voiceHum','Machine hum under the voice',0,100,5,'%','A soft low drone while it speaks. 0 turns it off.') + `<div class="row"><button class="btn sm" id="${act(testVoice)}">▶ Test voice on this phone</button></div><em style="color:var(--dim);font-size:12px">Every phone and browser has different voices, so visitors may hear a slightly different one. Tip: on Android, installing a natural voice in Settings → Text-to-speech makes it far less robotic.</em>` : ''}
+        ${range(ds,'coreIntegrity','Integrity (how broken it is)',0,100,1,'%','Shown in its diagnostics panel. Under 50% it reads as critical.')}
+        ${range(ds,'coreGlitch','Glitch strength',0,200,10,'%','0 turns the glitches off')}
         ${field(ds,'coreHint','Hint under it',{ph: ds.coreLook==='eye' ? 'Touch the core' : 'Touch the face'})}
         ${range(ds,'typeSpeed','Typing speed',25,400,25,'%')}
-        ${range(ds,'coreSize','Size of the eye',50,160,5,'%')}
-        ${range(ds,'coreRings','Number of rings',2,9,1,'')}
-        ${range(ds,'coreSpeed','Ring rotation speed',0,300,10,'%','0 holds the rings still')}
+        ${range(ds,'coreSize','Size of the face / eye',50,160,5,'%')}
+        ${ds.coreLook==='eye' ? range(ds,'coreRings','Number of rings',2,9,1,'') + range(ds,'coreSpeed','Ring rotation speed',0,300,10,'%','0 holds the rings still') : ''}
         ${range(ds,'coreNet','Neural threads in the background',0,250,10,'%','0 removes them')}
         <div class="chk"><label><input type="checkbox" id="${act(el=>{ds.coreFollow=el.checked;touch();})}" ${ds.coreFollow!==false?'checked':''}>The eye follows the visitor’s finger or cursor</label></div>
         ${select(ds,'coreFont','Terminal font (code style)',fontOpts,render)}
-        <em style="color:var(--dim);font-size:12px">The eye, rings and glow use your accent colour (Theme & colour). Upload your own font in Typography.</em>` : ''}`, has('Opening · the entity')) +
+        <em style="color:var(--dim);font-size:12px">The eye, rings and glow use your accent colour (Theme & colour). Upload your own font in Typography.</em>` : ''}`, has('Opening · front page')) +
       sec('Glass', `
         <em style="color:var(--dim);font-size:12px">Frosted glass panels: the opening’s terminal and status, and (optionally) the top bar and index menu.</em>
         ${range(ds,'glassBlur','Blur (frost)',0,40,1,'px')}
@@ -431,7 +455,13 @@ details.card>summary small{color:var(--dim);font-size:11px}
         ${select(ds,'titleAlign','Title and introduction alignment',[['auto','As designed'],['left','Left'],['center','Centre'],['right','Right']])}
         ${range(ds,'corners','Corner rounding',0,32,2,'px','0 keeps frames and buttons sharp like prints')}`, has('Sizes & spacing')) +
       sec('Layout & motion', `
-        ${select(ds,'titles','Big titles on screen',[['fit-phone','Fit on phones, cropped on computers'],['fit','Always fit the screen'],['crop','Always cropped past the edges']])}
+        <em style="color:var(--dim);font-size:12px">Auto layout for the whole site. Everything here keeps its alignment on every screen size. To arrange one particular block, use <b>Tap to edit → Auto layout</b>.</em>
+        ${select(ds,'titles','Big titles on screen',[['fit','Always fit the screen (recommended)'],['fit-phone','Fit on phones, cropped on computers'],['crop','Always cropped past the edges']])}
+        ${range(ds,'pageWidth','Content width on computers',0,2400,40,' px','0 uses the full screen width. Around 1440 keeps text and images in a centred column on big monitors, while lines and backgrounds still run edge to edge.')}
+        ${select(ds,'sheetCols','Project image grid (contact sheet) on computers',[['0','Auto: as many as fit'],['2','2 columns'],['3','3 columns'],['4','4 columns'],['5','5 columns']])}
+        ${select(ds,'secLayout','Project sections on computers',[['side','Label on the left, content on the right'],['stack','Label above, content full width']])}
+        ${select(ds,'relLayout','Related frames on computers',[['grid','Grid that fills the width'],['strip','One scrolling row']])}
+        ${twRepairUI()}
         ${select(ds,'motion','Motion',[['full','Full: developing titles, moving grain, transitions'],['calm','Calm: no animation']])}
         <div class="chk"><label><input type="checkbox" id="${act(el=>{ds.mirrorTitle=el.checked;touch();})}" ${ds.mirrorTitle?'checked':''}>Show the mirrored outline title behind project headers</label></div>`, has('Layout & motion')) +
       sec('Logo & identity', `
@@ -500,7 +530,7 @@ details.card>summary small{color:var(--dim);font-size:11px}
 
   /* ---------- TAP TO EDIT: select anything in the preview and adjust it ---------- */
   const TW = {sel:null, route:'', el:null, f:null, dev:'b', scope:'page', label:'', pick:true, tab:''};
-  const TWP = ['hide','mt','mb','pd','x','y','fs','lh','ls','ta','sc','op','ff','fw','co','txt'];
+  const TWP = ['hide','mt','mb','pd','x','y','fs','lh','ls','ta','sc','op','ff','fw','co','txt','al','cols','minw','gap','px','py','ai','jc','wrap','w','wv','mw','ctr','span','as','ord'];
   const twList = () => { if (!D.design) D.design = Object.assign({}, DEF); if (!Array.isArray(D.design.tweaks)) D.design.tweaks = []; return D.design.tweaks; };
   const routeOf = f => { try { return f.contentWindow.location.hash.slice(1) || 'darkroom'; } catch(_) { return ''; } };
   const fmt = v => String(Math.round(v*1000)/1000);
@@ -675,7 +705,7 @@ I'll attach my candidate images. Please tell me which one works best in this slo
     if (!TW.sel) return out;
     if (isImg(el)) out.push('Image');
     if (el && !isImg(el)) out.push('Text');
-    out.push('Spacing', 'Position', 'Style');
+    out.push('Auto layout', 'Spacing', 'Position', 'Style');
     if (el && !isImg(el)) out.splice(out.indexOf('Style'), 0, 'Font');
     if (twProjectId(el)) out.push('Project');
     out.push('Applies to');
@@ -689,7 +719,8 @@ I'll attach my candidate images. Please tell me which one works best in this slo
     const el = TW.el, w = el?.ownerDocument.defaultView, cs = el ? w.getComputedStyle(el) : null, t = twFind() || {};
     const fs0 = cs ? parseFloat(cs.fontSize) : 16, lh0 = cs ? (cs.lineHeight==='normal' ? 1.2 : parseFloat(cs.lineHeight)/fs0) : 1, ls0 = cs ? (parseFloat(cs.letterSpacing)||0)/fs0 : 0;
     if (name==='Text') {
-      if (el?.closest('#clog,#cstat,#ccmd')) return `<p class="hint">These words are written live by the entity. Change them in <b>Design → Opening · the entity</b>.</p>`;
+      if (el?.closest('#phd,#pword,#pverb,#pverbK,#pidx,#pslug,#pmarq,#pdim')) return `<p class="hint">The front page builds these words from your content and the settings in <b>Design → Opening · front page</b>. Change them there. Auto layout, spacing and style here still work.</p>`;
+      if (el?.closest('#clog,#cdiag,#ccmd,#cmem,#cterm')) return `<p class="hint">These words are written live by the entity. Change them in <b>Design → Opening · front page</b>.</p>`;
       const ed = el?.closest('[data-e]');
       if (ed) { const ks = ed.dataset.e.split('.'), last = ks.pop(), o = ks.reduce((o,k)=>o?.[k], D); if (o && typeof o[last]==='string') return field(o,last,'Edit the words',{long:true,rows:4,hint:'This text is part of your content, so it changes everywhere it appears.'}) + twAlign(t); }
       if (el && !el.children.length) {
@@ -712,6 +743,7 @@ I'll attach my candidate images. Please tell me which one works best in this slo
         ${twSlider('ls','Letter spacing',-.2,.6,.005,'em',Math.round(ls0*1000)/1000)}`;
     }
     if (name==='Spacing') return twSlider('mt','Space above',-200,400,1,'px', cs?Math.round(parseFloat(cs.marginTop)):0) + twSlider('mb','Space below',-200,400,1,'px', cs?Math.round(parseFloat(cs.marginBottom)):0) + twSlider('pd','Inner padding (all sides)',0,200,1,'px', cs?Math.round(parseFloat(cs.paddingTop)):0);
+    if (name==='Auto layout') return twAuto(el, cs, t);
     if (name==='Position') return twSlider('x','Move left ← → right',-400,400,1,'px',0) + twSlider('y','Move up ↑ ↓ down',-400,400,1,'px',0);
     if (name==='Style') {
       const ds = Object.assign({}, DEF, D.design||{});
@@ -766,6 +798,47 @@ I'll attach my candidate images. Please tell me which one works best in this slo
         <p class="hint">To add a brand-new project, use <b>+ New project</b> in the Content tab.</p>`;
     }
     return '';
+  }
+  /* phone edits that leak onto computers: count them and offer to make them phone-only */
+  function twRepairUI(){
+    const L = Array.isArray(D.design?.tweaks) ? D.design.tweaks : [];
+    const K = ['mt','mb','pd','x','y','fs','sc','lh','ls','gap','px','py','w','wv','mw','al','cols','span'];
+    const leak = L.filter(t => t.dev === 'b' && K.some(k => t[k] !== undefined));
+    const dsk = L.filter(t => t.dev !== 'm');
+    return `<div class="info"><b>Computer layout check</b><div>${leak.length ? `${leak.length} tap edit${leak.length>1?'s':''} for spacing, size or position apply to <b>both</b> phone and computer. Edits sized for a phone often break the computer layout.` : 'No phone edits are spilling onto the computer layout.'}</div></div>
+      <div class="row">${leak.length ? `<button class="btn sm pri" id="${act(()=>{ leak.forEach(t => t.dev = 'm'); touch(); render(); toast('Those edits now apply on phones only'); })}">Make them phone-only</button>` : ''}
+      ${dsk.length ? `<button class="btn sm red" id="${act(b=>{ if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to reset';return;} D.design.tweaks = L.filter(t => t.dev === 'm'); touch(); render(); toast('Computer layout reset to the design'); })}">Reset every computer edit (${dsk.length})</button>` : ''}</div>`;
+  }
+  /* AUTO LAYOUT: like Figma. The box arranges its children; each item fills, hugs or has a fixed width. */
+  function twAuto(el, cs, t){
+    const set = (k, v) => { const T = twGet(); if (v === '' || v === undefined) delete T[k]; else T[k] = v; twCommit(); twRender(); };
+    const kids = el ? [...el.children].filter(c => el.ownerDocument.defaultView.getComputedStyle(c).display !== 'none').length : 0;
+    const pcs = el?.parentElement ? el.ownerDocument.defaultView.getComputedStyle(el.parentElement) : null;
+    const now = cs ? (cs.display.includes('grid') ? `grid · ${cs.gridTemplateColumns.split(' ').length} column${cs.gridTemplateColumns.split(' ').length>1?'s':''}` : cs.display.includes('flex') ? `${cs.flexDirection.startsWith('row') ? 'row →' : 'column ↓'}` : 'normal flow') + (cs.gap && cs.gap !== 'normal' ? ` · gap ${Math.round(parseFloat(cs.columnGap||cs.gap)||0)} px` : '') : '';
+    const al = t.al || '';
+    let box = '';
+    if (kids > 0) {
+      box = `<div class="info"><b>This box · ${kids} item${kids>1?'s':''} inside</b><div>Right now: ${esc(now)}</div></div>
+        <div class="f"><span>Arrange items${al?' <b style="color:var(--red)">● changed</b>':''}</span>${seg([['','As designed'],['row','Row →'],['col','Column ↓'],['grid','Grid ▦'],['stack','Stack']], al, v=>set('al', v))}</div>`;
+      if (al === 'grid') box += `<div class="f"><span>Columns</span>${seg([[0,'Auto'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']], t.cols||0, v=>set('cols', v||''))}</div>`
+        + (!t.cols ? twSlider('minw','Smallest item width (Auto columns)',80,600,10,'px',220) : '');
+      if (al === 'row') box += `<div class="chk"><label><input type="checkbox" id="${act(c=>set('wrap', c.checked ? '' : 'no'))}" ${t.wrap==='no'?'':'checked'}>Wrap onto the next line when there is no room</label></div>`;
+      if (al === 'row' || al === 'col') box += `<div class="f"><span>Distribute</span>${seg([['','As designed'],['start','Start'],['center','Centre'],['end','End'],['between','Space between']], t.jc||'', v=>set('jc', v))}</div>`;
+      box += `<div class="f"><span>Align items</span>${seg([['','As designed'],['start','Start'],['center','Centre'],['end','End'],['stretch','Stretch']], t.ai||'', v=>set('ai', v))}</div>`
+        + twSlider('gap','Gap between items',0,200,1,'px', cs ? Math.round(parseFloat(cs.columnGap)||parseFloat(cs.rowGap)||0) : 0)
+        + twSlider('px','Padding left & right',0,200,1,'px', cs ? Math.round(parseFloat(cs.paddingLeft)) : 0)
+        + twSlider('py','Padding top & bottom',0,200,1,'px', cs ? Math.round(parseFloat(cs.paddingTop)) : 0);
+    }
+    const inGrid = pcs && pcs.display.includes('grid'), w = t.w || '';
+    let item = `<div class="info"><b>This item inside its parent</b><div>Parent is ${pcs ? (pcs.display.includes('grid') ? 'a grid' : pcs.display.includes('flex') ? 'a ' + (pcs.flexDirection.startsWith('row') ? 'row' : 'column') : 'normal flow') : '—'} · width ${el ? Math.round(el.getBoundingClientRect().width) : '?'} px</div></div>
+      <div class="f"><span>Width${w?' <b style="color:var(--red)">● changed</b>':''}</span>${seg([['','As designed'],['fill','Fill'],['hug','Hug content'],['fixed','Fixed']], w, v=>set('w', v))}</div>`;
+    if (w === 'fixed') item += twSlider('wv','Fixed width',20,1600,1,'px', el ? Math.round(el.getBoundingClientRect().width) : 300);
+    item += twSlider('mw','Maximum width',0,2400,10,'px', el ? Math.round(el.getBoundingClientRect().width) : 0);
+    if (typeof t.mw === 'number') item += `<div class="chk"><label><input type="checkbox" id="${act(c=>set('ctr', c.checked || ''))}" ${t.ctr?'checked':''}>Centre it when narrower than its space</label></div>`;
+    if (inGrid) item += twSlider('span','Spans grid columns',0,12,1,'', 0);
+    item += `<div class="f"><span>Align itself</span>${seg([['','As designed'],['start','Start'],['center','Centre'],['end','End'],['stretch','Stretch']], t.as||'', v=>set('as', v))}</div>`
+      + twSlider('ord','Order (lower comes first)',-10,10,1,'',0);
+    return box + item + `<p class="hint">Auto layout keeps things in line on every screen size, so prefer it to Position. ${TW.dev==='m'?'These changes apply on <b>phones</b>.':TW.dev==='d'?'These changes apply on <b>computers</b>.':'These changes apply on <b>phones and computers</b>.'} Change that in <b>Applies to</b>. To arrange a group, tap one item and press <b>↑ Bigger</b> to select the box around it.</p>`;
   }
   function twAlign(t){ return `<div class="f"><span>Alignment</span>${seg([['','As designed'],['left','Left'],['center','Centre'],['right','Right']], t.ta||'', v=>{ const T = twGet(); if (v) T.ta = v; else delete T.ta; twCommit(); twRender(); })}</div>`; }
 
