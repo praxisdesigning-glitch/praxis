@@ -160,6 +160,11 @@
           "label": "Screen",
           "ratio": "9/16",
           "src": ""
+        },
+        {
+          "label": "Screen",
+          "ratio": "9/16",
+          "src": ""
         }
       ]
     },
@@ -588,6 +593,76 @@
         "dev": "m",
         "label": "Title · “THE COLLECTION”",
         "y": 393
+      },
+      {
+        "sel": "#v-archive > div:nth-child(3) > a:nth-child(1) > figure:nth-child(1) > img:nth-child(1)",
+        "route": "archive",
+        "scope": "page",
+        "dev": "m",
+        "label": "Image",
+        "mb": -23
+      },
+      {
+        "sel": "#room",
+        "route": "darkroom",
+        "scope": "page",
+        "dev": "m",
+        "label": "Block · “A.02 A.03 H.62 PRAXIS PRAXIS Index of wo…”",
+        "fs": 6
+      },
+      {
+        "sel": "#v-project > div:nth-child(1) > div:nth-child(2) > h2:nth-child(2)",
+        "route": "p-see-on-screen",
+        "scope": "page",
+        "dev": "m",
+        "label": "Title · “SEE ON SCREEN”",
+        "lh": 0.94,
+        "ff": "Archivo",
+        "y": -2
+      },
+      {
+        "sel": "#v-project > div:nth-child(4) > div:nth-child(2) > p:nth-child(1)",
+        "route": "p-see-on-screen",
+        "scope": "type",
+        "dev": "m",
+        "label": "Paragraph · “Why grading? By blending rich tones, bal…”",
+        "fs": 15
+      },
+      {
+        "sel": "#v-project > div:nth-child(4) > div:nth-child(2) > p:nth-child(1)",
+        "route": "p-see-on-screen",
+        "scope": "page",
+        "dev": "m",
+        "label": "Paragraph · “Why grading? By blending rich tones, bal…”",
+        "fw": 400,
+        "fs": 17,
+        "ff": "Space Mono"
+      },
+      {
+        "sel": "#v-contact > div:nth-child(1) > div:nth-child(3) > div:nth-child(3) > span:nth-child(1)",
+        "route": "contact",
+        "scope": "page",
+        "dev": "d",
+        "label": "Text · “ELSEWHERE”",
+        "hide": true
+      },
+      {
+        "sel": "#v-contact > div:nth-child(1) > div:nth-child(3) > div:nth-child(3) > span:nth-child(2)",
+        "route": "contact",
+        "scope": "page",
+        "dev": "d",
+        "label": "Text · “VISHAL SINGH KAHAR · ART DIRECTION · PHO…”",
+        "hide": true
+      },
+      {
+        "sel": "#v-practice > div:nth-child(2) > div:nth-child(2) > p:nth-child(1)",
+        "route": "practice",
+        "scope": "all",
+        "dev": "b",
+        "label": "Paragraph · “With over 6 years of experience in the d…”",
+        "fs": 17,
+        "pd": 0,
+        "x": 0
       }
     ]
   }
