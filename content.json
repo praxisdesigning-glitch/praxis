@@ -1,0 +1,494 @@
+{
+  "site": {
+    "person": "Vishal Singh Kahar",
+    "roles": [
+      "Art Director",
+      "Photographer",
+      "Brand Consultant",
+      "Graphic Designer"
+    ],
+    "practiceLine": "Art direction · Photography · Brand · Graphic design",
+    "years": "6+",
+    "brands": "40+",
+    "bio": "With over 6 years of experience in the dynamic world of graphic design and photography, I have honed my craft, creating visually striking and impactful designs. My passion lies in blending creativity with precision, ensuring that every project not only meets but exceeds client expectations. As a designer, I focus on producing work that not only looks great but communicates the brand's message effectively across all platforms.",
+    "experience": "Over 6 years in graphic design and photography, working across branding, marketing, photoshoots, video production, packaging and graphic design.",
+    "mission": "Our mission is to craft visually compelling designs and capture timeless moments through our innovative graphic design and photography services. We strive to bring our clients' visions to life by delivering high-quality, creative solutions that resonate with their audience and leave a lasting impact.",
+    "vision": "Our vision is to be recognized as a leading force in the graphic design and photography industry, known for our creativity, professionalism, and dedication to excellence. We aspire to continually push the boundaries of visual storytelling, setting new standards for quality and innovation while building lasting relationships with our clients.",
+    "capabilities": [
+      {
+        "name": "Branding",
+        "text": "Developing a strong, recognizable brand identity."
+      },
+      {
+        "name": "Marketing",
+        "text": "Creating an excellent engagement with your target audience through our designs."
+      },
+      {
+        "name": "Photoshoots",
+        "text": "Connecting your brand with amazing photoshoots and video shoots."
+      },
+      {
+        "name": "Video production",
+        "text": "Need a video that's not just good, but great? We're your team. We specialize in creating captivating videos that leave a lasting impression. Whether you need a product demo, a corporate video, or a social media ad, we've got the skills and experience to bring your vision to life."
+      },
+      {
+        "name": "Package designing",
+        "text": "In today's competitive market, packaging is more than just a functional necessity; it's a powerful marketing tool. Our comprehensive package design services encompass everything from concept development to final production, ensuring that your packaging is not only visually appealing but also structurally sound and cost-effective."
+      },
+      {
+        "name": "Graphic designing",
+        "text": "In today's competitive market, graphic design is more than just a visual element; it's a strategic marketing asset. Our comprehensive graphic design services cover everything from creative concept development to final execution, ensuring your visuals are not only captivating but also aligned with your brand's goals and message."
+      }
+    ],
+    "tools": [],
+    "clients": [
+      "Vikas Foods",
+      "Kasutam",
+      "Lazeez Hakeem",
+      "Gupta Enterprises",
+      "Bhukkads",
+      "Pack & Track",
+      "Greensol",
+      "Swastik",
+      "Ecoholics",
+      "Ravi Rao Photography"
+    ],
+    "clientsMore": "And 30+ more brands, still counting.",
+    "labIntro": "Experimental work, AI-assisted visuals, compositing and personal visual explorations. Each piece is shown as a test strip: hover or tap to bring up the exposure.",
+    "email": "vishalsinghkahar@gmail.com",
+    "phone": "+917999906900",
+    "phoneDisplay": "+91 799 990 6900",
+    "socials": []
+  },
+  "departments": [
+    {
+      "id": "brand",
+      "no": "D1",
+      "name": "Brand Identity & Logo Design",
+      "short": "Brand",
+      "layout": "spread",
+      "intro": "Developing a strong, recognizable brand identity."
+    },
+    {
+      "id": "graphic",
+      "no": "D2",
+      "name": "Graphic & Editorial Design",
+      "short": "Graphic",
+      "layout": "strip",
+      "intro": "In today's competitive market, graphic design is more than just a visual element; it's a strategic marketing asset. Our comprehensive graphic design services cover everything from creative concept development to final execution, ensuring your visuals are not only captivating but also aligned with your brand's goals and message."
+    },
+    {
+      "id": "packaging",
+      "no": "D3",
+      "name": "Packaging & Product Design",
+      "short": "Packaging",
+      "layout": "spread",
+      "intro": "In today's competitive market, packaging is more than just a functional necessity; it's a powerful marketing tool. Our comprehensive package design services encompass everything from concept development to final production, ensuring that your packaging is not only visually appealing but also structurally sound and cost-effective."
+    },
+    {
+      "id": "digital",
+      "no": "D4",
+      "name": "Digital Design & Campaigns",
+      "short": "Digital",
+      "layout": "sheet",
+      "intro": "Creating an excellent engagement with your target audience through our designs."
+    },
+    {
+      "id": "motion",
+      "no": "D5",
+      "name": "Motion Graphics & Video",
+      "short": "Motion",
+      "layout": "strip",
+      "intro": "Need a video that's not just good, but great? We're your team. We specialize in creating captivating videos that leave a lasting impression. Whether you need a product demo, a corporate video, or a social media ad, we've got the skills and experience to bring your vision to life."
+    },
+    {
+      "id": "photo",
+      "no": "D6",
+      "name": "Photography & Cinematography",
+      "short": "Photography",
+      "layout": "sheet",
+      "intro": "Connecting your brand with amazing photoshoots and video shoots."
+    },
+    {
+      "id": "lab",
+      "no": "D7",
+      "name": "Experimental & AI-assisted Visuals",
+      "short": "Experimental",
+      "layout": "lab",
+      "intro": "Experimental work, AI-assisted visuals, compositing and personal visual explorations."
+    }
+  ],
+  "projects": [
+    {
+      "id": "see-on-screen",
+      "title": "See on Screen",
+      "code": "01",
+      "depts": [
+        "photo",
+        "digital"
+      ],
+      "featured": true,
+      "classification": "Colour grading · Mobile presentation",
+      "piece": "The Fog · Cold grading style",
+      "intro": "Why grading? By blending rich tones, balanced contrasts and cohesive palettes, I craft visuals that evoke emotion and enhance storytelling.",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Hero frame",
+          "ratio": "16/9",
+          "src": ""
+        },
+        {
+          "label": "Screen",
+          "ratio": "9/16",
+          "src": ""
+        },
+        {
+          "label": "Screen",
+          "ratio": "9/16",
+          "src": ""
+        },
+        {
+          "label": "Screen",
+          "ratio": "9/16",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "package",
+      "title": "Package",
+      "code": "02",
+      "depts": [
+        "packaging",
+        "lab"
+      ],
+      "featured": true,
+      "classification": "Packaging · AI-assisted rendering",
+      "piece": "SPARK · Hydro Berry can",
+      "intro": "This package design service blends AI innovation with custom artistry to elevate your brand. Harnessing ultra-realistic designs and unique artistic touches, we enhance your brand's visual impact, pushing creative boundaries for outstanding results that drive growth.",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Can render",
+          "ratio": "16/9",
+          "src": ""
+        },
+        {
+          "label": "Detail",
+          "ratio": "1/1",
+          "src": ""
+        },
+        {
+          "label": "Detail",
+          "ratio": "1/1",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "home-screen",
+      "title": "Home Screen",
+      "code": "03",
+      "depts": [
+        "graphic",
+        "digital"
+      ],
+      "featured": false,
+      "classification": "Custom wallpaper · Illustration",
+      "piece": "Custom phone wallpaper",
+      "intro": "This custom wallpaper is a seamless fusion of personalized design and artistic innovation, crafted exclusively to reflect our clients' unique interests. With every detail carefully designed, this piece transcends traditional art, blending precision with a narrative-driven aesthetic that engages the audience on a personal level. It's a powerful example of how thoughtful design can transform inspiration into a captivating story, bringing visual concepts to life in a way that resonates deeply with each viewer.",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Wallpaper",
+          "ratio": "9/16",
+          "src": ""
+        },
+        {
+          "label": "In context",
+          "ratio": "16/9",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "the-random-you-need",
+      "title": "The Random You Need",
+      "code": "04",
+      "depts": [
+        "packaging"
+      ],
+      "featured": false,
+      "classification": "Product · Scene design",
+      "piece": "Coffee cup in a moss scene",
+      "intro": "",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Product",
+          "ratio": "4/5",
+          "src": ""
+        },
+        {
+          "label": "Scene",
+          "ratio": "4/5",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "machine-with-ai",
+      "title": "Machine with A.I.",
+      "code": "05",
+      "depts": [
+        "lab",
+        "graphic"
+      ],
+      "featured": true,
+      "classification": "Poster · Human to A.I.",
+      "piece": "To space and back safely · Billboard",
+      "intro": "This poster is a seamless fusion of AI innovation and custom art style, showcasing the power of collaboration between technology and creativity. Using AI, we've crafted an ultra-realistic design that pushes the boundaries of traditional art, blending precise details with a unique artistic touch. It's a perfect example of how AI enhances the creative process, delivering stunning visual results.",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Billboard in situ",
+          "ratio": "21/9",
+          "src": ""
+        },
+        {
+          "label": "Poster",
+          "ratio": "4/5",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "exotic-trendz",
+      "title": "Exotic Trendz",
+      "code": "06",
+      "depts": [
+        "graphic"
+      ],
+      "featured": false,
+      "classification": "Apparel graphics · T-shirt design",
+      "piece": "Freedom · Graphic hoodie",
+      "intro": "Introducing the graphic T-shirt design for Exotic Trendz, a brand inspired by the vibrant energy of abstract art and the bold spirit of Gen Z. Each T-shirt embodies the brand's edgy and creative identity, seamlessly blending with the artistic, expressive vibe that defines Exotic Trendz. Every detail of the design reflects the essence of self-expression and individuality, creating a strong visual connection between the T-shirt and the trendsetting audience it caters to.",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Garment",
+          "ratio": "4/5",
+          "src": ""
+        },
+        {
+          "label": "Graphic",
+          "ratio": "4/5",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "logo-on-printables",
+      "title": "Logo on Printables",
+      "code": "07",
+      "depts": [
+        "brand"
+      ],
+      "featured": false,
+      "classification": "Logo application · Apparel",
+      "piece": "Ravi Rao logo on T-shirt",
+      "intro": "",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Garment",
+          "ratio": "4/5",
+          "src": ""
+        },
+        {
+          "label": "Logo",
+          "ratio": "1/1",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "the-social-gear",
+      "title": "The Social Gear",
+      "code": "08",
+      "depts": [
+        "digital",
+        "lab"
+      ],
+      "featured": false,
+      "classification": "Social media · Campaign posts",
+      "piece": "Social posts on device",
+      "intro": "This poster merges innovation with a custom art style, bringing a new level of creativity to life. Crafted with ultra-realistic details and a unique artistic touch, it redefines traditional design, showcasing how tech enhances creativity for stunning visual results.",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Device composite",
+          "ratio": "16/9",
+          "src": ""
+        },
+        {
+          "label": "Post",
+          "ratio": "1/1",
+          "src": ""
+        },
+        {
+          "label": "Post",
+          "ratio": "1/1",
+          "src": ""
+        },
+        {
+          "label": "Post",
+          "ratio": "1/1",
+          "src": ""
+        },
+        {
+          "label": "Post",
+          "ratio": "1/1",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "the-collection",
+      "title": "The Collection",
+      "code": "09",
+      "depts": [
+        "lab",
+        "digital"
+      ],
+      "featured": true,
+      "classification": "Composite imagery · Automotive",
+      "piece": "Series of composited scenes",
+      "intro": "",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Lead image",
+          "ratio": "4/3",
+          "src": ""
+        },
+        {
+          "label": "Frame",
+          "ratio": "4/3",
+          "src": ""
+        },
+        {
+          "label": "Frame",
+          "ratio": "4/3",
+          "src": ""
+        },
+        {
+          "label": "Frame",
+          "ratio": "9/16",
+          "src": ""
+        },
+        {
+          "label": "Frame",
+          "ratio": "9/16",
+          "src": ""
+        },
+        {
+          "label": "Frame",
+          "ratio": "9/16",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "id": "the-clicks",
+      "title": "The Clicks",
+      "code": "10",
+      "depts": [
+        "photo"
+      ],
+      "featured": false,
+      "classification": "Photography · Street, nature, night",
+      "piece": "Metro · Sunsets · Flora · Fire",
+      "intro": "",
+      "direction": "",
+      "exploration": "",
+      "development": "",
+      "deliverables": "",
+      "frames": [
+        {
+          "label": "Metro",
+          "ratio": "16/9",
+          "src": ""
+        },
+        {
+          "label": "Photo",
+          "ratio": "4/5",
+          "src": ""
+        },
+        {
+          "label": "Photo",
+          "ratio": "4/5",
+          "src": ""
+        },
+        {
+          "label": "Photo",
+          "ratio": "4/5",
+          "src": ""
+        },
+        {
+          "label": "Photo",
+          "ratio": "4/5",
+          "src": ""
+        },
+        {
+          "label": "Photo",
+          "ratio": "1/1",
+          "src": ""
+        },
+        {
+          "label": "Photo",
+          "ratio": "1/1",
+          "src": ""
+        },
+        {
+          "label": "Photo",
+          "ratio": "1/1",
+          "src": ""
+        },
+        {
+          "label": "Photo",
+          "ratio": "1/1",
+          "src": ""
+        }
+      ]
+    }
+  ]
+}
