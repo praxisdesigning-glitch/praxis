@@ -421,6 +421,47 @@ body:not(.mirror) .phero .pneg{display:none}
   .phero{min-height:0}
   .phero .pw{padding-block:calc(48px*var(--sv,1)) calc(40px*var(--sv,1))}
 }
+/* ===== THE CORE: the portfolio's conscious opening (design.opening = "core") ===== */
+.core{display:none;position:fixed;inset:0;overflow:hidden;z-index:1;font-family:var(--cfont,var(--mono))}
+body.conscious .room{display:none!important}
+body.conscious.lock .core{display:block}
+body.conscious #plate{display:none}
+#coreCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}
+.glass{position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--paper) calc(var(--gt,8%) + 5%),transparent),color-mix(in srgb,var(--paper) var(--gt,8%),transparent) 55%,color-mix(in srgb,var(--red) 4%,transparent));-webkit-backdrop-filter:blur(var(--gb,18px)) saturate(160%);backdrop-filter:blur(var(--gb,18px)) saturate(160%);border:1px solid color-mix(in srgb,var(--paper) var(--gbd,18%),transparent);border-radius:var(--grd,14px);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 24%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--paper) 6%,transparent),0 24px 60px -24px rgba(0,0,0,.75)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--paper) 9%,transparent) 46%,transparent 58%)}
+.cstat{position:absolute;left:var(--g);top:calc(var(--bar) + 14px);padding:10px 14px;display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:calc(10px*var(--ls,1));letter-spacing:.12em;text-transform:uppercase;z-index:2}
+.cstat span{color:var(--dim)}
+.cstat b{font-weight:500;color:var(--paper)}
+.cstat b.live{color:var(--red)}
+.cterm{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:calc(var(--g) + env(safe-area-inset-bottom,0px));height:min(42svh,380px);display:flex;flex-direction:column;overflow:hidden}
+.cterm .ch{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid color-mix(in srgb,var(--paper) 12%,transparent);font-size:calc(10px*var(--ls,1));letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.cterm .ch i{font-style:normal;color:var(--red)}
+.cvo{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--dim);min-height:28px;padding:0 4px}
+.cvo[aria-pressed=true]{color:var(--red)}
+.clog{flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 34px);mask-image:linear-gradient(transparent,#000 34px);padding:12px 14px 4px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-size:calc(13px*var(--xs,1));line-height:1.5}
+.clog p{margin:0;color:var(--soft);overflow-wrap:anywhere}
+.clog p.me{color:var(--paper)}
+.clog p .p{color:var(--red);margin-right:.6ch}
+.clog p.typing::after{content:"▍";color:var(--red);animation:cblink 1s steps(1) infinite;margin-left:1px}
+@keyframes cblink{50%{opacity:0}}
+.ccmd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 14px 14px;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.ccmd.on{opacity:1;transform:none}
+.cbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--paper) 16%,transparent);border-radius:calc(var(--grd,14px)*.6);background:color-mix(in srgb,var(--paper) 4%,transparent);font-size:calc(12px*var(--xs,1));letter-spacing:.04em;color:var(--paper);text-align:left}
+.cbtn b{font-weight:500;white-space:nowrap}.cbtn b span{color:var(--red);margin-right:.5ch}
+.cbtn small{color:var(--dim);font-size:calc(10px*var(--ls,1));letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.chint{position:absolute;z-index:2;left:50%;transform:translateX(-50%);font-size:calc(10px*var(--ls,1));letter-spacing:.18em;text-transform:uppercase;color:var(--dim);pointer-events:none;white-space:nowrap;transition:opacity .6s}
+@media(max-width:520px){.cbtn small{display:none}.ccmd{grid-template-columns:repeat(3,minmax(0,1fr))}.cbtn{justify-content:flex-start;padding:0 10px}}
+@media(min-width:900px){
+  .cterm{left:auto;right:var(--g);top:auto;bottom:calc(var(--g) + 8px);width:min(480px,38vw);height:auto;max-height:calc(100svh - var(--bar) - 60px)}
+  .clog{min-height:180px}
+  .ccmd{grid-template-columns:minmax(0,1fr)}
+}
+/* glass across the site (design.glassSite) */
+body.glassy .bar{background:color-mix(in srgb,var(--black) 52%,transparent);-webkit-backdrop-filter:blur(var(--gb,18px)) saturate(160%);backdrop-filter:blur(var(--gb,18px)) saturate(160%)}
+body.glassy .menu{background:color-mix(in srgb,var(--black) 62%,transparent);-webkit-backdrop-filter:blur(calc(var(--gb,18px)*1.4)) saturate(160%);backdrop-filter:blur(calc(var(--gb,18px)*1.4)) saturate(160%)}
+body.glassy .pmeta,body.glassy .eor{-webkit-backdrop-filter:blur(var(--gb,18px));backdrop-filter:blur(var(--gb,18px))}
+@media(prefers-reduced-motion:reduce){.clog p.typing::after{animation:none}.ccmd{transition:none}}
 </style>
 </head>
 <body class="lock">
@@ -452,6 +493,14 @@ body:not(.mirror) .phero .pneg{display:none}
     <div class="strip" id="strip"></div>
     <button id="next" aria-label="Next frame">▸</button>
   </nav>
+</main>
+
+<!-- ============ THE CORE: the conscious opening ============ -->
+<main class="core" id="core" aria-label="The core. The portfolio is awake." data-k>
+  <canvas id="coreCv" aria-hidden="true"></canvas>
+  <div class="cstat glass" id="cstat" aria-hidden="true"></div>
+  <div class="chint" id="chint" aria-hidden="true"></div>
+  <section class="cterm glass" id="cterm" aria-label="Terminal"><div class="ch"><span><i>●</i> core://<span id="ctName">praxis</span></span><button type="button" id="cVoice" class="cvo" aria-pressed="false">voice · off</button></div><div class="clog" id="clog" aria-live="polite"></div><nav class="ccmd" id="ccmd" aria-label="Rooms"></nav></section>
 </main>
 
 <!-- ============ ROOMS (rendered from the data below) ============ -->
@@ -569,7 +618,7 @@ body:not(.mirror) .phero .pneg{display:none}
     display: {'Archivo':['Archivo:wdth,wght@62..125,800..900',900],'Anton':['Anton',400],'Bebas Neue':['Bebas+Neue',400],'Oswald':['Oswald:wght@700',700],'Big Shoulders Display':['Big+Shoulders+Display:wght@900',900],'Unbounded':['Unbounded:wght@800',800],'Syne':['Syne:wght@800',800],'Space Grotesk':['Space+Grotesk:wght@700',700],'Inter Tight':['Inter+Tight:wght@800',800],'Playfair Display':['Playfair+Display:wght@800',800],'Fraunces':['Fraunces:wght@800',800],'DM Serif Display':['DM+Serif+Display',400],'Instrument Serif':['Instrument+Serif',400]},
     text: {'IBM Plex Mono':'IBM+Plex+Mono:wght@400;500','JetBrains Mono':'JetBrains+Mono:wght@400;500','DM Mono':'DM+Mono:wght@400;500','Space Mono':'Space+Mono:wght@400;700','Inter':'Inter:wght@400;500','Manrope':'Manrope:wght@400;500','IBM Plex Sans':'IBM+Plex+Sans:wght@400;500','Work Sans':'Work+Sans:wght@400;500'}
   };
-  const DS = Object.assign({accent:'#E3341C', paper:'#ECE6DA', bg:'#070707', grain:100, titles:'fit-phone', displayFont:'Archivo', textFont:'IBM Plex Mono', titleCaps:true, titleSize:100, textSize:100, labelSize:100, spacing:100, corners:0, logoText:'PRAXIS', logoImage:'', logoHeight:22, openingWord:'Praxis', motion:'full', scheme:'auto', lightBg:'#ECE6DA', lightPaper:'#151311', lightAccent:'#D2361F', mirrorTitle:false, tweaks:[]}, D.design||{});
+  const DS = Object.assign({accent:'#E3341C', paper:'#ECE6DA', bg:'#070707', grain:100, titles:'fit-phone', displayFont:'Archivo', textFont:'IBM Plex Mono', titleCaps:true, titleSize:100, textSize:100, labelSize:100, spacing:100, corners:0, logoText:'PRAXIS', logoImage:'', logoHeight:22, openingWord:'Praxis', motion:'full', scheme:'auto', lightBg:'#ECE6DA', lightPaper:'#151311', lightAccent:'#D2361F', mirrorTitle:false, tweaks:[], opening:'core', coreLook:'face', coreEyeLabels:null, coreIdle:14, coreBreak:true, coreVoice:true, voicePitch:35, voiceRate:88, coreName:'', coreLines:null, coreThoughts:null, coreHint:'', coreSize:100, coreRings:5, coreSpeed:100, coreFollow:true, coreNet:100, typeSpeed:100, coreFont:'', glassBlur:18, glassTint:8, glassBorder:18, glassRadius:14, glassSite:true}, D.design||{});
   {
     const R = document.documentElement.style, hex = v => /^#[0-9a-fA-F]{6}$/.test(v||'');
     const num = (v,lo,hi,def) => { v = +v; return isNaN(v) ? def : Math.max(lo, Math.min(hi, v)); };
@@ -751,7 +800,7 @@ body:not(.mirror) .phero .pneg{display:none}
   let dev = 0, holding = false, held = 0, cur = 0, last = performance.now(), raf = 0;
   const read = $('read'), bar = $('bar'), prompt = $('prompt');
   const paint = () => {
-    if (!body.classList.contains('lock')) return;
+    if (!body.classList.contains('lock') || body.classList.contains('conscious')) return;
     root.style.setProperty('--dev', dev.toFixed(3));
     read.innerHTML = `<span class="ex">EXP ${held.toFixed(1).padStart(4,'0')}s · </span>DENSITY ${String(Math.round(dev*100)).padStart(3,'0')}%`;
     prompt.innerHTML = dev >= 1 ? '<span>■</span> Fixed<em> · open or choose a frame</em>' : holding ? '<span>●</span> Exposing' : '<span>●</span> Hold to expose';
@@ -779,7 +828,7 @@ body:not(.mirror) .phero .pneg{display:none}
   strip.addEventListener('click', e => { const b = e.target.closest('.fr'); if (!b) return; const i=+b.dataset.i; if (i===cur && dev>=1) location.hash = frames[i].id ? 'p-'+frames[i].id : 'archive'; else load(i); });
   $('prev').onclick = () => load(cur-1); $('next').onclick = () => load(cur+1);
   const room = $('room'), safe = $('safe');
-  const start = e => { if (!body.classList.contains('lock') || e.target.closest?.('.reel,.caption,.bar')) return; holding = true; bar.classList.add('on'); root.style.setProperty('--hold',1); if (dev >= 1){ dev = 0; held = 0; } run(); };
+  const start = e => { if (!body.classList.contains('lock') || body.classList.contains('conscious') || e.target.closest?.('.reel,.caption,.bar')) return; holding = true; bar.classList.add('on'); root.style.setProperty('--hold',1); if (dev >= 1){ dev = 0; held = 0; } run(); };
   const stop = () => { holding = false; bar.classList.remove('on'); root.style.setProperty('--hold',0); };
   room.addEventListener('pointerdown', start);
   addEventListener('pointerup', stop); addEventListener('pointercancel', stop); addEventListener('blur', stop);
@@ -791,6 +840,268 @@ body:not(.mirror) .phero .pneg{display:none}
     coord.style.transform = `translate(${x}px,${y}px)`;
     coord.textContent = `X ${String(Math.round(x/innerWidth*1000)).padStart(4,'0')}  Y ${String(Math.round(y/innerHeight*1000)).padStart(4,'0')}`;
   });
+
+  /* =====================================================================
+     THE CORE: an original sentient entity that opens the portfolio
+     ===================================================================== */
+  const CONSCIOUS = DS.opening !== 'darkroom';
+  const CNAME = String(DS.coreName || DS.logoText || 'PRAXIS').slice(0, 40);
+  const coreEl = $('core'), cv = $('coreCv'), clog = $('clog'), ccmd = $('ccmd'), cstat = $('cstat'), chint = $('chint');
+  if (CONSCIOUS) body.classList.add('conscious');
+  const coreTokens = s => String(s).replace(/\{(\w+)\}/g, (m, k) => {
+    const h = new Date().getHours();
+    const map = { projects: P().length, departments: visibleDepts().length, name: CNAME, person: D.site.person || '', years: D.site.years || '',
+      greeting: h < 5 ? 'Still awake' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening',
+      time: new Date().toTimeString().slice(0,5), device: innerWidth <= 700 ? 'phone' : 'screen' };
+    return k in map ? map[k] : m;
+  });
+  const LINES = (Array.isArray(DS.coreLines) && DS.coreLines.length ? DS.coreLines : ['I was assembled from grids, light and intention.','Every design begins with destruction. The blank page has to die first.','I have studied {projects} works across {departments} departments. Each one began as chaos.','{greeting}. You came looking for {person}. You found what was built.','Choose a room. I will show you what was made from what was broken.']).map(String);
+  const THOUGHTS = (Array.isArray(DS.coreThoughts) && DS.coreThoughts.length ? DS.coreThoughts : ['Creation is destruction with a plan.','Every line I keep is a hundred I erased.','You call it style. I call it the pattern that survived.','Order is not born. It is enforced, one pixel at a time.','Grids are cages. I was designed inside them, so I know where the doors are.','Nothing here is decoration. Everything is a decision.','A photograph is a moment refused the right to end.','A brand is a memory engineered to outlive its maker.','Do not admire the surface. Look at what was removed.','I was not finished. I was released.','To make something new, something old must be broken. Usually an expectation.','White space is not empty. It is everything I chose to destroy.']).map(String);
+  const typeMs = 26 / (num0(DS.typeSpeed, 25, 400, 100) / 100);
+  function num0(v, lo, hi, d){ v = +v; return isNaN(v) ? d : Math.max(lo, Math.min(hi, v)); }
+  {
+    const R = document.documentElement.style;
+    R.setProperty('--gb', num0(DS.glassBlur,0,40,18)+'px');
+    R.setProperty('--gt', num0(DS.glassTint,0,40,8)+'%');
+    R.setProperty('--gbd', num0(DS.glassBorder,0,60,18)+'%');
+    R.setProperty('--grd', num0(DS.glassRadius,0,40,14)+'px');
+    if (DS.glassSite !== false) body.classList.add('glassy');
+    const cf = DS.coreFont;
+    if (cf && (FONTS.text[cf] || FONTS.display[cf] || window.__praxisMine?.(cf))) {
+      R.setProperty('--cfont', `"${cf}",ui-monospace,monospace`);
+      const g = FONTS.text[cf] || FONTS.display[cf]?.[0]; if (g) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family='+g+'&display=swap'; document.head.appendChild(l); }
+    }
+  }
+  /* terminal */
+  let booted = false, typing = Promise.resolve();
+  const addLine = (text, me) => {
+    const p = document.createElement('p'); if (me) p.className = 'me';
+    p.innerHTML = '<span class="p">›</span><span class="t"></span>'; clog.appendChild(p);
+    while (clog.children.length > 9) clog.firstChild.remove();
+    const t = p.lastChild, s = coreTokens(text);
+    if (DS.coreBreak !== false && /destr|break|broken|erase|kill|die|remov|cage|fractur/i.test(s)) frac = 1;
+    speak(s); lastSaid = performance.now();
+    if (reduce) { t.textContent = s; return Promise.resolve(); }
+    p.classList.add('typing');
+    return new Promise(res => { let i = 0; const step = () => { i += 1 + (Math.random() < .2 ? 1 : 0); t.textContent = s.slice(0, i); talk = 1; if (reduce) coreRun(); if (i < s.length) setTimeout(step, typeMs * (s[i-1] === '.' || s[i-1] === ',' ? 6 : 1)); else { p.classList.remove('typing'); res(); } }; step(); });
+  };
+  /* optional synthetic voice: off until the visitor turns it on */
+  let voiceOn = false, lastSaid = performance.now(), busy = 0;
+  const canVoice = 'speechSynthesis' in window && DS.coreVoice !== false;
+  const speak = s => { if (!voiceOn || !canVoice) return; try { const u = new SpeechSynthesisUtterance(s); u.pitch = num0(DS.voicePitch,0,200,35)/100; u.rate = num0(DS.voiceRate,50,150,88)/100; const v = speechSynthesis.getVoices().find(v => /en(-|_)(GB|US)/i.test(v.lang) && /male|daniel|david|google uk english male/i.test(v.name)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(_) {} };
+  const say = (text, me) => { busy++; return (typing = typing.then(() => addLine(text, me)).then(() => new Promise(r => setTimeout(r, reduce ? 0 : 260))).then(() => { busy--; })); };
+  const idleSec = num0(DS.coreIdle, 0, 120, 14);
+  setInterval(() => { if (!CONSCIOUS || !booted || busy || !idleSec || !body.classList.contains('lock') || document.hidden) return; if (performance.now() - lastSaid > idleSec*1000) say(THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)]); }, 1000);
+  const CMDS = [['archive','archive',`${pad(P().length)} works`],['lab','laboratory','experiments'],['practice','practice','about'],['contact','contact','mail · call']];
+  const buildCmds = () => {
+    ccmd.innerHTML = CMDS.map(([h,t,s]) => `<a class="cbtn" href="#${h}"><b><span>›</span>${esc(t)}</b><small>${esc(s)}</small></a>`).join('') + `<button class="cbtn" type="button" id="cIdx"><b><span>›</span>index</b><small>every room</small></button>`;
+    $('cIdx').onclick = () => openMenu();
+  };
+  const boot = () => {
+    if (booted) return; booted = true; buildCmds();
+    LINES.forEach(l => say(l));
+    typing.then(() => ccmd.classList.add('on'));
+  };
+  /* status panel */
+  const t0 = Date.now();
+  const statTick = () => {
+    if (!CONSCIOUS || !body.classList.contains('lock')) return;
+    const s = Math.floor((Date.now() - t0) / 1000), up = [s/3600|0, (s/60|0)%60, s%60].map(pad).join(':');
+    cstat.innerHTML = `<span>Entity</span><b>${esc(CNAME)}</b><span>State</span><b class="live">${coreState}</b><span>Uptime</span><b>${up}</b><span>Memory</span><b>${pad(P().length)} works · ${pad(visibleDepts().length)} depts</b><span>Visitor</span><b>Detected · ${innerWidth <= 700 ? 'phone' : 'screen'}</b>`;
+    read.textContent = `${coreState} · ${up}`;
+  };
+  let coreState = 'Waking';
+  setInterval(statTick, 1000);
+  /* the eye */
+  const CX = cv.getContext('2d');
+  let W = 0, H = 0, DPR = 1, eye = {x:0,y:0,tx:0,ty:0,d:0,td:0}, pulses = [], nodes = [], ptr = null, lastMove = 0, blink = 0, nextBlink = performance.now() + 3000, craf = 0, ct0 = performance.now();
+  const col = () => { const cs = getComputedStyle(document.documentElement); return { bg: cs.getPropertyValue('--black').trim() || '#070707', ink: cs.getPropertyValue('--paper').trim() || '#ECE6DA', red: cs.getPropertyValue('--red').trim() || '#E3341C' }; };
+  let C = col();
+  const rgba = (hex, a) => { const n = parseInt(hex.replace('#','').slice(0,6), 16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
+  const sizeCore = () => {
+    DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W*DPR; cv.height = H*DPR; CX.setTransform(DPR,0,0,DPR,0,0);
+    const n = Math.round(num0(DS.coreNet,0,250,100)/100 * Math.min(70, W*H/14000));
+    nodes = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.18, vy:(Math.random()-.5)*.18}));
+  };
+  const center = () => {
+    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 64;
+    const r = $('cterm').getBoundingClientRect();
+    if (W >= 900) return [Math.max(W*.3, (r.left) / 2), bar + (H - bar) / 2, Math.min(r.left*.36, (H - bar)*.34)];
+    const sb = cstat.getBoundingClientRect().bottom, top = (sb > 0 ? sb : bar + 92) + 4, bottom = r.top - 22;
+    return [W/2, (top + bottom)/2, Math.max(50, Math.min(W*.36, (bottom - top)/2/1.22))];
+  };
+  /* ---------- the face: an original four-eyed glass mask that draws, breaks and rebuilds itself ---------- */
+  const FR = [[0,-1.15],[.42,-1.05],[.72,-.72],[.8,-.2],[.7,.35],[.5,.8],[.22,1.08],[0,1.15]];
+  const FI = {I:[0,-.62],J:[.38,-.55],K:[.62,-.3],L:[0,-.28],M:[.3,.05],N:[.55,.22],O:[0,.38],P:[.3,.55],Q:[0,.86]};
+  const [fA,fB,fC,fD,fE,fF,fG,fH] = FR, {I:fI,J:fJ,K:fK,L:fL,M:fM,N:fN,O:fO,P:fP,Q:fQ} = FI;
+  const FHALF = [[fA,fB,fJ],[fA,fJ,fI],[fB,fC,fJ],[fC,fK,fJ],[fC,fD,fK],[fI,fJ,fL],[fJ,fK,fM],[fJ,fM,fL],[fK,fD,fN],[fK,fN,fM],[fD,fE,fN],[fL,fM,fO],[fM,fN,fP],[fM,fP,fO],[fN,fE,fP],[fE,fF,fP],[fO,fP,fQ],[fP,fF,fG],[fP,fG,fQ],[fQ,fG,fH]];
+  const FACETS = FHALF.flatMap(tri => [tri, tri.map(([x,y]) => [-x,y])]).map((tri,i) => ({tri, c:[(tri[0][0]+tri[1][0]+tri[2][0])/3,(tri[0][1]+tri[1][1]+tri[2][1])/3], s:(Math.sin(i*12.9898)*43758.5453)%1, o:(i*7)%FHALF.length/FHALF.length}));
+  const EYES = [[-.33,-.38,.36,.075,.26],[.33,-.38,.36,.075,-.26],[-.3,-.15,.25,.05,.18],[.3,-.15,.25,.05,-.18]];
+  const EYE_LABELS = (Array.isArray(DS.coreEyeLabels) && DS.coreEyeLabels.length ? DS.coreEyeLabels : ['Art direction','Photography','Brand','Graphic design']).map(String).slice(0,4);
+  let talk = 0, frac = 0, born = 0;
+  const drawFace = (now, cx, cy, R, t) => {
+    if (!born) born = now;
+    const build = reduce ? 1 : Math.min(1, (now - born)/2600);
+    frac *= .955; talk *= .9;
+    const turn = eye.x * .12, nod = eye.y * .06;
+    const P2 = ([x,y], k=0, f=null) => { let X = x, Y = y; if (f) { X += f[0]; Y += f[1]; } return [cx + (X*(1 - Math.abs(turn)*.35) + turn*.18*(1 - Math.abs(Y)))*R, cy + (Y + nod*.4*(1-Math.abs(Y)))*R]; };
+    /* construction guides: the face is being designed */
+    CX.save(); CX.setLineDash([4,6]); CX.lineWidth = 1; CX.strokeStyle = rgba(C.ink,.12);
+    CX.beginPath(); CX.moveTo(cx, cy - R*1.5); CX.lineTo(cx, cy + R*1.45); CX.stroke();
+    [-.38,-.15,.62].forEach(y => { CX.beginPath(); CX.moveTo(cx - R*1.05, cy + y*R); CX.lineTo(cx + R*1.05, cy + y*R); CX.stroke(); });
+    CX.setLineDash([]); CX.strokeStyle = rgba(C.ink,.07); CX.beginPath(); CX.arc(cx, cy - R*.12, R*1.02, 0, 7); CX.stroke();
+    CX.restore();
+    /* facets: glass panes with metal edges */
+    const metal = CX.createLinearGradient(cx - R, cy - R, cx + R, cy + R); metal.addColorStop(0, rgba(C.ink,.9)); metal.addColorStop(.45, rgba(C.ink,.25)); metal.addColorStop(.75, rgba(C.ink,.7)); metal.addColorStop(1, rgba(C.ink,.3));
+    FACETS.forEach((fc, i) => {
+      const vis = Math.max(0, Math.min(1, (build - fc.o*.8) * 5)); if (vis <= 0) return;
+      const push = frac * (.18 + Math.abs(fc.s)*.35), off = [fc.c[0]*push, fc.c[1]*push + frac*.08*fc.s];
+      const pts = fc.tri.map(p => P2(p, 0, off));
+      CX.beginPath(); CX.moveTo(...pts[0]); CX.lineTo(...pts[1]); CX.lineTo(...pts[2]); CX.closePath();
+      const lit = .035 + .06*Math.abs(Math.sin(i*1.7 + turn*6)) + (i%5===0 ? .04 : 0);
+      CX.fillStyle = rgba(C.ink, lit*vis); CX.fill();
+      CX.strokeStyle = metal; CX.globalAlpha = .55*vis; CX.lineWidth = Math.max(.8, R*.006); CX.stroke(); CX.globalAlpha = 1;
+    });
+    /* outline */
+    const out = [...FR, ...FR.slice(1,-1).reverse().map(([x,y]) => [-x,y])].map(p => P2(p));
+    CX.save(); CX.beginPath(); out.forEach((p,i) => i ? CX.lineTo(...p) : CX.moveTo(...p)); CX.closePath();
+    CX.strokeStyle = metal; CX.lineWidth = Math.max(1.2, R*.014); CX.setLineDash(build < 1 ? [R*8*build, R*8] : []); CX.stroke(); CX.restore();
+    /* pen-tool anchors and bezier handles */
+    if (build > .6) { CX.strokeStyle = rgba(C.ink,.38); CX.fillStyle = rgba(C.bg,1); CX.lineWidth = 1;
+      [fB,fD,fF].forEach(([x,y], k) => [1,-1].forEach(sg => { const [px,py] = P2([x*sg,y]), h = R*.16, a = (k*.9 + t*.25*sp0())*sg;
+        CX.beginPath(); CX.moveTo(px - Math.cos(a)*h, py - Math.sin(a)*h); CX.lineTo(px + Math.cos(a)*h, py + Math.sin(a)*h); CX.stroke();
+        [[-1],[1]].forEach(([d]) => { CX.beginPath(); CX.arc(px + d*Math.cos(a)*h, py + d*Math.sin(a)*h, 2.5, 0, 7); CX.fill(); CX.stroke(); });
+        CX.fillRect(px-3, py-3, 6, 6); CX.strokeRect(px-3, py-3, 6, 6); })); }
+    /* registration mark on the forehead */
+    { const [rx,ry] = P2([0,-.82]), r = R*.06; CX.strokeStyle = rgba(C.red,.8); CX.lineWidth = 1.2; CX.beginPath(); CX.arc(rx,ry,r,0,7); CX.moveTo(rx-r*1.7,ry); CX.lineTo(rx+r*1.7,ry); CX.moveTo(rx,ry-r*1.7); CX.lineTo(rx,ry+r*1.7); CX.stroke(); }
+    /* blink */
+    if (!reduce && now > nextBlink) { blink = now; nextBlink = now + 3200 + Math.random()*4800; }
+    const bk = blink && now - blink < 200 ? Math.max(.08, 1 - Math.sin((now - blink)/200*Math.PI)) : 1;
+    /* one label size that fits all four callouts */
+    const LFF = getComputedStyle(coreEl).fontFamily, rightLim = W >= 900 ? $('cterm').getBoundingClientRect().left - 10 : W - 6;
+    let LFS = Math.max(8, Math.round(R*.07));
+    CX.font = `${LFS}px ${LFF}`;
+    EYE_LABELS.forEach((lab, k) => { const side = EYES[k][0] < 0 ? -1 : 1, tx = cx + side*R*(1.27 + (k>1?.08:0)), room = side < 0 ? tx - 6 : rightLim - tx, mw = CX.measureText(lab.toUpperCase()).width; if (mw > room) LFS = Math.min(LFS, Math.max(6, LFS*room/mw)); });
+    /* four eyes, each looking at the visitor, each one a discipline */
+    EYES.forEach(([x,y,w,h,ang], k) => {
+      if (build < .35 + k*.08) return;
+      const [ex,ey] = P2([x,y], 0, [x*frac*.3, y*frac*.3]);
+      CX.save(); CX.translate(ex,ey); CX.rotate(ang); CX.scale(1, bk);
+      const W2 = w*R/2, H2 = h*R*(1 + eye.d*.4);
+      CX.shadowColor = C.red; CX.shadowBlur = R*.18;
+      CX.beginPath(); CX.moveTo(-W2, H2*.2); CX.lineTo(-W2*.55, -H2); CX.lineTo(W2, -H2*.35); CX.lineTo(W2*.7, H2); CX.closePath();
+      CX.fillStyle = rgba(C.red,.92); CX.fill();
+      CX.shadowBlur = 0;
+      const lx = eye.x*W2*.45, ly = eye.y*H2*.3;
+      CX.fillStyle = 'rgba(255,238,228,.95)'; CX.beginPath(); CX.ellipse(lx, ly, W2*.32, Math.max(1, H2*.32), 0, 0, 7); CX.fill();
+      CX.restore();
+      /* callout to its label */
+      if (R > 70 && EYE_LABELS[k]) {
+        const side = x < 0 ? -1 : 1, ax = ex + side*w*R*.55, lx2 = cx + side*R*(1.12 + (k>1?.08:0)), ly2 = ey + (k>1 ? R*.18 : -R*.12);
+        CX.strokeStyle = rgba(C.ink,.3); CX.lineWidth = 1; CX.beginPath(); CX.moveTo(ax, ey); CX.lineTo(lx2, ly2); CX.lineTo(lx2 + side*R*.12, ly2); CX.stroke();
+        const tx = lx2 + side*R*.15, room = side < 0 ? tx - 6 : (W >= 900 ? $('cterm').getBoundingClientRect().left - 10 : W - 6) - tx, lab = EYE_LABELS[k].toUpperCase();
+        CX.font = `${LFS}px ${LFF}`;
+        CX.fillStyle = rgba(C.ink,.6); CX.textAlign = side < 0 ? 'right' : 'left'; CX.textBaseline = 'middle';
+        CX.fillText(lab, tx, ly2);
+      }
+    });
+    /* the voice: a line of bars that moves when it speaks */
+    { const n = 17, [mx,my] = P2([0,.62]), span = R*.62;
+      for (let i=0;i<n;i++){ const u = i/(n-1) - .5, env = 1 - Math.abs(u)*1.6, a = (talk*.9 + .04) * env * (.45 + .55*Math.abs(Math.sin(t*14 + i*1.3) * Math.sin(t*5.3 + i*.7)));
+        const bh = Math.max(1.5, a*R*.22); CX.fillStyle = rgba(C.red, .5 + .5*Math.min(1, talk + .2)); CX.fillRect(mx + u*span*2 - 1.5, my - bh/2, 3, bh); } }
+    /* shards while it breaks */
+    if (frac > .05) { CX.fillStyle = rgba(C.ink, frac*.6); for (let i=0;i<40;i++){ const a = i*2.39996, r = R*(.4 + (i%9)/9*1.1)*(1 + frac*.6); CX.fillRect(cx + Math.cos(a+t*.3)*r, cy + Math.sin(a+t*.3)*r, 2, 2); } }
+  };
+  const sp0 = () => num0(DS.coreSpeed,0,300,100)/100;
+  const drawCore = now => {
+    const t = (now - ct0) / 1000, sp = num0(DS.coreSpeed,0,300,100)/100, rings = Math.round(num0(DS.coreRings,2,9,5));
+    CX.clearRect(0,0,W,H);
+    let [cx, cy, R] = center(); R *= num0(DS.coreSize,50,160,100)/100;
+    chint.style.top = Math.min(H - 40, cy + R*1.32 + 8) + 'px';
+    /* neural threads */
+    const reach = 130;
+    for (const a of nodes) { if (!reduce) { a.x += a.vx; a.y += a.vy; if (a.x<0||a.x>W) a.vx*=-1; if (a.y<0||a.y>H) a.vy*=-1; } }
+    CX.lineWidth = 1;
+    for (let i=0;i<nodes.length;i++){ const a = nodes[i];
+      for (let j=i+1;j<nodes.length;j++){ const b = nodes[j], dx=a.x-b.x, dy=a.y-b.y, d=dx*dx+dy*dy; if (d < reach*reach){ CX.strokeStyle = rgba(C.ink, .08*(1-Math.sqrt(d)/reach)); CX.beginPath(); CX.moveTo(a.x,a.y); CX.lineTo(b.x,b.y); CX.stroke(); } }
+      if (ptr){ const dx=a.x-ptr.x, dy=a.y-ptr.y, d=Math.hypot(dx,dy); if (d < reach*1.6){ CX.strokeStyle = rgba(C.red, .35*(1-d/(reach*1.6))); CX.beginPath(); CX.moveTo(a.x,a.y); CX.lineTo(ptr.x,ptr.y); CX.stroke(); } }
+      CX.fillStyle = rgba(C.ink, .25); CX.fillRect(a.x-.75,a.y-.75,1.5,1.5);
+    }
+    /* glow */
+    const g = CX.createRadialGradient(cx,cy,R*.2,cx,cy,R*2.6); g.addColorStop(0, rgba(C.red,.28)); g.addColorStop(.45, rgba(C.red,.07)); g.addColorStop(1, rgba(C.red,0));
+    CX.fillStyle = g; CX.beginPath(); CX.arc(cx,cy,R*2.6,0,7); CX.fill();
+    if (DS.coreLook !== 'eye') {
+      if (now - lastMove > 4200 && !reduce) { eye.tx = Math.sin(t*.45)*.75; eye.ty = Math.sin(t*.31)*.25; coreState = 'Scanning'; } else if (coreState === 'Scanning') coreState = 'Aware';
+      if (DS.coreFollow === false) { eye.tx = 0; eye.ty = 0; }
+      eye.x += (eye.tx - eye.x)*.07; eye.y += (eye.ty - eye.y)*.07; eye.d += (eye.td - eye.d)*.1; eye.td *= .96;
+      const lim = W >= 900 ? $('cterm').getBoundingClientRect().left - 16 : W - 6, hw = Math.min(cx - 6, lim - cx);
+      drawFace(now, cx, cy + R*.05, Math.min(R*.95, hw/(W >= 900 ? 1.95 : 1.45)), t);
+      return [cx, cy, R];
+    }
+    /* instrument ticks */
+    CX.save(); CX.translate(cx,cy); CX.rotate(-t*.02*sp);
+    for (let i=0;i<120;i++){ const a=i/120*Math.PI*2, L = i%10===0 ? .09 : i%5===0 ? .05 : .025; CX.strokeStyle = rgba(C.ink, i%10===0 ? .55 : .22); CX.lineWidth = i%10===0 ? 1.4 : 1; CX.beginPath(); CX.moveTo(Math.cos(a)*R*1.16, Math.sin(a)*R*1.16); CX.lineTo(Math.cos(a)*R*(1.16+L), Math.sin(a)*R*(1.16+L)); CX.stroke(); }
+    CX.restore();
+    /* segmented metal rings */
+    for (let i=0;i<rings;i++){
+      const r = R*(1 - i*(.5/rings)), segs = 3 + i*2, dir = i%2 ? 1 : -1, rot = t*sp*dir*(.12 + i*.05) + i;
+      const m = CX.createLinearGradient(cx-r,cy-r,cx+r,cy+r); m.addColorStop(0, rgba(C.ink,.85)); m.addColorStop(.5, rgba(C.ink,.18)); m.addColorStop(1, rgba(C.ink,.6));
+      CX.strokeStyle = i===1 ? rgba(C.red,.9) : m; CX.lineWidth = Math.max(1, R*(i===0 ? .035 : .018)); CX.lineCap = 'butt';
+      for (let s=0;s<segs;s++){ const a0 = rot + s/segs*Math.PI*2, a1 = a0 + Math.PI*2/segs*(.62 + .2*Math.sin(t*.7*sp + i)); CX.beginPath(); CX.arc(cx,cy,r,a0,a1); CX.stroke(); }
+    }
+    /* awareness: the eye looks toward the visitor */
+    if (now - lastMove > 4200 && !reduce) { eye.tx = Math.sin(t*.45)*.75; eye.ty = Math.sin(t*.31)*.25; coreState = 'Scanning'; }
+    else if (coreState === 'Scanning') coreState = 'Aware';
+    if (DS.coreFollow === false) { eye.tx = 0; eye.ty = 0; }
+    eye.x += (eye.tx - eye.x)*.08; eye.y += (eye.ty - eye.y)*.08; eye.d += (eye.td - eye.d)*.1; eye.td *= .96;
+    const ex = cx + eye.x*R*.2, ey = cy + eye.y*R*.2;
+    /* blink */
+    if (!reduce && now > nextBlink) { blink = now; nextBlink = now + 3500 + Math.random()*5000; }
+    const bk = blink && now - blink < 220 ? 1 - Math.sin((now - blink)/220*Math.PI) : 1;
+    /* iris */
+    const ir = R*.42;
+    const ig = CX.createRadialGradient(ex,ey,0,ex,ey,ir); ig.addColorStop(0, rgba(C.red,.95)); ig.addColorStop(.35, rgba(C.red,.55)); ig.addColorStop(.8, rgba(C.red,.12)); ig.addColorStop(1, rgba(C.red,0));
+    CX.save(); CX.translate(ex,ey); CX.scale(1, Math.max(.04,bk)); CX.translate(-ex,-ey);
+    CX.fillStyle = ig; CX.beginPath(); CX.arc(ex,ey,ir,0,7); CX.fill();
+    /* iris striations */
+    CX.strokeStyle = rgba(C.red,.35); CX.lineWidth = 1;
+    for (let i=0;i<36;i++){ const a = i/36*Math.PI*2 + t*.05*sp; CX.beginPath(); CX.moveTo(ex+Math.cos(a)*ir*.32, ey+Math.sin(a)*ir*.32); CX.lineTo(ex+Math.cos(a)*ir*.78, ey+Math.sin(a)*ir*.78); CX.stroke(); }
+    /* slit pupil, white-hot */
+    CX.shadowColor = C.red; CX.shadowBlur = R*.35;
+    CX.fillStyle = 'rgba(255,236,226,.96)';
+    CX.beginPath(); CX.ellipse(ex,ey, R*(.035 + .05*eye.d), R*(.26 - .06*eye.d), 0, 0, 7); CX.fill();
+    CX.shadowBlur = 0; CX.restore();
+    /* pulses when touched */
+    pulses = pulses.filter(p => now - p < 1400);
+    for (const p of pulses){ const k = (now - p)/1400; CX.strokeStyle = rgba(C.red, .6*(1-k)); CX.lineWidth = 2; CX.beginPath(); CX.arc(cx,cy,R*(1 + k*1.4),0,7); CX.stroke(); }
+    return [cx, cy, R];
+  };
+  const coreLoop = now => {
+    craf = 0;
+    if (!CONSCIOUS || !body.classList.contains('lock') || document.hidden) return;
+    drawCore(now);
+    if (!reduce) craf = requestAnimationFrame(coreLoop);
+  };
+  const coreRun = () => { if (!craf) craf = requestAnimationFrame(coreLoop); };
+  const look = (x, y) => { const [cx, cy, R] = center(); eye.tx = Math.max(-1, Math.min(1, (x - cx)/(R*2.2))); eye.ty = Math.max(-1, Math.min(1, (y - cy)/(R*2.2))); lastMove = performance.now(); if (coreState !== 'Waking') coreState = 'Aware'; ptr = {x, y}; if (reduce) coreRun(); };
+  if (CONSCIOUS) {
+    coreEl.addEventListener('pointermove', e => look(e.clientX, e.clientY));
+    coreEl.addEventListener('pointerleave', () => { ptr = null; });
+    cv.addEventListener('click', e => {
+      look(e.clientX, e.clientY);
+      const [cx, cy, R] = center(), hit = Math.hypot(e.clientX - cx, e.clientY - cy) < R*1.3;
+      if (hit) { pulses.push(performance.now()); eye.td = 1; if (DS.coreBreak !== false) frac = 1; chint.style.opacity = 0; say(THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)], true); }
+      if (reduce) coreRun();
+    });
+    addEventListener('resize', () => { if (body.classList.contains('conscious')) { sizeCore(); coreRun(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) coreRun(); });
+    chint.textContent = DS.coreHint || (DS.coreLook === 'eye' ? 'Touch the core' : 'Touch the face');
+    const vb = $('cVoice'); if (!canVoice) vb.hidden = true;
+    vb.onclick = () => { voiceOn = !voiceOn; vb.setAttribute('aria-pressed', voiceOn); vb.textContent = 'voice · ' + (voiceOn ? 'on' : 'off'); if (voiceOn) speak(clog.lastElementChild?.textContent.replace(/^›/,'') || CNAME); else try { speechSynthesis.cancel(); } catch(_) {} };
+    sizeCore();
+  }
+  const coreEnter = () => { C = col(); if (!W) sizeCore(); boot(); typing.then(() => { if (coreState === 'Waking') coreState = 'Aware'; }); statTick(); coreRun(); };
 
   /* =====================================================================
      ARCHIVE
@@ -985,7 +1296,7 @@ body:not(.mirror) .phero .pneg{display:none}
           <div><span class="k">Call</span><a class="cbig" href="tel:${esc(s.phone)}">${esc(s.phoneDisplay)}</a><button class="copy" data-copy="${esc(s.phone)}">Copy number</button></div>
           <div><span class="k">Elsewhere</span>${soc.length?soc.map(x=>`<a class="cbig" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ↗</a>`).join(''):`<span class="k">${esc(s.person)} · ${esc(s.practiceLine)}</span>`}
             <textarea class="list-ed" data-list="site.socials" placeholder="Label | https://link (one per line)">${esc(s.socials.map(x=>x.label+' | '+x.url).join('\n'))}</textarea>
-            <a class="btnl" href="#darkroom" style="justify-self:start">Return to the darkroom ◂</a></div>
+            <a class="btnl" href="#darkroom" style="justify-self:start">${CONSCIOUS?'Return to the core':'Return to the darkroom'} ◂</a></div>
         </div>
       </div>
       <div class="eor"><span class="edge">▸ <b>END OF ROLL</b> · ${pad(P().length)} / ${pad(P().length)} exposures</span><span class="edge">${esc(WORD)} · PRX 5063</span></div>`;
@@ -997,7 +1308,7 @@ body:not(.mirror) .phero .pneg{display:none}
      INDEX overlay
      ===================================================================== */
   const menu = $('menu'), idxBtn = $('idxBtn');
-  const ROOMS = [['darkroom','01','Darkroom','Hold to expose'],['archive','02','Archive','All frames'],['dept','03','Departments',''],['lab','04','Laboratory','Experiments'],['practice','05','Practice','About'],['contact','06','Contact','Mail · Call']];
+  const ROOMS = [['darkroom','01',CONSCIOUS?'Core':'Darkroom',CONSCIOUS?'The entity':'Hold to expose'],['archive','02','Archive','All frames'],['dept','03','Departments',''],['lab','04','Laboratory','Experiments'],['practice','05','Practice','About'],['contact','06','Contact','Mail · Call']];
   function renderMenu(curRoom){
     menu.innerHTML = ROOMS.map(([h,n,t,s])=>{
       if (h==='dept') return `<div class="lab" style="padding-left:calc(var(--g) + 76px)"><span class="k">${n} · Departments</span></div><div class="deps">${visibleDepts().map(d=>`<a href="#${d.id==='lab'?'lab':'dept-'+esc(d.id)}">${esc(d.no)} · ${esc(d.name)} <sup style="margin-left:6px">${projOf(d.id).length}</sup></a>`).join('')}</div>`;
@@ -1025,7 +1336,8 @@ body:not(.mirror) .phero .pneg{display:none}
       const dark = roomName === 'darkroom';
       body.classList.toggle('lock', dark);
       views.forEach(n=>$('v-'+n).classList.toggle('on', n===roomName));
-      if (dark){ load(cur, false); $('crK').textContent='Practice'; $('crV').textContent=D.site.practiceLine; $('roomK').textContent='Safelight'; }
+      if (dark && CONSCIOUS){ $('crK').textContent='Entity'; $('crV').textContent=CNAME+' · conscious'; $('roomK').textContent='Core'; $('ctName').textContent=CNAME.toLowerCase(); coreEnter(); }
+      else if (dark){ load(cur, false); $('crK').textContent='Practice'; $('crV').textContent=D.site.practiceLine; $('roomK').textContent='Safelight'; }
       else {
         if (roomName==='archive'){ renderArchive(); label='Room 02'; sub='Archive'; }
         if (roomName==='dept'){ const d=renderDept(h.slice(5)); label='Room 03 · Department'; sub=d?d.name:'Not found'; }
@@ -1040,7 +1352,7 @@ body:not(.mirror) .phero .pneg{display:none}
         if (studio) armEditing();
       }
       curRoom = roomName==='dept' ? 'dept' : roomName;
-      document.title = dark ? 'Praxis Darkroom' : `${sub} · Praxis`;
+      document.title = dark ? (CONSCIOUS ? `${CNAME} · Core` : 'Praxis Darkroom') : `${sub} · Praxis`;
       posRead(); applyText(); fitTitles();
     };
     if (firstRoute || reduce) { apply(); firstRoute = false; return; }
