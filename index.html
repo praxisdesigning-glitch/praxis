@@ -406,6 +406,21 @@ body.lock .pvbadge{bottom:calc(var(--reel) + 8px)}
 @media(max-width:700px){:root{--ts:var(--ts-m,var(--ts-d,1));--sp:var(--sp-m,var(--sp-d,1));--sv:var(--sv-m,var(--sv-d,1))}}
 :where(.mega,.h,.phero .ptitle,.lede){text-align:var(--ta)}
 .fx img{object-position:var(--op,50% 50%);object-fit:var(--of,cover)}
+/* clean-up: no duplicate frame captions inside prints and index thumbnails */
+.pin .fx figcaption,.row .rth .fx figcaption,.row .rth .unx>*{display:none}
+/* mirrored outline title behind project headers: off unless design.mirrorTitle */
+body:not(.mirror) .phero .pneg{display:none}
+/* big titles: fitted titles keep the side margins; caps sit evenly between the lines */
+.mega.fitting{margin:0;padding-inline:var(--g)}
+.phero .ptitle{line-height:calc(.88*var(--tlh,1))}
+@supports (text-box:trim-both cap alphabetic){
+  .mega,.phero .ptitle{text-box:trim-both cap alphabetic}
+  .mega{padding-block:.1em}
+}
+@media(max-width:700px){
+  .phero{min-height:0}
+  .phero .pw{padding-block:calc(48px*var(--sv,1)) calc(40px*var(--sv,1))}
+}
 </style>
 </head>
 <body class="lock">
@@ -541,7 +556,11 @@ body.lock .pvbadge{bottom:calc(var(--reel) + 8px)}
     D.projects.forEach(pr => pr.frames.forEach(f => { f.src = swap(f.src); }));
     if (D.design?.logoImage) D.design.logoImage = swap(D.design.logoImage);
     const badge = document.createElement('div'); badge.className = 'pvbadge'; badge.textContent = 'Preview · draft'; document.body.appendChild(badge);
-    let t; addEventListener('storage', e => { if (e.key === 'praxis-draft' || e.key === 'praxis-pending') { clearTimeout(t); t = setTimeout(() => { sessionStorage.setItem('pv-scroll', String(scrollY)); location.reload(); }, 350); } });
+    const strip = raw => { try { const j = JSON.parse(raw); if (j?.design) delete j.design.tweaks; return JSON.stringify(j); } catch(_) { return raw; } };
+    let BASE = strip(localStorage.getItem('praxis-draft'));
+    let t; addEventListener('storage', e => {
+      if (e.key === 'praxis-draft' && strip(e.newValue) === BASE) { try { window.__praxisTweaks?.(JSON.parse(e.newValue).design?.tweaks); } catch(_) {} return; }
+      if (e.key === 'praxis-draft' || e.key === 'praxis-pending') { clearTimeout(t); t = setTimeout(() => { sessionStorage.setItem('pv-scroll', String(scrollY)); location.reload(); }, 350); } });
   }
 
   /* ---------- design settings from content.json ("design"), all optional ---------- */
@@ -549,10 +568,18 @@ body.lock .pvbadge{bottom:calc(var(--reel) + 8px)}
     display: {'Archivo':['Archivo:wdth,wght@62..125,800..900',900],'Anton':['Anton',400],'Bebas Neue':['Bebas+Neue',400],'Oswald':['Oswald:wght@700',700],'Big Shoulders Display':['Big+Shoulders+Display:wght@900',900],'Unbounded':['Unbounded:wght@800',800],'Syne':['Syne:wght@800',800],'Space Grotesk':['Space+Grotesk:wght@700',700],'Inter Tight':['Inter+Tight:wght@800',800],'Playfair Display':['Playfair+Display:wght@800',800],'Fraunces':['Fraunces:wght@800',800],'DM Serif Display':['DM+Serif+Display',400],'Instrument Serif':['Instrument+Serif',400]},
     text: {'IBM Plex Mono':'IBM+Plex+Mono:wght@400;500','JetBrains Mono':'JetBrains+Mono:wght@400;500','DM Mono':'DM+Mono:wght@400;500','Space Mono':'Space+Mono:wght@400;700','Inter':'Inter:wght@400;500','Manrope':'Manrope:wght@400;500','IBM Plex Sans':'IBM+Plex+Sans:wght@400;500','Work Sans':'Work+Sans:wght@400;500'}
   };
-  const DS = Object.assign({accent:'#E3341C', paper:'#ECE6DA', bg:'#070707', grain:100, titles:'fit-phone', displayFont:'Archivo', textFont:'IBM Plex Mono', titleCaps:true, titleSize:100, textSize:100, labelSize:100, spacing:100, corners:0, logoText:'PRAXIS', logoImage:'', logoHeight:22, openingWord:'Praxis', motion:'full'}, D.design||{});
+  const DS = Object.assign({accent:'#E3341C', paper:'#ECE6DA', bg:'#070707', grain:100, titles:'fit-phone', displayFont:'Archivo', textFont:'IBM Plex Mono', titleCaps:true, titleSize:100, textSize:100, labelSize:100, spacing:100, corners:0, logoText:'PRAXIS', logoImage:'', logoHeight:22, openingWord:'Praxis', motion:'full', scheme:'auto', lightBg:'#ECE6DA', lightPaper:'#151311', lightAccent:'#D2361F', mirrorTitle:false, tweaks:[]}, D.design||{});
   {
     const R = document.documentElement.style, hex = v => /^#[0-9a-fA-F]{6}$/.test(v||'');
     const num = (v,lo,hi,def) => { v = +v; return isNaN(v) ? def : Math.max(lo, Math.min(hi, v)); };
+    /* automatic light / dark: follows the visitor's phone or computer setting */
+    const forced = PREVIEW && (location.search.match(/[?&]scheme=(light|dark)/)||[])[1];
+    const mq = matchMedia('(prefers-color-scheme: light)');
+    const light = forced ? forced === 'light' : DS.scheme === 'light' || (DS.scheme === 'auto' && mq.matches);
+    if (!forced && DS.scheme === 'auto') mq.addEventListener?.('change', () => location.reload());
+    if (light) { DS.bg = DS.lightBg; DS.paper = DS.lightPaper; DS.accent = DS.lightAccent; DS.grain = num(DS.grain,0,200,100) * .6; }
+    document.documentElement.dataset.scheme = light ? 'light' : 'dark';
+    if (DS.mirrorTitle) document.body.classList.add('mirror');
     if (hex(DS.accent)) R.setProperty('--red', DS.accent);
     if (hex(DS.paper)) R.setProperty('--paper', DS.paper);
     if (hex(DS.bg)) {
@@ -586,14 +613,37 @@ body.lock .pvbadge{bottom:calc(var(--reel) + 8px)}
     if (fam.length) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + fam.map(f=>'family='+f).join('&') + '&display=swap'; document.head.appendChild(l); }
     if (DS.motion === 'calm') { reduce = true; document.body.classList.add('calm'); }
   }
+  /* ---------- tweaks: per-element adjustments made by tapping items in the editor ---------- */
+  const twStyle = document.createElement('style'); twStyle.id = 'praxis-tweaks'; document.head.appendChild(twStyle);
+  const tweakCSS = list => (Array.isArray(list) ? list : []).map(t => {
+    const ok = v => typeof v === 'string' && v.length < 600 && !/[{}<;@\\]/.test(v);
+    if (!t || !ok(t.sel) || !ok(t.route || '') || /"/.test(t.route||'')) return '';
+    const n = v => typeof v === 'number' && isFinite(v), d = [];
+    if (t.hide) d.push('display:none!important');
+    if (n(t.mt)) d.push(`margin-top:${t.mt}px!important`);
+    if (n(t.mb)) d.push(`margin-bottom:${t.mb}px!important`);
+    if (n(t.x) || n(t.y)) d.push(`translate:${+t.x||0}px ${+t.y||0}px`);
+    if (n(t.fs)) d.push(`font-size:${t.fs}px!important`);
+    if (n(t.lh)) d.push(`line-height:${t.lh}!important`);
+    if (n(t.ls)) d.push(`letter-spacing:${t.ls}em!important`);
+    if (['left','center','right'].includes(t.ta)) d.push(`text-align:${t.ta}!important`);
+    if (n(t.sc)) d.push(`scale:${t.sc/100}`);
+    if (n(t.op)) d.push(`opacity:${t.op/100}!important`);
+    if (!d.length) return '';
+    const pre = t.scope === 'all' ? '' : t.scope === 'type' && /^(p|dept)-/.test(t.route) ? `body[data-route^="${t.route.split('-')[0]}-"] ` : `body[data-route="${t.route}"] `;
+    const r = `${pre}${t.sel}{${d.join(';')}}`;
+    return t.dev === 'm' ? `@media(max-width:700px){${r}}` : t.dev === 'd' ? `@media(min-width:701px){${r}}` : r;
+  }).join('\n');
+  const applyTweaks = list => { twStyle.textContent = tweakCSS(list); };
+  applyTweaks(DS.tweaks); window.__praxisTweaks = applyTweaks;
   const WORD = String(DS.logoText || 'PRAXIS');
   /* big titles: "crop" bleeds past the edges; "fit-phone" fits them on phones; "fit" fits everywhere */
   const fitTitles = () => {
     const fit = DS.titles === 'fit' || (DS.titles !== 'crop' && innerWidth <= 700);
-    document.querySelectorAll('.view.on .mega').forEach(el => {
+    document.querySelectorAll('.view.on .mega,.view.on .dhero .h,.view.on .phero .ptitle').forEach(el => {
       el.style.fontSize = ''; el.classList.toggle('fitting', fit);
       if (!fit) return;
-      const w = el.parentElement.clientWidth - 8, sw = el.scrollWidth;
+      const cs = getComputedStyle(el), w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2, sw = el.scrollWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (sw > w) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * w / sw * .97) + 'px';
     });
   };
@@ -934,6 +984,7 @@ body.lock .pvbadge{bottom:calc(var(--reel) + 8px)}
   const views = ['archive','dept','project','lab','practice','contact'];
   function route(){
     const h = location.hash.slice(1) || 'darkroom';
+    document.body.dataset.route = h;
     let roomName = h, label = '', sub = '';
     if (h.startsWith('p-')) roomName = 'project'; else if (h.startsWith('dept-')) roomName = 'dept';
     const apply = () => {
