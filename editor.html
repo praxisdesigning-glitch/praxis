@@ -84,7 +84,46 @@ details.card>summary small{color:var(--dim);font-size:11px}
 }
 .pvover{position:fixed;inset:0;z-index:20;background:var(--black);display:none;flex-direction:column}
 .pvover.on{display:flex}
-.pvover.tw .pvframe{flex:0 0 52%}
+.mbar{display:flex;gap:6px;padding:6px;align-items:center;background:#0c0c0b;border-bottom:1px solid var(--line)}
+.mbar select{flex:1;min-width:0;padding:8px;font-size:15px}
+.stage{position:relative;flex:1;min-height:0}
+.stage .pvframe{position:absolute;inset:0}
+.fab{flex:none;min-height:40px;padding:0 10px;border:0;background:var(--red);color:#fff;font-size:13px;letter-spacing:.04em;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer}
+.fab.off{background:var(--paper);color:var(--black)}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:5;display:flex;flex-direction:column;background:var(--black);border-top:2px solid var(--red);box-shadow:0 -14px 34px rgba(0,0,0,.65);transition:height .22s ease}
+.grab{flex:none;padding:8px 14px 10px;touch-action:none;cursor:grab;user-select:none;display:grid;gap:2px}
+.grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
+.grab b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grab small{color:var(--dim);font-size:12px}
+.sbody{flex:1;overflow-y:auto;padding:0 14px 48px;overscroll-behavior:contain}
+.twnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0 10px}
+.twnav button{min-height:44px;border:1px solid var(--line);background:none;color:var(--paper);font-size:12px;padding:0 2px;cursor:pointer}
+.twnav button.on{background:var(--red);border-color:var(--red)}
+.chipsx{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scrollbar-width:none}
+.chipsx button{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--dim);font-size:13px;border-radius:20px;cursor:pointer}
+.chipsx button[aria-pressed=true]{background:var(--paper);color:var(--black);border-color:var(--paper)}
+.twsec{display:grid;gap:12px;padding:6px 0 14px}
+.tsl{display:grid;gap:6px}
+.tsl>span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.rng2{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 84px 44px;gap:6px;align-items:center}
+.rng2 input[type=range]{accent-color:var(--red);width:100%;height:36px}
+.stp{min-height:44px;min-width:44px;border:1px solid var(--line);background:none;color:var(--paper);font-size:20px;line-height:1;cursor:pointer}
+.nb{display:flex;align-items:center;border:1px solid var(--line);padding-right:6px}
+.nb input{width:100%;min-width:0;border:0;padding:10px 6px;font-size:15px;background:none}
+.nb small{color:var(--dim);font-size:11px}
+.info{border:1px solid var(--line);padding:12px;display:grid;gap:6px;font-size:13px;line-height:1.45}
+.info .big{font-size:15px;color:var(--paper);border-top:1px solid var(--line);padding-top:6px}
+.info .warn{color:#ffb199}
+.sugg{border:1px dashed var(--line);padding:12px;display:grid;gap:8px;font-size:13px;line-height:1.5}
+.sugg ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.sugg em{color:var(--dim);font-size:12px}
+.twall{border-top:1px solid var(--line);padding-top:10px}
+.twall summary{cursor:pointer;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);min-height:36px;display:flex;align-items:center}
+.twl small{display:block;color:var(--dim)}
+.recline{font-size:12px;color:var(--dim)}
+.recline b{color:var(--paper);font-weight:500}
+.recline .warn{color:#ffb199}
+@media(min-width:1000px){.rng2{grid-template-columns:36px minmax(0,1fr) 36px 84px 36px}.stp{min-width:36px;min-height:36px}}
 .twsheet{flex:1;overflow-y:auto;border-top:2px solid var(--red);padding:12px 14px 40px;background:var(--black)}
 .tw h3{margin:0 0 4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .tw .who{border:1px solid var(--line);padding:10px 12px;margin:8px 0 12px;font-size:13px;word-break:break-word}
@@ -155,7 +194,7 @@ details.card>summary small{color:var(--dim);font-size:11px}
 </div>
 <div class="toast" id="toast"></div>
 <input type="file" id="openJson" accept="application/json,.json" hidden>
-<input type="file" id="pickImg" accept="image/*" hidden>
+<input type="file" id="pickImg" accept="image/*" hidden><input type="file" id="pickFont" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2,application/font-sfnt,application/x-font-ttf,application/octet-stream" hidden>
 
 <script>
 {
@@ -195,7 +234,7 @@ details.card>summary small{color:var(--dim);font-size:11px}
     else if (live) { D = live; $('src').textContent = 'Editing the live content.json'; }
     else if (draft) { D = draft; dirty = true; $('src').textContent = 'Draft on this phone'; }
     else { $('src').textContent = 'No content found'; app.innerHTML = `<div class="card" style="margin-top:20px"><p>Open this page from your published site, or load a content.json file.</p><button class="btn pri" id="bOpen0">Open content.json</button></div>`; $('bOpen0').onclick=()=>$('openJson').click(); return; }
-    render(); status();
+    loadMyFonts(); render(); status();
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(_){} };
   const touch = () => { dirty = true; save(); status(); };
@@ -245,7 +284,8 @@ details.card>summary small{color:var(--dim);font-size:11px}
           return `<div class="frame"><div class="thumb">${src?`<img src="${esc(src)}" style="object-position:${FOCPOS[f.focus]||'50% 50%'};object-fit:${f.fit==='contain'?'contain':'cover'}" alt="" onerror="this.replaceWith('Upload to work/')">`:'No image'}</div>
             <div style="display:grid;gap:8px">
               ${field(f,'label','Caption')}
-              ${select(f,'ratio','Shape',RATIOS)}
+              ${select(f,'ratio','Shape',RATIOS.some(x=>x[0]===f.ratio)?RATIOS:[[f.ratio,'Custom '+f.ratio.replace('/',':')],...RATIOS],render)}
+              <div class="recline">Upload at <b>${recSize(p,k).join(' × ')} px</b> · ${esc(f.ratio.replace('/',':'))}<span class="imgchk" data-p="${esc(p.id)}" data-k="${k}"></span></div>
               ${f.src?select(f,'focus','Crop position · which part stays in view',FOCUS,render)+select(f,'fit','Fit',[['cover','Fill the frame (crops edges)'],['contain','Show the whole image']],render):''}
               <div class="row"><button class="btn sm" id="${act(()=>{imgTarget={f};$('pickImg').click();})}">${f.src?'Change image':'Choose image'}</button>
               ${f.src?`<button class="btn sm" id="${act(()=>{f.src='';touch();render();})}">Remove image</button>`:''}
@@ -285,6 +325,11 @@ details.card>summary small{color:var(--dim);font-size:11px}
       sec('Departments', `${D.departments.map(d=>`<div class="card"><header><strong>${esc(d.no)} · ${esc(d.short)}</strong></header>${field(d,'name','Full name')}${field(d,'short','Short name')}${d.layout!=='lab'?select(d,'layout','Project layout',LAYOUTS):''}${field(d,'intro','Introduction',{long:true})}</div>`).join('')}<em style="color:var(--dim);font-size:12px">A department with no projects is hidden on the site.</em>`, openS.has('Departments')) +
       sec('Laboratory', field(s,'labIntro','Laboratory introduction',{long:true}), openS.has('Laboratory'));
     if (tab === 'design') app.innerHTML = designUI(openS);
+    queueMicrotask(() => document.querySelectorAll('.frame').forEach(fr => {
+      const img = fr.querySelector('.thumb img'), sp = fr.querySelector('.imgchk'); if (!img || !sp) return;
+      const go = () => { const p = D.projects.find(x=>x.id===sp.dataset.p); if (!p || !img.naturalWidth) return; const c = imgCheck(p, +sp.dataset.k, img.naturalWidth, img.naturalHeight); sp.innerHTML = `<br><span class="${c.mismatch?'warn':''}">${esc(c.text)}</span>`; };
+      if (img.complete) go(); else img.addEventListener('load', go, {once:true});
+    }));
     if (tab === 'tweak') twRender();
     buildPreview();
   }
@@ -293,8 +338,9 @@ details.card>summary small{color:var(--dim);font-size:11px}
   function range(obj, key, label, min, max, step, unit, hint){
     const id='f'+(++uid);
     queueMicrotask(()=>{ const el=$(id); if(el) el.oninput=()=>{ obj[key]=+el.value; $(id+'o').textContent=el.value+unit; touch(); }; });
-    const rs = `<button class="btn sm" style="min-height:32px;padding:0 8px" title="Back to default" aria-label="Reset ${esc(label)}" id="${act(()=>{obj[key]=DEF[key];touch();render();})}">↺</button>`;
-    return `<label class="f"><span>${esc(label)}</span><div class="rng" style="grid-template-columns:minmax(0,1fr) 56px auto"><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${esc(obj[key])}"><output id="${id}o">${esc(obj[key])}${unit}</output>${rs}</div>${hint?`<em>${esc(hint)}</em>`:''}</label>`;
+    const rs = `<button class="stp" title="Back to default" aria-label="Reset ${esc(label)}" id="${act(()=>{obj[key]=DEF[key];touch();render();})}">↺</button>`;
+    const [mi, pl] = stepper(id, step);
+    return `<label class="f"><span>${esc(label)}</span><div class="rng" style="grid-template-columns:44px minmax(0,1fr) 44px 56px auto">${mi}<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${esc(obj[key])}">${pl}<output id="${id}o">${esc(obj[key])}${unit}</output>${rs}</div>${hint?`<em>${esc(hint)}</em>`:''}</label>`;
   }
   function color(obj, key, label, hint){
     const id='f'+(++uid);
@@ -324,9 +370,12 @@ details.card>summary small{color:var(--dim);font-size:11px}
         ${color(ds,'lightAccent','Accent','Default #D2361F')}
         ${range(ds,'grain','Film grain',0,200,10,'%','100% is the original; 0% turns it off')}`, has('Theme & colour')) +
       sec('Typography', `
-        ${select(ds,'displayFont','Display font · big titles',Object.keys(DFONTS).map(k=>[k,k]),render)}
+        <label class="f"><span>Your own fonts</span></label>
+        ${(ds.fonts||[]).length ? `<div class="twl">${ds.fonts.map((f,i)=>`<div><span style="font-family:'${esc(f.name)}';font-size:18px">${esc(f.name)}<small>${esc(f.src)}${newImages[f.src]?' · new, upload it':''}</small></span><button class="btn sm red" aria-label="Remove font" id="${act(()=>{ ds.fonts.splice(i,1); if(ds.displayFont===f.name) ds.displayFont='Archivo'; if(ds.textFont===f.name) ds.textFont='IBM Plex Mono'; touch(); render(); })}">✕</button></div>`).join('')}</div>` : '<em style="color:var(--dim);font-size:12px">Upload a .ttf, .otf, .woff or .woff2 file from your phone. Check the font licence allows use on a website.</em>'}
+        <button class="btn sm" id="${act(()=>pickFont(null))}">+ Upload a font file</button>
+        ${select(ds,'displayFont','Display font · big titles',[...Object.keys(DFONTS).map(k=>[k,k]),...(ds.fonts||[]).map(f=>[f.name,'★ '+f.name])],render)}
         <div class="sample" style="font-family:'${esc(ds.displayFont)}',sans-serif"><b style="font-weight:${df?.[1]||900};text-transform:${ds.titleCaps===false?'none':'uppercase'}">Archive Praxis</b></div>
-        ${select(ds,'textFont','Text font · body and labels',Object.keys(TFONTS).map(k=>[k,k]),render)}
+        ${select(ds,'textFont','Text font · body and labels',[...Object.keys(TFONTS).map(k=>[k,k]),...(ds.fonts||[]).map(f=>[f.name,'★ '+f.name])],render)}
         <div class="sample" style="font-family:'${esc(ds.textFont)}',monospace"><small>With over 6 years of experience in graphic design and photography. FRAME 05A · PRX 5063</small></div>
         <div class="chk"><label><input type="checkbox" id="${act(el=>{ds.titleCaps=el.checked;touch();render();})}" ${ds.titleCaps!==false?'checked':''}>Titles in CAPITALS</label></div>
         <em style="color:var(--dim);font-size:12px">Only Archivo has the stretching width animation; other fonts keep a fixed width.</em>
@@ -368,11 +417,28 @@ details.card>summary small{color:var(--dim);font-size:11px}
   const pvUrl = () => './?preview' + (pvScheme ? '&scheme='+pvScheme : '') + '#' + pvRoom;
   const paneOn = () => { const p=$('pane'); return !!p && getComputedStyle(p).display !== 'none'; };
   const curFrame = () => $('pvover').classList.contains('on') ? $('pvIO') : $('pvIP');
-  function openOverlay(){ save(); savePending(); const o=$('pvover'); o.innerHTML = pvHTML('O') + (tab==='tweak' ? '<div class="twsheet tw" id="twSheet"></div>' : ''); o.classList.toggle('tw', tab==='tweak'); o.classList.add('on'); wirePv('O'); if (tab==='tweak') twRender(); }
-  function pvHTML(where){
-    const rooms = [['darkroom','Darkroom'],['archive','Archive'],['lab','Laboratory'],['practice','Practice'],['contact','Contact']]
+  function openOverlay(){
+    save(); savePending(); const o=$('pvover');
+    if (tab !== 'tweak') { o.innerHTML = pvHTML('O'); o.classList.remove('tw'); o.classList.add('on'); wirePv('O'); return; }
+    const scN = {'':'◐ Device', dark:'● Dark', light:'○ Light'};
+    o.innerHTML = `<div class="mbar"><select id="pvSelO" aria-label="Page">${pvRooms().map(([v,t])=>`<option value="${esc(v)}" ${v===pvRoom?'selected':''}>${esc(t)}</option>`).join('')}</select>
+        <button class="fab" id="twFab"></button><button class="btn sm" id="pvCyc" aria-label="Light or dark preview">${scN[pvScheme]}</button><button class="btn sm pri" id="pvX">Done</button></div>
+      <div class="stage"><div class="pvframe"><iframe id="pvIO" title="Your site" src="${esc(pvUrl())}"></iframe></div>
+        <div class="sheet" id="twSheetBox"><div class="grab" id="twGrab"></div><div class="sbody" id="twSheet"></div></div></div>`;
+    o.classList.add('on','tw');
+    const f = $('pvIO');
+    f.addEventListener('load', () => twAttach(f));
+    $('pvSelO').onchange = e => { pvRoom = e.target.value; f.src = pvUrl(); };
+    $('pvCyc').onclick = () => { pvScheme = pvScheme==='' ? 'dark' : pvScheme==='dark' ? 'light' : ''; openOverlay(); };
+    $('pvX').onclick = () => { o.classList.remove('on','tw'); o.innerHTML=''; twClear(); setTab('content'); };
+    $('twFab').onclick = () => { TW.pick = !TW.pick; twSync(); twRender(); if (!TW.pick) TW.setSheet?.('peek'); toast(TW.pick ? 'Selecting: tap anything to edit it' : 'Browsing: links work, tap to move around'); };
+    wireSheet(); twRender();
+  }
+  const pvRooms = () => [['darkroom','Darkroom'],['archive','Archive'],['lab','Laboratory'],['practice','Practice'],['contact','Contact']]
       .concat(D.departments.filter(d=>d.id!=='lab').map(d=>['dept-'+d.id,'Dept · '+d.short]))
       .concat(D.projects.map(p=>['p-'+p.id,'Project · '+p.title]));
+  function pvHTML(where){
+    const rooms = pvRooms();
     return `<div class="pvbar"><select id="pvSel${where}" aria-label="Room to preview">${rooms.map(([v,t])=>`<option value="${esc(v)}" ${v===pvRoom?'selected':''}>${esc(t)}</option>`).join('')}</select>
       ${where==='P'?`<button class="btn sm" id="pvW${where}">${pvPhone?'Full width':'Phone width'}</button>`:''}
       <span class="seg" role="group" aria-label="Light or dark preview">${[['','Device'],['dark','Dark'],['light','Light']].map(([v,t])=>`<button data-sc="${v}" aria-pressed="${pvScheme===v}">${t}</button>`).join('')}</span>
@@ -399,8 +465,8 @@ details.card>summary small{color:var(--dim);font-size:11px}
   addEventListener('resize', ()=>buildPreview());
 
   /* ---------- TAP TO EDIT: select anything in the preview and adjust it ---------- */
-  const TW = {sel:null, route:'', el:null, dev:'b', scope:'page', label:''};
-  const TWP = ['hide','mt','mb','x','y','fs','lh','ls','ta','sc','op'];
+  const TW = {sel:null, route:'', el:null, f:null, dev:'b', scope:'page', label:'', pick:true, tab:''};
+  const TWP = ['hide','mt','mb','pd','x','y','fs','lh','ls','ta','sc','op','ff','fw','co','txt'];
   const twList = () => { if (!D.design) D.design = Object.assign({}, DEF); if (!Array.isArray(D.design.tweaks)) D.design.tweaks = []; return D.design.tweaks; };
   const routeOf = f => { try { return f.contentWindow.location.hash.slice(1) || 'darkroom'; } catch(_) { return ''; } };
   const fmt = v => String(Math.round(v*1000)/1000);
@@ -408,7 +474,7 @@ details.card>summary small{color:var(--dim);font-size:11px}
   const twFind = () => twList().find(twSame);
   const twGet = () => { let t = twFind(); if (!t) { t = {sel:TW.sel, route:TW.route, scope:TW.scope, dev:TW.dev, label:TW.label}; twList().push(t); } return t; };
   const twPrune = () => { D.design.tweaks = twList().filter(t => TWP.some(k => t[k] !== undefined && t[k] !== false && t[k] !== '')); };
-  const twLive = () => { try { curFrame()?.contentWindow?.__praxisTweaks?.(twList()); } catch(_) {} };
+  const twLive = () => { try { curFrame()?.contentWindow?.__praxisTweaks?.(twList()); } catch(_) {} requestAnimationFrame(()=>setTimeout(twDims, 60)); };
   const twCommit = () => { twPrune(); touch(); twLive(); };
   function twPath(el){
     const parts = []; let n = el;
@@ -420,138 +486,299 @@ details.card>summary small{color:var(--dim);font-size:11px}
     if (!parts.length || !parts[0].startsWith('#')) parts.unshift('body');
     return parts.join(' > ');
   }
+  const isImg = el => !!el && (el.matches('img,figure.fx,.thumb') || !!el.closest('figure.fx'));
   function twName(el){
-    const txt = (el.innerText||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,48);
-    const kind = el.matches('img,figure,.fx,.pin,.thumb') || el.closest('figure.fx') ? 'Image'
-      : el.matches('h1,h2,h3,.mega,.h,.h3,.ptitle,.rt,strong,.brand') ? 'Title'
-      : el.matches('p,.txt,.lede') ? 'Paragraph' : el.matches('a,button') ? 'Link / button'
-      : el.children.length > 2 ? 'Group' : 'Text';
-    return kind + (txt ? ` · “${txt}${txt.length===48?'…':''}”` : '');
+    const txt = (el.innerText||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,40);
+    const kind = isImg(el) ? 'Image' : el.matches('h1,h2,h3,.mega,.h,.h3,.ptitle,.rt,strong,.brand') ? 'Title'
+      : el.matches('p,.txt,.lede') ? 'Paragraph' : el.matches('a,button') ? 'Link / button' : el.children.length > 1 ? 'Block' : 'Text';
+    return kind + (txt && kind!=='Image' ? ` · “${txt}${txt.length===40?'…':''}”` : '');
   }
+  const twSize = () => { const el = TW.el; if (!el) return ''; const r = el.getBoundingClientRect(); return `${Math.round(r.width)} × ${Math.round(r.height)} px`; };
+  function twDims(){ document.querySelectorAll('.twdim').forEach(n => n.textContent = twSize()); }
+
+  /* preview wiring */
   function twAttach(f){
     let d; try { d = f.contentDocument; } catch(_) { return; }
     if (!d || !d.head) return;
     if (!d.__tw) {
       d.__tw = 1;
       const st = d.createElement('style');
-      st.textContent = 'html.tw-on body *{cursor:crosshair!important}html.tw-on [data-tw-h]{outline:1px dashed #E3341C!important;outline-offset:1px}[data-tw-s]{outline:2px solid #E3341C!important;outline-offset:2px}html.tw-on .pvbadge{display:none}';
+      st.textContent = 'html.tw-on.tw-pick body *{cursor:crosshair!important}html.tw-on.tw-pick [data-tw-h]{outline:1px dashed #E3341C!important;outline-offset:1px}html.tw-on [data-tw-s]{outline:2px solid #E3341C!important;outline-offset:2px;box-shadow:0 0 0 9999px rgba(0,0,0,.18)!important}html.tw-on .pvbadge{display:none}';
       d.head.appendChild(st);
-      d.addEventListener('pointerover', e => { if (tab!=='tweak') return; d.querySelectorAll('[data-tw-h]').forEach(n=>n.removeAttribute('data-tw-h')); if (e.target.nodeType===1 && e.target!==d.body) e.target.setAttribute('data-tw-h',''); }, true);
-      ['pointerdown','mousedown'].forEach(ev => d.addEventListener(ev, e => { if (tab==='tweak') e.stopPropagation(); }, true));
-      d.addEventListener('click', e => { if (tab!=='tweak') return; e.preventDefault(); e.stopPropagation(); const t = e.target; if (t.nodeType===1 && t!==d.body && t!==d.documentElement) twSelect(f, t); }, true);
-      f.contentWindow.addEventListener('hashchange', () => { if (tab==='tweak') twReselect(f); });
+      const picking = () => tab==='tweak' && TW.pick;
+      d.addEventListener('pointerover', e => { if (!picking()) return; d.querySelectorAll('[data-tw-h]').forEach(n=>n.removeAttribute('data-tw-h')); if (e.target.nodeType===1 && e.target!==d.body) e.target.setAttribute('data-tw-h',''); }, true);
+      ['pointerdown','mousedown'].forEach(ev => d.addEventListener(ev, e => { if (picking()) e.stopPropagation(); }, true));
+      d.addEventListener('click', e => { if (!picking()) return; e.preventDefault(); e.stopPropagation(); const t = e.target; if (t.nodeType===1 && t!==d.body && t!==d.documentElement) twSelect(f, t); }, true);
+      f.contentWindow.addEventListener('hashchange', () => { pvRoom = routeOf(f); document.querySelectorAll('select[id^=pvSel]').forEach(s => { if ([...s.options].some(o=>o.value===pvRoom)) s.value = pvRoom; }); if (tab==='tweak') twReselect(f); });
     }
     d.documentElement.classList.toggle('tw-on', tab==='tweak');
+    d.documentElement.classList.toggle('tw-pick', tab==='tweak' && TW.pick);
     twReselect(f);
   }
   function twReselect(f){
-    let d; try { d = f.contentDocument; } catch(_) { return; }
+    let d; try { d = f?.contentDocument; } catch(_) { return; }
     if (!d) return;
     d.querySelectorAll('[data-tw-s]').forEach(n=>n.removeAttribute('data-tw-s'));
     const had = !!TW.el; TW.el = null;
     if (tab!=='tweak' || !TW.sel || (TW.scope!=='all' && TW.route!==routeOf(f))) return;
     setTimeout(() => {
-      const el = d.querySelector(TW.sel); if (!el) return;
-      el.setAttribute('data-tw-s',''); TW.el = el;
-      if (!had && !document.activeElement?.matches('textarea,input[type=text]')) twRender();
+      let el; try { el = d.querySelector(TW.sel); } catch(_) {}
+      if (!el) return;
+      el.setAttribute('data-tw-s',''); TW.el = el; TW.f = f;
+      if (!had && !document.activeElement?.matches('textarea,input')) twRender(); else twDims();
     }, 450);
   }
   function twSync(){ ['pvIP','pvIO'].forEach(id => { const f = $(id); if (f) twAttach(f); }); }
   function twClear(){ TW.sel = null; TW.el = null; }
   function twSelect(f, el){
+    if (!el || el.nodeType!==1 || el.tagName==='BODY' || el.tagName==='HTML') return;
     f.contentDocument.querySelectorAll('[data-tw-s]').forEach(n=>n.removeAttribute('data-tw-s'));
     el.setAttribute('data-tw-s','');
+    const keepTab = TW.sel && TW.tab;
     Object.assign(TW, {f, el, sel:twPath(el), route:routeOf(f), label:twName(el), dev: f.contentWindow.innerWidth<=700 ? 'm' : 'd', scope: el.closest('.bar,.menu') ? 'all' : 'page'});
+    const secs = twSections(); if (!keepTab || !secs.includes(TW.tab)) TW.tab = secs[0];
     twRender();
+    if (TW.setSheet && $('twSheetBox')?.dataset.s==='peek') TW.setSheet('half');
     $('twSheet')?.scrollTo(0,0);
+    setTimeout(() => twScrollTo(f, el), 280);
+  }
+  function twScrollTo(f, el){
+    const box = $('twSheetBox'); if (!box || !el.isConnected) return;
+    const w = f.contentWindow, r = el.getBoundingClientRect(), vis = f.clientHeight - box.offsetHeight;
+    if (r.top < 8 || r.bottom > vis - 8) w.scrollTo({top: Math.max(0, w.scrollY + r.top - Math.max(12, (vis - Math.min(r.height, vis)) / 2)), behavior:'smooth'});
+  }
+  function twMove(dir){
+    const el = TW.el; if (!el) return;
+    const n = dir==='up' ? el.parentElement : dir==='in' ? el.firstElementChild : dir==='prev' ? el.previousElementSibling : el.nextElementSibling;
+    if (n && n.tagName!=='BODY') twSelect(TW.f||curFrame(), n); else toast(dir==='in' ? 'Nothing smaller inside' : dir==='up' ? 'This is the biggest block' : 'Nothing there');
   }
   function twGo(t){
     Object.assign(TW, {sel:t.sel, route:t.route, scope:t.scope, dev:t.dev, label:t.label, el:null});
     const f = curFrame();
-    if (f && t.scope!=='all' && routeOf(f)!==t.route) { pvRoom = t.route; const s = f.closest('.pvframe')?.previousElementSibling?.querySelector('select'); if (s) s.value = t.route; f.src = pvUrl(); }
+    if (f && t.scope!=='all' && routeOf(f)!==t.route) { pvRoom = t.route; f.src = pvUrl(); }
     else if (f) twReselect(f);
-    twRender();
+    TW.tab = ''; twRender();
   }
   const pvRebuild = () => { if ($('pvover').classList.contains('on')) openOverlay(); else buildPreview(true); };
   const seg = (opts, cur, fn) => `<div class="seg">${opts.filter(Boolean).map(([v,t])=>`<button aria-pressed="${cur===v}" id="${act(()=>fn(v))}">${esc(t)}</button>`).join('')}</div>`;
+
+  /* number control: − slider + , value you can type, ↺ */
+  function stepper(id, step){
+    return [`<button class="stp" aria-label="Less" id="${act(()=>bump(id,-step))}">−</button>`, `<button class="stp" aria-label="More" id="${act(()=>bump(id,step))}">+</button>`];
+  }
+  function bump(id, d){ const el = $(id); if (!el) return; const v = Math.min(+el.max, Math.max(+el.min, Math.round((+el.value + d)*1000)/1000)); el.value = v; el.dispatchEvent(new Event('input')); }
   function twSlider(key, label, min, max, step, unit, base){
     const t = twFind(), has = !!t && typeof t[key]==='number', v = has ? t[key] : base, id = 'f'+(++uid);
-    queueMicrotask(() => { const el = $(id); if (!el) return; el.oninput = () => { twGet()[key] = +el.value; $(id+'o').textContent = fmt(+el.value)+unit; twCommit(); }; });
-    const rs = `<button class="btn sm" style="min-height:32px;padding:0 8px" aria-label="Reset ${esc(label)}" id="${act(()=>{ const T = twFind(); if (T) delete T[key]; twCommit(); twRender(); })}">↺</button>`;
-    return `<label class="f"><span>${esc(label)}${has?' <b style="color:var(--red)">●</b>':''}</span><div class="rng" style="grid-template-columns:minmax(0,1fr) 64px auto"><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"><output id="${id}o">${fmt(v)}${unit}</output>${rs}</div></label>`;
+    queueMicrotask(() => {
+      const el = $(id), nb = $(id+'n'); if (!el) return;
+      el.oninput = () => { twGet()[key] = +el.value; nb.value = fmt(+el.value); twCommit(); };
+      nb.onchange = () => { const x = parseFloat(nb.value); if (isNaN(x)) { nb.value = fmt(+el.value); return; } if (x > +el.max) el.max = x; if (x < +el.min) el.min = x; el.value = x; twGet()[key] = x; twCommit(); };
+    });
+    const [mi, pl] = stepper(id, step);
+    const rs = has ? `<button class="stp" aria-label="Back to the original" title="Back to the original" id="${act(()=>{ const T = twFind(); if (T) delete T[key]; twCommit(); twRender(); })}">↺</button>` : '<span></span>';
+    return `<div class="f tsl"><span>${esc(label)}${has?' <b style="color:var(--red)">● changed</b>':''}</span>
+      <div class="rng2">${mi}<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${esc(label)}">${pl}<label class="nb"><input id="${id}n" type="number" inputmode="decimal" step="${step}" value="${fmt(v)}" aria-label="${esc(label)} value"><small>${unit}</small></label>${rs}</div></div>`;
+  }
+
+  /* image guidance: sizes, ratio checks and briefs */
+  const ratioNum = r => { const m = /^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(r||''); return m ? m[1]/m[2] : 4/3; };
+  const ratioName = r => (RATIOS.find(x=>x[0]===r)?.[1]) || r.replace('/',':');
+  function recSize(p, k){
+    const r = ratioNum(p.frames[k].ratio), long = k===0 ? 2400 : 1600;
+    return r >= 1 ? [long, Math.round(long/r)] : [Math.round(long*r), long];
+  }
+  const COMMON = [[21,9],[16,9],[3,2],[4,3],[5,4],[1,1],[4,5],[3,4],[2,3],[9,16]];
+  function ratioOf(w, h){ const r = w/h; const c = COMMON.find(([a,b]) => Math.abs(a/b - r)/r < .025); if (c) return c.join('/'); const g = (a,b)=>b?g(b,a%b):a, d = g(w,h); return `${w/d}/${h/d}`; }
+  function imgCheck(p, k, nw, nh){
+    const f = p.frames[k], [rw, rh] = recSize(p, k), want = ratioNum(f.ratio), have = nw/nh, out = [];
+    out.push(`Your image: ${nw} × ${nh} px (${ratioOf(nw,nh).replace('/',':')}).`);
+    const diff = Math.abs(have - want) / want;
+    if (diff > .03 && f.fit!=='contain') out.push(have > want ? `It is wider than the frame, so the sides get cropped (about ${Math.round((1-want/have)*100)}%).` : `It is taller than the frame, so the top and bottom get cropped (about ${Math.round((1-have/want)*100)}%).`);
+    else out.push('Shape matches the frame.');
+    if (Math.max(nw,nh) < Math.max(rw,rh) * .6) out.push(`Low resolution for this spot: it may look soft. Aim for ${rw} × ${rh} px.`);
+    return {text: out.join(' '), mismatch: diff > .03, ratio: ratioOf(nw,nh)};
+  }
+  const DEPT_TIPS = {
+    brand:'Show the identity working: the logo lockup on its brand colour first, then real applications such as stationery, signage or social posts.',
+    graphic:'Show the artwork flat and straight-on with some breathing room around it; one in-context or mockup shot helps.',
+    packaging:'Lead with a clean pack shot on a plain backdrop, then in-hand, shelf or close-ups of print finishes.',
+    digital:'Use crisp screen captures or device mockups; keep the interface large enough to read on a phone.',
+    motion:'Use a strong key frame from the film, not a blurry in-between frame.',
+    photo:'Use the final graded photograph and keep the grade consistent across the whole set.',
+    lab:'Experiments are welcome here: tests, process shots, before and after.'
+  };
+  function brief(p, k){
+    const f = p.frames[k], r = ratioNum(f.ratio), L = (f.label||'').toLowerCase(), tips = [];
+    tips.push(k===0 ? 'Main visual: the first image people see, on the light table, in the index and at the top of the project page. Use your single strongest image.' : `Supporting frame ${k+1} of ${p.frames.length}: add something the main visual does not show.`);
+    tips.push(r > 1.9 ? 'Very wide shape: panoramas, wide scenes, banners, website headers.' : r > 1.2 ? 'Landscape shape: in-context shots, wide compositions, spreads.' : r > .95 ? 'Square shape: details, logos, social posts, product close-ups.' : r > .7 ? 'Portrait shape: people, posters, packaging fronts, vertical details.' : 'Tall phone shape: phone screens, stories, reel stills, posters.');
+    const kw = [[/billboard|in situ|in context|scene/,'The label suggests showing it placed in the real world or in a realistic mockup.'],[/logo/,'Logo on a solid colour, centred, with generous margin.'],[/detail/,'A close-up of texture, type or a print finish.'],[/device|screen|wallpaper/,'A screen design, ideally inside a device frame.'],[/poster|post|graphic/,'The artwork itself, flat and straight-on.'],[/product|can|garment/,'A product shot with even light on a plain background.'],[/hero|lead/,'Your most striking image of the project.'],[/metro|photo/,'A finished photograph from the series.']];
+    kw.forEach(([re,t]) => { if (re.test(L)) tips.push(t); });
+    [...new Set(p.depts||[])].forEach(id => DEPT_TIPS[id] && tips.push(DEPT_TIPS[id]));
+    const sc = (D.design||{}).scheme || 'auto';
+    tips.push(sc==='dark' ? 'The site is dark: images with deep shadows and rich contrast sit best; avoid big pure-white borders.' : sc==='light' ? 'The site is light: avoid heavy black borders; clean, bright images sit best.' : 'The site switches between dark and light with the visitor’s phone, so avoid images with hard white or black borders.');
+    if (f.fit!=='contain') tips.push('Keep the subject away from the edges: the frame can crop a little on different screens.');
+    return [...new Set(tips)];
+  }
+  function claudePrompt(p, k, shown){
+    const f = p.frames[k], [rw, rh] = recSize(p, k), deps = (p.depts||[]).map(id => D.departments.find(d=>d.id===id)?.name || id).join(', ');
+    return `I'm choosing images for my design portfolio website and want your help with one image slot.
+
+Project: ${p.title}${p.classification ? ' (' + p.classification + ')' : ''}
+Departments: ${deps || 'not set'}
+Key piece: ${p.piece || 'not set'}
+Project introduction: ${p.intro || 'not written yet'}
+
+The slot: "${f.label || 'Frame'}", image ${k+1} of ${p.frames.length}${k===0 ? ' (the main visual of the project)' : ''}.
+Shape: ${ratioName(f.ratio)} (${f.ratio.replace('/',':')}). Shown at about ${shown || 'full width'} on screen. I will upload it at ${rw} × ${rh} px.
+Site style: a darkroom / film-photography theme, ${((D.design||{}).scheme||'auto')==='auto' ? 'dark or light depending on the visitor’s phone' : (D.design.scheme + ' background')}, accent colour ${(D.design||{}).accent || '#E3341C'}.
+
+I'll attach my candidate images. Please tell me which one works best in this slot and why, how to crop it for ${f.ratio.replace('/',':')}, and any edits to make. If none fit, describe the image or design I should create for this slot.`;
+  }
+
+  /* panel sections */
+  function twSections(){
+    const el = TW.el, out = [];
+    if (!TW.sel) return out;
+    if (isImg(el)) out.push('Image');
+    if (el && !isImg(el)) out.push('Text');
+    out.push('Spacing', 'Position', 'Style');
+    if (el && !isImg(el)) out.splice(out.indexOf('Style'), 0, 'Font');
+    if (twProjectId(el)) out.push('Project');
+    out.push('Applies to');
+    return out;
   }
   function twProjectId(el){
     return el?.closest('[data-id]')?.dataset.id || el?.closest('a[href^="#p-"]')?.getAttribute('href').slice(3) || el?.closest('[data-p]')?.dataset.p || (TW.route.startsWith('p-') ? TW.route.slice(2) : '');
   }
-  function twPanel(){
-    const list = twList();
-    const listUI = `<div class="grp"><strong>All your tap edits (${list.length})</strong>${list.length ? `<div class="twl">${list.map((t,i)=>`<div><span title="${esc(t.label)}">${esc(t.label||t.sel)} · ${esc(t.scope==='all'?'every page':t.scope==='type'?'all '+(t.route.startsWith('p-')?'project':'department')+' pages':t.route)} · ${t.dev==='m'?'phone':t.dev==='d'?'computer':'both'}${t.hide?' · hidden':''}</span><button class="btn sm" id="${act(()=>twGo(t))}">Select</button><button class="btn sm red" aria-label="Remove" id="${act(()=>{ list.splice(i,1); twCommit(); twRender(); })}">✕</button></div>`).join('')}</div>` : '<p class="hint">None yet.</p>'}</div>`;
-    let body = '<p class="hint" style="border:1px dashed var(--line);padding:14px">Nothing selected. Tap a title, paragraph, image, label or block in the preview.</p>';
-    if (TW.sel) {
-      const el = TW.el, w = el?.ownerDocument.defaultView, cs = el ? w.getComputedStyle(el) : null, t = twFind() || {};
-      const fs0 = cs ? parseFloat(cs.fontSize) : 16, lh0 = cs ? (cs.lineHeight==='normal' ? 1.2 : parseFloat(cs.lineHeight)/fs0) : 1, ls0 = cs ? (parseFloat(cs.letterSpacing)||0)/fs0 : 0;
+  const fontNames = () => [...Object.keys(DFONTS), ...Object.keys(TFONTS).filter(k=>!DFONTS[k]), ...(D.design?.fonts||[]).map(f=>f.name)];
+  function twSection(name){
+    const el = TW.el, w = el?.ownerDocument.defaultView, cs = el ? w.getComputedStyle(el) : null, t = twFind() || {};
+    const fs0 = cs ? parseFloat(cs.fontSize) : 16, lh0 = cs ? (cs.lineHeight==='normal' ? 1.2 : parseFloat(cs.lineHeight)/fs0) : 1, ls0 = cs ? (parseFloat(cs.letterSpacing)||0)/fs0 : 0;
+    if (name==='Text') {
+      const ed = el?.closest('[data-e]');
+      if (ed) { const ks = ed.dataset.e.split('.'), last = ks.pop(), o = ks.reduce((o,k)=>o?.[k], D); if (o && typeof o[last]==='string') return field(o,last,'Edit the words',{long:true,rows:4,hint:'This text is part of your content, so it changes everywhere it appears.'}) + twAlign(t); }
+      if (el && !el.children.length) {
+        const id = 'f'+(++uid);
+        queueMicrotask(() => { const ta = $(id); if (ta) ta.oninput = () => { const T = twGet(); T.txt = ta.value; twCommit(); }; });
+        return `<label class="f"><span>Edit the words</span><textarea id="${id}" rows="3">${esc(typeof t.txt==='string' ? t.txt : (el.dataset.twOrig ?? el.textContent))}</textarea><em>Changes this text on this page only (see Applies to).</em></label>
+          ${typeof t.txt==='string' ? `<button class="btn sm" id="${act(()=>{ const T = twFind(); if (T) delete T.txt; twCommit(); twRender(); })}">Restore the original words</button>` : ''}` + twAlign(t);
+      }
+      return `<p class="hint">This block holds several pieces of text. Tap <b>Inside ↓</b> above, or tap the exact words in the preview, to edit one of them.</p>` + twAlign(t);
+    }
+    if (name==='Font') {
+      const opts = [['','As designed'], ...fontNames().map(n=>[n,n])];
+      const id = 'f'+(++uid);
+      queueMicrotask(() => { const s = $(id); if (s) s.onchange = () => { const T = twGet(); if (s.value) T.ff = s.value; else delete T.ff; twCommit(); twRender(); }; });
+      return `<label class="f"><span>Font</span><select id="${id}">${opts.map(([v,n])=>`<option value="${esc(v)}" ${ (t.ff||'')===v ? 'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+        <button class="btn sm" id="${act(()=>pickFont(n=>{ twGet().ff = n; twCommit(); twRender(); }))}">+ Upload a font file (.ttf .otf .woff)</button>
+        ${twSlider('fs','Text size',6,Math.max(240,Math.round(fs0*2)),1,'px',Math.round(fs0))}
+        ${twSlider('fw','Weight',100,900,100,'',cs?(parseInt(cs.fontWeight)||400):400)}
+        ${twSlider('lh','Line height',.5,3,.02,'×',Math.round(lh0*100)/100)}
+        ${twSlider('ls','Letter spacing',-.2,.6,.005,'em',Math.round(ls0*1000)/1000)}`;
+    }
+    if (name==='Spacing') return twSlider('mt','Space above',-200,400,1,'px', cs?Math.round(parseFloat(cs.marginTop)):0) + twSlider('mb','Space below',-200,400,1,'px', cs?Math.round(parseFloat(cs.marginBottom)):0) + twSlider('pd','Inner padding (all sides)',0,200,1,'px', cs?Math.round(parseFloat(cs.paddingTop)):0);
+    if (name==='Position') return twSlider('x','Move left ← → right',-400,400,1,'px',0) + twSlider('y','Move up ↑ ↓ down',-400,400,1,'px',0);
+    if (name==='Style') {
+      const ds = Object.assign({}, DEF, D.design||{});
+      const sw = [['','As designed'],[ds.paper,'Text'],[ds.accent,'Accent'],[ds.lightPaper,'Light text'],[ds.lightAccent,'Light accent']];
+      const id = 'f'+(++uid);
+      queueMicrotask(() => { const c = $(id); if (c) c.oninput = () => { twGet().co = c.value.toUpperCase(); twCommit(); }; });
+      return `${twSlider('sc','Scale',20,300,5,'%',100)}${twSlider('op','Opacity',0,100,5,'%',100)}
+        <div class="f"><span>Colour${t.co?' <b style="color:var(--red)">● changed</b>':''}</span>${seg(sw.map(([v,n])=>[v,n]), t.co||'', v=>{ const T = twGet(); if (v) T.co = v; else delete T.co; twCommit(); twRender(); })}
+        <div class="row"><input type="color" id="${id}" value="${esc(t.co||ds.paper)}" style="width:64px;height:44px;padding:2px;background:var(--panel);border:1px solid var(--line)"><em style="color:var(--dim);font-size:12px">Any colour</em></div></div>`;
+    }
+    if (name==='Applies to') {
       const typeName = TW.route.startsWith('p-') ? 'project' : TW.route.startsWith('dept-') ? 'department' : '';
       const move = (k, v) => { const T = twFind(); TW[k] = v; if (T && !twFind()) { T[k] = v; if (k==='scope') T.route = TW.route; twCommit(); } twRender(); };
-      // text editing
-      let textUI = '';
-      const ed = el?.closest('[data-e]');
-      if (ed) { const ks = ed.dataset.e.split('.'), last = ks.pop(), o = ks.reduce((o,k)=>o?.[k], D); if (o && typeof o[last]==='string') textUI = `<div class="grp"><strong>Words</strong>${field(o,last,'Edit text',{long:true,rows:4})}</div>`; }
-      // content actions
-      let dataUI = '';
-      const fig = el?.closest('figure.fx[data-p][data-f]');
-      if (fig) {
-        const p = D.projects.find(x=>x.id===fig.dataset.p), k = +fig.dataset.f, fr = p?.frames[k];
-        if (fr) dataUI += `<div class="grp"><strong>This image slot · ${esc(p.title)}</strong>
-          <div class="row"><button class="btn sm" id="${act(()=>{ imgTarget={f:fr}; $('pickImg').click(); })}">${fr.src?'Change image':'Choose image'}</button>
-          <button class="btn sm" id="${act(()=>{ p.frames.splice(k+1,0,JSON.parse(JSON.stringify(fr))); touch(); toast('Image slot duplicated'); })}">Duplicate</button>
-          <button class="btn sm red" id="${act(b=>{ if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to delete';return;} p.frames.splice(k,1); twClear(); touch(); twRender(); toast('Image slot deleted'); })}">Delete</button></div>
-          ${fr.src ? select(fr,'focus','Crop position',FOCUS) + select(fr,'fit','Fit',[['cover','Fill the frame (crops edges)'],['contain','Show the whole image']]) : ''}</div>`;
-      }
-      const pid = twProjectId(el), pi = D.projects.findIndex(x=>x.id===pid);
-      if (pi >= 0) {
-        const p = D.projects[pi];
-        dataUI += `<div class="grp"><strong>Project · ${esc(p.title)}</strong><div class="row">
-          <button class="btn sm" id="${act(()=>{ const c = JSON.parse(JSON.stringify(p)); let id = p.id+'-copy', n = 2; while (D.projects.some(x=>x.id===id)) id = p.id+'-copy-'+(n++); Object.assign(c,{id,title:p.title+' copy',featured:false}); D.projects.splice(pi+1,0,c); renumber(); twClear(); pvRoom='p-'+id; touch(); pvRebuild(); twRender(); toast('Project duplicated: '+c.title); })}">Duplicate project</button>
-          <button class="btn sm" id="${act(()=>{ p.frames.push({label:'Frame',ratio:'4/3',src:''}); touch(); toast('Image slot added'); })}">+ Image slot</button>
-          <button class="btn sm red" id="${act(b=>{ if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to delete the project';return;} D.projects.splice(pi,1); renumber(); twClear(); if (pvRoom==='p-'+pid) pvRoom='archive'; touch(); pvRebuild(); twRender(); toast('Project deleted'); })}">Delete project</button></div></div>`;
-      }
-      const isText = !!el && (el.textContent||'').trim().length > 0;
-      body = `<div class="who"><b>${esc(TW.label)}</b><span style="color:var(--dim)">${esc(TW.route)}${el?'':' · open this page in the preview to see it'}</span>
-          <div class="row" style="margin-top:8px">${el && el.parentElement && el.parentElement.tagName!=='BODY' ? `<button class="btn sm" id="${act(()=>twSelect(TW.f||curFrame(), TW.el.parentElement))}">Select the bigger block around it</button>` : ''}<button class="btn sm" id="${act(()=>{ twClear(); twReselect(curFrame()); twRender(); })}">Deselect</button></div></div>
-        ${textUI}${dataUI}
-        <div class="grp"><strong>Changes below apply to</strong>
-          ${seg([['m','Phone'],['d','Computer'],['b','Phone and computer']], TW.dev, v=>move('dev',v))}
-          ${seg([['page','This page'], typeName?['type','All '+typeName+' pages']:null, ['all','Every page']], TW.scope, v=>move('scope',v))}</div>
-        <div class="grp"><strong>Show or delete</strong>
-          <button class="btn ${t.hide?'pri':'red'}" id="${act(()=>{ const T = twGet(); T.hide = !T.hide; twCommit(); twRender(); toast(T.hide?'Hidden. Undo with Show it again':'Showing again'); })}">${t.hide?'Show it again':'Hide this item'}</button>
-          ${t.hide?'<p class="hint">Hidden items still appear in the list below, so you can bring them back.</p>':''}</div>
-        <div class="grp"><strong>Spacing</strong>
-          ${twSlider('mt','Space above',-200,400,1,'px', cs?Math.round(parseFloat(cs.marginTop)):0)}
-          ${twSlider('mb','Space below',-200,400,1,'px', cs?Math.round(parseFloat(cs.marginBottom)):0)}</div>
-        <div class="grp"><strong>Position</strong>
-          ${twSlider('x','Move left ← → right',-400,400,1,'px',0)}
-          ${twSlider('y','Move up ↑ ↓ down',-400,400,1,'px',0)}</div>
-        ${isText ? `<div class="grp"><strong>Type</strong>
-          ${twSlider('fs','Text size',6,Math.max(240,Math.round(fs0*2)),1,'px',Math.round(fs0))}
-          ${twSlider('lh','Line height',.5,3,.02,'',Math.round(lh0*100)/100)}
-          ${twSlider('ls','Letter spacing',-.2,.6,.005,'em',Math.round(ls0*1000)/1000)}
-          ${seg([['','As designed'],['left','Left'],['center','Centre'],['right','Right']], t.ta||'', v=>{ const T = twGet(); if (v) T.ta = v; else delete T.ta; twCommit(); twRender(); })}</div>` : ''}
-        <div class="grp"><strong>Size and visibility</strong>
-          ${twSlider('sc','Scale',20,300,5,'%',100)}
-          ${twSlider('op','Opacity',0,100,5,'%',100)}</div>
-        ${twFind() ? `<button class="btn red" id="${act(()=>{ const T = twFind(); twList().splice(twList().indexOf(T),1); twCommit(); twRender(); })}">Undo all changes to this item</button>` : ''}`;
+      return `<div class="f"><span>Device</span>${seg([['m','Phone'],['d','Computer'],['b','Both']], TW.dev, v=>move('dev',v))}</div>
+        <div class="f"><span>Pages</span>${seg([['page','This page'], typeName?['type','All '+typeName+' pages']:null, ['all','Every page']], TW.scope, v=>move('scope',v))}</div>
+        <p class="hint">Phone means screens up to 700 px wide. Your changes so far stay with the choice you pick.</p>
+        ${twFind() ? `<button class="btn red" id="${act(()=>{ const T = twFind(); twList().splice(twList().indexOf(T),1); twCommit(); twRender(); })}">Undo every change to this item</button>` : ''}`;
     }
-    return `<div class="tw"><h3>Tap to edit</h3>
-      <p class="hint">Tap anything in the preview to select it. While this tab is open, links in the preview don’t open: use the page list above the preview to move around.</p>
-      ${body}${listUI}</div>`;
+    if (name==='Image') {
+      const fig = el?.closest('figure.fx[data-p][data-f]');
+      if (!fig) return `<p class="hint">${el ? 'This picture is part of the layout, not an image slot.' : ''} Size on screen: <b class="twdim">${twSize()}</b>.</p>`;
+      const p = D.projects.find(x=>x.id===fig.dataset.p), k = +fig.dataset.f, fr = p?.frames[k]; if (!fr) return '';
+      const [rw, rh] = recSize(p, k), r = fig.getBoundingClientRect(), dpr = Math.min(3, window.devicePixelRatio||2);
+      const img = fig.querySelector('img'); let chk = null;
+      if (img && img.naturalWidth) chk = imgCheck(p, k, img.naturalWidth, img.naturalHeight);
+      const bid = 'b'+(++uid);
+      return `<div class="info"><b>${esc(p.title)} · ${esc(fr.label||'Frame')}</b>
+          <div>Frame shape: <b>${esc(ratioName(fr.ratio))}</b></div>
+          <div>Shown here at <b class="twdim">${twSize()}</b> (${Math.round(r.width*dpr)} × ${Math.round(r.height*dpr)} real pixels on a sharp phone screen)</div>
+          <div class="big">Upload at <b>${rw} × ${rh} px</b> · JPG, under 1 MB</div>
+          ${chk ? `<div class="${chk.mismatch?'warn':''}">${esc(chk.text)}</div>` : ''}</div>
+        ${chk && chk.mismatch ? `<button class="btn sm" id="${act(()=>{ fr.ratio = chk.ratio; touch(); toast('Frame now matches your image'); })}">Make the frame match the image (${chk.ratio.replace('/',':')})</button>` : ''}
+        <div class="row"><button class="btn sm pri" id="${act(()=>{ imgTarget={f:fr}; $('pickImg').click(); })}">${fr.src?'Change image':'Choose image'}</button>
+          <button class="btn sm" id="${act(()=>{ p.frames.splice(k+1,0,JSON.parse(JSON.stringify(fr))); touch(); toast('Image slot duplicated'); })}">Duplicate slot</button>
+          <button class="btn sm red" id="${act(b=>{ if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to delete';return;} p.frames.splice(k,1); twClear(); touch(); twRender(); toast('Image slot deleted'); })}">Delete slot</button></div>
+        ${select(fr,'ratio','Frame shape',RATIOS.some(x=>x[0]===fr.ratio)?RATIOS:[[fr.ratio,'Custom '+fr.ratio.replace('/',':')],...RATIOS],()=>twRender())}
+        ${field(fr,'label','Caption')}
+        ${fr.src ? select(fr,'focus','Crop position · which part stays in view',FOCUS) + select(fr,'fit','Fit',[['cover','Fill the frame (crops edges)'],['contain','Show the whole image']]) : ''}
+        <div class="sugg"><strong>What to put here</strong><ul>${brief(p,k).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+          <button class="btn sm" id="${bid}">Copy a request for Claude</button>
+          <em>Copies a note about this slot. Paste it into the Claude app with your candidate images attached, and it will suggest which to use and how to crop it.</em></div>`
+        + (queueMicrotask(()=>{ const b = $(bid); if (b) b.onclick = async e => { e.preventDefault(); const txt = claudePrompt(p, k, twSize()); try { await navigator.clipboard.writeText(txt); toast('Copied. Paste it into Claude with your images'); } catch(_) { prompt('Copy this text:', txt); } }; }), '');
+    }
+    if (name==='Project') {
+      const pid = twProjectId(el), pi = D.projects.findIndex(x=>x.id===pid); if (pi < 0) return '';
+      const p = D.projects[pi];
+      return `<p class="hint">Project: <b>${esc(p.title)}</b></p><div class="row">
+        <button class="btn sm" id="${act(()=>{ const c = JSON.parse(JSON.stringify(p)); let id = p.id+'-copy', n = 2; while (D.projects.some(x=>x.id===id)) id = p.id+'-copy-'+(n++); Object.assign(c,{id,title:p.title+' copy',featured:false}); D.projects.splice(pi+1,0,c); renumber(); twClear(); pvRoom='p-'+id; touch(); pvRebuild(); toast('Project duplicated: '+c.title); })}">Duplicate project</button>
+        <button class="btn sm" id="${act(()=>{ p.frames.push({label:'Frame',ratio:'4/3',src:''}); touch(); toast('Image slot added'); })}">+ Image slot</button>
+        <button class="btn sm" id="${act(()=>{ p.featured = !p.featured; touch(); toast(p.featured?'Now on the light table':'Removed from the light table'); twRender(); })}">${p.featured?'Remove from light table':'Put on light table'}</button>
+        <button class="btn sm red" id="${act(b=>{ if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to delete the project';return;} D.projects.splice(pi,1); renumber(); twClear(); if (pvRoom==='p-'+pid) pvRoom='archive'; touch(); pvRebuild(); toast('Project deleted'); })}">Delete project</button></div>
+        <p class="hint">To add a brand-new project, use <b>+ New project</b> in the Content tab.</p>`;
+    }
+    return '';
+  }
+  function twAlign(t){ return `<div class="f"><span>Alignment</span>${seg([['','As designed'],['left','Left'],['center','Centre'],['right','Right']], t.ta||'', v=>{ const T = twGet(); if (v) T.ta = v; else delete T.ta; twCommit(); twRender(); })}</div>`; }
+
+  function twListUI(){
+    const list = twList();
+    return `<details class="twall"><summary>All your tap edits (${list.length})</summary>${list.length ? `<div class="twl">${list.map((t,i)=>`<div><span title="${esc(t.label)}">${esc(t.label||t.sel)}<small>${esc(t.scope==='all'?'every page':t.scope==='type'?'all '+(t.route.startsWith('p-')?'project':'department')+' pages':t.route)} · ${t.dev==='m'?'phone':t.dev==='d'?'computer':'both'}${t.hide?' · hidden':''}</small></span><button class="btn sm" id="${act(()=>twGo(t))}">Show</button><button class="btn sm red" aria-label="Remove" id="${act(()=>{ list.splice(i,1); twCommit(); twRender(); })}">✕</button></div>`).join('')}</div>` : '<p class="hint">None yet.</p>'}</details>`;
+  }
+  function twHead(){
+    if (!TW.sel) return `<b>Tap anything on the page to edit it</b><small>${TW.pick ? 'Selecting is on' : 'Browsing: links work, selecting is off'}</small>`;
+    return `<b>${esc(TW.label)}</b><small><span class="twdim">${twSize()}</span>${TW.el ? '' : ' · open this page to see it'}</small>`;
+  }
+  function twPanel(inSheet){
+    const t = twFind() || {};
+    const nav = TW.sel ? `<div class="twnav">
+        <button id="${act(()=>twMove('up'))}">↑ Bigger</button><button id="${act(()=>twMove('in'))}">Inside ↓</button>
+        <button id="${act(()=>twMove('prev'))}">← Prev</button><button id="${act(()=>twMove('next'))}">Next →</button>
+        <button class="${t.hide?'on':''}" id="${act(()=>{ const T = twGet(); T.hide = !T.hide; twCommit(); twRender(); toast(T.hide?'Hidden. Tap Show to bring it back':'Showing again'); })}">${t.hide?'👁 Show':'⊘ Hide'}</button>
+        <button id="${act(()=>{ twClear(); twReselect(curFrame()); twRender(); })}">✕</button></div>` : '';
+    const secs = twSections();
+    if (!secs.includes(TW.tab)) TW.tab = secs[0];
+    const chips = secs.length ? `<div class="chipsx">${secs.map(s=>`<button aria-pressed="${s===TW.tab}" id="${act(()=>{ TW.tab = s; twRender(); })}">${s}</button>`).join('')}</div>` : '';
+    const body = TW.sel ? `<div class="twsec">${twSection(TW.tab)}</div>` : `<p class="hint">Tap a title, words, an image, a label or a block in the preview. Use <b>↑ Bigger</b> to reach the box around something small. Turn selecting off to follow links and move between pages.</p>`;
+    return `<div class="tw">${inSheet ? '' : `<div class="who">${twHead()}</div>`}${nav}${chips}${body}${twListUI()}</div>`;
   }
   function twRender(){
     if (tab!=='tweak') return;
     uid = Math.max(uid, 50000);
-    const sheet = $('twSheet'), over = $('pvover').classList.contains('on') && sheet;
-    if (over) { sheet.innerHTML = twPanel(); if (!paneOn()) app.innerHTML = `<div class="tw"><h3>Tap to edit</h3><p class="hint">Editing in the full-screen preview.</p></div>`; return; }
-    if (paneOn()) { app.innerHTML = twPanel(); return; }
-    app.innerHTML = `<div class="tw" style="padding:16px 0"><h3>Tap to edit</h3><p class="hint">Opens your site full screen with an editing panel underneath. Tap any title, text, image or block to change its spacing, position and size, hide it, edit its words, or duplicate and delete projects and image slots.</p><button class="btn pri" id="${act(openOverlay)}">Open the preview</button></div>`;
+    const sheet = $('twSheet');
+    if ($('pvover').classList.contains('on') && sheet) {
+      sheet.innerHTML = twPanel(true); $('twGrab').innerHTML = twHead();
+      const fab = $('twFab'); if (fab) { fab.textContent = TW.pick ? '✎ Select' : '☞ Browse'; fab.classList.toggle('off', !TW.pick); }
+      if (!paneOn()) app.innerHTML = `<div class="tw" style="padding:16px 0"><p class="hint">Editing in the full-screen preview.</p></div>`;
+      return;
+    }
+    if (paneOn()) { app.innerHTML = `<div class="row" style="margin:12px 0"><button class="btn sm" id="${act(()=>{ TW.pick = !TW.pick; twSync(); twRender(); })}">${TW.pick?'Selecting is on · tap to browse':'Browsing · tap to select'}</button></div>` + twPanel(false); return; }
+    app.innerHTML = `<div class="tw" style="padding:16px 0"><h3>Tap to edit</h3><p class="hint">Opens your site full screen. Tap anything to change its words, font, size, spacing, position or colour, hide it, or manage images and projects.</p><button class="btn pri" id="${act(openOverlay)}">Open the page editor</button>${twListUI()}</div>`;
+  }
+  function wireSheet(){
+    const box = $('twSheetBox'), g = $('twGrab'), stage = box.parentElement;
+    const H = {peek:()=>64, half:()=>Math.round(stage.clientHeight*.5), full:()=>Math.round(stage.clientHeight*.92)};
+    const setS = s => { box.dataset.s = s; box.style.height = H[s]() + 'px'; };
+    let y0 = 0, h0 = 0, drag = false, moved = false;
+    g.onpointerdown = e => { drag = true; moved = false; y0 = e.clientY; h0 = box.offsetHeight; g.setPointerCapture(e.pointerId); box.style.transition = 'none'; };
+    g.onpointermove = e => { if (!drag) return; const dy = y0 - e.clientY; if (Math.abs(dy) > 6) moved = true; box.style.height = Math.max(56, Math.min(stage.clientHeight*.95, h0 + dy)) + 'px'; };
+    g.onpointerup = g.onpointercancel = () => { if (!drag) return; drag = false; box.style.transition = '';
+      if (!moved) { setS(box.dataset.s==='peek' ? 'half' : box.dataset.s==='half' ? 'full' : 'peek'); return; }
+      const h = box.offsetHeight; setS(['peek','half','full'].sort((a,b)=>Math.abs(H[a]()-h)-Math.abs(H[b]()-h))[0]); };
+    TW.setSheet = setS; setS(TW.sel ? 'half' : 'peek');
   }
 
   function renumber(){ D.projects.forEach((p,i)=>p.code=String(i+1).padStart(2,'0')); }
@@ -571,6 +798,26 @@ details.card>summary small{color:var(--dim);font-size:11px}
     savePending(); touch(); render();
     toast(`Image set. Upload ${file.name} to the work folder on GitHub.`);
   };
+
+  /* ---------- your own fonts: .ttf .otf .woff .woff2 ---------- */
+  let fontCb = null;
+  const pickFont = cb => { fontCb = cb; $('pickFont').click(); };
+  const regFont = (name, url) => { try { const ff = new FontFace(name, `url("${url}")`); ff.load().then(x=>{ document.fonts.add(x); }).catch(()=>{}); } catch(_){} };
+  $('pickFont').onchange = () => {
+    const file = $('pickFont').files[0]; $('pickFont').value=''; if (!file) return;
+    if (!/\.(ttf|otf|woff2?)$/i.test(file.name)) { toast('That is not a font file (.ttf .otf .woff .woff2)'); return; }
+    if (!D.design) D.design = Object.assign({}, DEF);
+    const fonts = D.design.fonts = Array.isArray(D.design.fonts) ? D.design.fonts : [];
+    let base = file.name.replace(/\.[^.]+$/,'').replace(/[^\w \-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,36) || 'My font', name = base, n = 2;
+    const src = 'work/' + file.name.replace(/[^\w.\-]+/g,'-');
+    const ex = fonts.find(f=>f.src===src);
+    if (ex) name = ex.name; else { while (fonts.some(f=>f.name===name) || DFONTS[name] || TFONTS[name]) name = base+' '+(n++); fonts.push({name, src}); }
+    newImages[src] = URL.createObjectURL(file); newImages[src+'#file'] = file.name;
+    regFont(name, newImages[src]); savePending();
+    const cb = fontCb; fontCb = null; if (cb) cb(name);
+    touch(); render(); toast(`Font “${name}” added. Upload ${src.slice(5)} to the work folder on GitHub.`);
+  };
+  const loadMyFonts = () => (D.design?.fonts||[]).forEach(f => { if (f?.name && f?.src) regFont(f.name, newImages[f.src] || f.src); });
 
   /* ---------- save, preview, more ---------- */
   $('bSave').onclick = () => {

@@ -555,6 +555,7 @@ body:not(.mirror) .phero .pneg{display:none}
     const swap = v => (pend[v] || v);
     D.projects.forEach(pr => pr.frames.forEach(f => { f.src = swap(f.src); }));
     if (D.design?.logoImage) D.design.logoImage = swap(D.design.logoImage);
+    (D.design?.fonts||[]).forEach(f => { f.src = swap(f.src); });
     const badge = document.createElement('div'); badge.className = 'pvbadge'; badge.textContent = 'Preview · draft'; document.body.appendChild(badge);
     const strip = raw => { try { const j = JSON.parse(raw); if (j?.design) delete j.design.tweaks; return JSON.stringify(j); } catch(_) { return raw; } };
     let BASE = strip(localStorage.getItem('praxis-draft'));
@@ -606,6 +607,14 @@ body:not(.mirror) .phero .pneg{display:none}
     R.setProperty('--rad', num(DS.corners,0,32,0)+'px');
     R.setProperty('--logoh', num(DS.logoHeight,12,60,22)+'px');
     R.setProperty('--tt', DS.titleCaps === false ? 'none' : 'uppercase');
+    /* your own uploaded fonts (ttf, otf, woff, woff2) */
+    const fontOk = n => typeof n === 'string' && /^[\w \-]{1,40}$/.test(n);
+    const mine = (Array.isArray(DS.fonts) ? DS.fonts : []).filter(f => fontOk(f?.name) && /^(work\/|https:\/\/|blob:)[^"'()\\]+$/.test(f.src||''));
+    if (mine.length) { const st = document.createElement('style'); st.textContent = mine.map(f => `@font-face{font-family:"${f.name}";src:url("${f.src}");font-display:swap}`).join(''); document.head.appendChild(st); }
+    const isMine = n => mine.some(f => f.name === n);
+    if (isMine(DS.displayFont)) { R.setProperty('--disp', `"${DS.displayFont}","Arial Narrow",Impact,sans-serif`); R.setProperty('--dw', '400'); }
+    if (isMine(DS.textFont)) R.setProperty('--mono', `"${DS.textFont}",ui-monospace,monospace`);
+    window.__praxisMine = isMine;
     const df = FONTS.display[DS.displayFont], tf = FONTS.text[DS.textFont];
     const fam = [];
     if (df && DS.displayFont !== 'Archivo') { fam.push(df[0]); R.setProperty('--disp', `"${DS.displayFont}","Arial Narrow",Impact,sans-serif`); R.setProperty('--dw', String(df[1])); }
@@ -629,13 +638,37 @@ body:not(.mirror) .phero .pneg{display:none}
     if (['left','center','right'].includes(t.ta)) d.push(`text-align:${t.ta}!important`);
     if (n(t.sc)) d.push(`scale:${t.sc/100}`);
     if (n(t.op)) d.push(`opacity:${t.op/100}!important`);
+    if (typeof t.ff === 'string' && /^[\w \-]{1,40}$/.test(t.ff)) { d.push(`font-family:"${t.ff}",sans-serif!important`); if (!/Archivo/.test(t.ff)) d.push('font-variation-settings:normal!important'); }
+    if (n(t.fw)) d.push(`font-weight:${t.fw}!important`);
+    if (typeof t.co === 'string' && /^#[0-9a-fA-F]{6}$/.test(t.co)) d.push(`color:${t.co}!important;-webkit-text-stroke-color:${t.co}!important`);
+    if (n(t.pd)) d.push(`padding:${t.pd}px!important`);
     if (!d.length) return '';
     const pre = t.scope === 'all' ? '' : t.scope === 'type' && /^(p|dept)-/.test(t.route) ? `body[data-route^="${t.route.split('-')[0]}-"] ` : `body[data-route="${t.route}"] `;
     const r = `${pre}${t.sel}{${d.join(';')}}`;
     return t.dev === 'm' ? `@media(max-width:700px){${r}}` : t.dev === 'd' ? `@media(min-width:701px){${r}}` : r;
   }).join('\n');
-  const applyTweaks = list => { twStyle.textContent = tweakCSS(list); };
-  applyTweaks(DS.tweaks); window.__praxisTweaks = applyTweaks;
+  const fontLinks = new Set();
+  const onRoute = t => t.scope === 'all' || (t.scope === 'type' && /^(p|dept)-/.test(t.route) ? (document.body.dataset.route||'').startsWith(t.route.split('-')[0]+'-') : document.body.dataset.route === t.route);
+  const onDevice = t => t.dev === 'm' ? innerWidth <= 700 : t.dev === 'd' ? innerWidth > 700 : true;
+  /* text changes made in the editor, for any text on the page */
+  const applyText = () => {
+    document.querySelectorAll('[data-tw-orig]').forEach(el => { el.textContent = el.dataset.twOrig; el.removeAttribute('data-tw-orig'); });
+    (Array.isArray(TWL) ? TWL : []).forEach(t => {
+      if (!t || typeof t.txt !== 'string' || typeof t.sel !== 'string' || !onRoute(t) || !onDevice(t)) return;
+      let el; try { el = document.querySelector(t.sel); } catch(_) { return; }
+      if (!el || el.children.length) return;
+      el.dataset.twOrig = el.textContent; el.textContent = t.txt;
+    });
+  };
+  let TWL = [];
+  const twFonts = L => L.forEach(t => { const f = t?.ff; if (typeof f !== 'string' || fontLinks.has(f)) return; const g = FONTS.display[f]?.[0] || FONTS.text[f]; if (!g) return; fontLinks.add(f); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + g + '&display=swap'; document.head.appendChild(l); });
+  const applyTweaks = list => {
+    TWL = Array.isArray(list) ? list : [];
+    twStyle.textContent = tweakCSS(TWL);
+    twFonts(TWL);
+    applyText(); fitTitles();
+  };
+  TWL = Array.isArray(DS.tweaks) ? DS.tweaks : []; twStyle.textContent = tweakCSS(TWL); twFonts(TWL); window.__praxisTweaks = applyTweaks;
   const WORD = String(DS.logoText || 'PRAXIS');
   /* big titles: "crop" bleeds past the edges; "fit-phone" fits them on phones; "fit" fits everywhere */
   const fitTitles = () => {
@@ -1008,7 +1041,7 @@ body:not(.mirror) .phero .pneg{display:none}
       }
       curRoom = roomName==='dept' ? 'dept' : roomName;
       document.title = dark ? 'Praxis Darkroom' : `${sub} · Praxis`;
-      posRead(); fitTitles();
+      posRead(); applyText(); fitTitles();
     };
     if (firstRoute || reduce) { apply(); firstRoute = false; return; }
     const sh = $('shutter'); sh.classList.add('go'); setTimeout(()=>{ apply(); requestAnimationFrame(()=>sh.classList.remove('go')); }, 220);
