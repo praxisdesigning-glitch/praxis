@@ -510,7 +510,8 @@ body.lock .room{display:block}
   /* Content comes from content.json next to this page when it exists (self-hosted);
      otherwise from the copy embedded in this file. */
   let DATA = null;
-  try { const r = await fetch('content.json', {cache:'no-store'}); if (r.ok) DATA = await r.json(); } catch(_) {}
+  if (/[?&]preview\b/.test(location.search)) { try { DATA = JSON.parse(localStorage.getItem('praxis-draft')); } catch(_) {} }
+  if (!DATA) try { const r = await fetch('content.json', {cache:'no-store'}); if (r.ok) DATA = await r.json(); } catch(_) {}
   const TPL = document.documentElement.cloneNode(true);   /* pristine copy, used when Studio publishes */
   const D = DATA || JSON.parse(document.getElementById('praxis-data').textContent);
   const $ = id => document.getElementById(id);
