@@ -499,7 +499,7 @@
     "accent": "#F02000",
     "paper": "#ECE6DA",
     "bg": "#070707",
-    "grain": 180,
+    "grain": 30,
     "titles": "fit",
     "displayFont": "Archivo",
     "textFont": "IBM Plex Mono",
