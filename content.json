@@ -40,7 +40,11 @@
         "text": "In today's competitive market, graphic design is more than just a visual element; it's a strategic marketing asset. Our comprehensive graphic design services cover everything from creative concept development to final execution, ensuring your visuals are not only captivating but also aligned with your brand's goals and message."
       }
     ],
-    "tools": [],
+    "tools": [
+      "Adobe Illustrator",
+      "Adobe Photoshop",
+      "Adobe"
+    ],
     "clients": [
       "Vikas Foods",
       "Kasutam",
@@ -490,5 +494,35 @@
         }
       ]
     }
-  ]
+  ],
+  "design": {
+    "accent": "#F02000",
+    "paper": "#ECE6DA",
+    "bg": "#070707",
+    "grain": 180,
+    "titles": "fit",
+    "displayFont": "Archivo",
+    "textFont": "IBM Plex Mono",
+    "titleCaps": true,
+    "titleSize": 140,
+    "textSize": 130,
+    "labelSize": 100,
+    "spacing": 190,
+    "corners": 10,
+    "logoText": "PRAXIS",
+    "logoImage": "",
+    "logoHeight": 22,
+    "openingWord": "Praxis",
+    "motion": "full",
+    "titleSizePhone": 100,
+    "spacingPhone": 100,
+    "sectionSpace": 220,
+    "sectionSpacePhone": 100,
+    "titleLine": 80,
+    "titleTrack": 0,
+    "textLine": 100,
+    "textTrack": 0,
+    "imageGap": 100,
+    "titleAlign": "auto"
+  }
 }
