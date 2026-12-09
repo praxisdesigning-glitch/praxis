@@ -143,7 +143,8 @@
         {
           "label": "Hero frame",
           "ratio": "16/9",
-          "src": ""
+          "src": "work/1000229444.jpg",
+          "fit": "contain"
         },
         {
           "label": "Screen",
@@ -523,6 +524,71 @@
     "textLine": 100,
     "textTrack": 0,
     "imageGap": 100,
-    "titleAlign": "auto"
+    "titleAlign": "auto",
+    "scheme": "auto",
+    "lightBg": "#ECE6DA",
+    "lightPaper": "#151311",
+    "lightAccent": "#D2361F",
+    "mirrorTitle": false,
+    "tweaks": [
+      {
+        "sel": "#v-archive > div:nth-child(1) > h2:nth-child(2)",
+        "route": "archive",
+        "scope": "page",
+        "dev": "m",
+        "label": "Title · “ARCHIVE”",
+        "mt": 12,
+        "hide": false,
+        "op": 95
+      },
+      {
+        "sel": "#person",
+        "route": "archive",
+        "scope": "all",
+        "dev": "m",
+        "label": "Text · “VISHAL SINGH KAHAR”",
+        "mt": 5
+      },
+      {
+        "sel": "#bar > a:nth-child(1) > span:nth-child(1)",
+        "route": "archive",
+        "scope": "all",
+        "dev": "m",
+        "label": "Title · “PRAXIS”",
+        "mt": 4
+      },
+      {
+        "sel": "#v-archive > div:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+        "route": "archive",
+        "scope": "all",
+        "dev": "m",
+        "label": "Text · “ROOM 02 · ARCHIVE”",
+        "mt": 2
+      },
+      {
+        "sel": "#v-archive > div:nth-child(1) > div:nth-child(1) > span:nth-child(2)",
+        "route": "archive",
+        "scope": "page",
+        "dev": "m",
+        "label": "Text · “EVERY FRAME ON THE ROLL”",
+        "y": 281
+      },
+      {
+        "sel": "#alist > div:nth-child(1) > a:nth-child(4) > span:nth-child(2)",
+        "route": "archive",
+        "scope": "page",
+        "dev": "b",
+        "label": "Title · “THE RANDOM YOU NEED”",
+        "lh": 1
+      },
+      {
+        "sel": "#alist > div:nth-child(1) > a:nth-child(9) > span:nth-child(2)",
+        "route": "archive",
+        "scope": "page",
+        "dev": "m",
+        "label": "Title · “THE COLLECTION”",
+        "y": 393
+      }
+    ]
   }
 }
