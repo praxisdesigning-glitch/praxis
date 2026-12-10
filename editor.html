@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>PRAXIS · Editor</title>
+<title>PRAXIS · Studio</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0b0d">
+<meta name="theme-color" content="#070707">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg:#08090b;--bg2:#0d0e11;--panel:rgba(17,18,22,.9);--panel-s:#121317;--raise:#191a1f;--raise2:#202127;
-  --line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);--line3:rgba(255,255,255,.22);
-  --tx:#e8e8e5;--tx2:#a4a5aa;--tx3:#6d6e75;--acc:#d4ff3a;--acc-ink:#0b0c0e;--sel:#4d7cff;--warn:#ffb020;--err:#ff5a4d;--ok:#3ddc97;
-  --bp-desktop:#d4ff3a;--bp-tablet:#ffb020;--bp-mobile:#ff5fb0;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bg:#070707;--bg2:#0c0c0b;--panel:rgba(16,16,15,.92);--panel-s:#121211;--raise:#181817;--raise2:#20201e;
+  --line:rgba(236,230,218,.08);--line2:rgba(236,230,218,.15);--line3:rgba(236,230,218,.26);
+  --tx:#ECE6DA;--tx2:#ABA59A;--tx3:#6F6A61;--acc:#E3341C;--acc-ink:#ECE6DA;--sel:#4d7cff;--warn:#ffb020;--err:#ff5a4d;--ok:#3ddc97;
+  --bp-desktop:#E3341C;--bp-tablet:#ffb020;--bp-mobile:#6fb7ff;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--disp:"Archivo","Arial Narrow",sans-serif;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r:7px;--topH:50px;--botH:0px;--lw:272px;--rw:330px;--sheetH:0px
 }
@@ -38,7 +38,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 #ed{position:fixed;inset:0;display:grid;grid-template-columns:var(--lw) minmax(0,1fr) var(--rw);grid-template-rows:var(--topH) minmax(0,1fr) var(--botH)}
 #top{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line);background:linear-gradient(var(--bg2),var(--bg));position:relative;z-index:30;min-width:0}
 .brand{display:flex;align-items:center;gap:8px;padding:0 8px 0 4px;font:600 11px/1 var(--mono);letter-spacing:.16em;white-space:nowrap}
-.brand b{width:18px;height:18px;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);border-radius:4px;font-size:11px}
+.brand{font:900 17px/1 var(--disp)!important;font-variation-settings:'wdth' 125;letter-spacing:.02em!important}.brand b{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);font-size:0}.brand span{font:400 10px/1 var(--mono);letter-spacing:.14em}
 .brand span{color:var(--tx3);font-weight:400}
 .tg{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.015)}
 .sp{flex:1}
@@ -46,7 +46,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .ib:hover{background:var(--raise2);color:var(--tx)}
 .ib[aria-pressed=true],.ib.on{background:var(--raise2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
 .ib[disabled]{opacity:.32;pointer-events:none}
-.ib.acc{background:var(--acc);color:var(--acc-ink)}.ib.acc:hover{background:#e4ff7a}
+.ib.acc{background:var(--acc);color:var(--acc-ink)}.ib.acc:hover{background:#ff5a3d}
 .ib.label{padding:0 10px}
 .zl{min-width:46px;text-align:center;font:500 11px/1 var(--mono);color:var(--tx2)}
 .status{display:flex;align-items:center;gap:7px;padding:0 10px;height:30px;border-radius:6px;font:500 10px/1 var(--mono);letter-spacing:.06em;color:var(--tx2);border:1px solid var(--line);white-space:nowrap}
@@ -62,15 +62,16 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .tabs::-webkit-scrollbar{display:none}
 .tab{padding:9px 10px 10px;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);border-bottom:1.5px solid transparent;white-space:nowrap;display:flex;gap:6px;align-items:center}
 .tab:hover{color:var(--tx2)}.tab[aria-selected=true]{color:var(--tx);border-bottom-color:var(--acc)}
+.tab[aria-selected=true]::before{content:'● ';color:var(--acc)}
 .pane{flex:1;min-height:0;display:none;flex-direction:column}
 .pane.on{display:flex}
 .pane>.body{flex:1;min-height:0;overflow:auto;padding:10px 10px 40px}
 .sheet-h{display:none}
 .phead{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);flex:none;min-height:42px}
-.phead h3{margin:0;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);flex:1}
+.phead h3{margin:0;font:900 15px/1 var(--disp);font-variation-settings:'wdth' 90;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);flex:1}
 
 /* canvas */
-#canvas{grid-column:2;grid-row:2;position:relative;min-width:0;min-height:0;overflow:auto;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.055) 1px,transparent 0) 0 0/18px 18px,var(--bg);padding:22px;padding-bottom:calc(22px + var(--sheetH))}
+#canvas{grid-column:2;grid-row:2;position:relative;min-width:0;min-height:0;overflow:auto;background:repeating-linear-gradient(45deg,#0b0b0a 0 6px,#090908 6px 12px);padding:22px;padding-bottom:calc(22px + var(--sheetH))}
 #stage{position:relative;margin:0 auto;transform-origin:0 0}
 #frame{position:absolute;left:0;top:0;border:0;background:#0b0c0e;transform-origin:0 0;box-shadow:0 0 0 1px var(--line2),0 30px 80px -20px rgba(0,0,0,.7);border-radius:2px}
 #stage.bp-mobile #frame,#stage.bp-tablet #frame{border-radius:10px}
@@ -135,7 +136,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .bpnote{display:flex;align-items:center;gap:6px;font:500 10px/1 var(--mono);letter-spacing:.08em;color:var(--tx2);text-transform:uppercase}
 .bpnote b{color:var(--bpc)}
 details.grp{border-bottom:1px solid var(--line)}
-details.grp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 12px;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);cursor:pointer;user-select:none}
+details.grp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 12px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);cursor:pointer;user-select:none}
 details.grp>summary::-webkit-details-marker{display:none}
 details.grp>summary::before{content:"";width:5px;height:5px;border-right:1.5px solid var(--tx3);border-bottom:1.5px solid var(--tx3);transform:rotate(-45deg);transition:transform .15s;flex:none}
 details.grp[open]>summary::before{transform:rotate(45deg)}
@@ -185,7 +186,7 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
 .imgf .btns{display:flex;gap:4px;flex-wrap:wrap}
 .btn{height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--line2);background:var(--raise);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 10.5px/1 var(--mono);letter-spacing:.04em;color:var(--tx);white-space:nowrap}
 .btn:hover{background:var(--raise2);border-color:var(--line3)}
-.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.btn.pri:hover{background:#e4ff7a}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.btn.pri:hover{background:#ff5a3d}
 .btn.warn{color:var(--err);border-color:rgba(255,90,77,.35)}
 .btn.sm{height:26px;padding:0 8px;font-size:10px}
 .btn.full{width:100%}
@@ -236,7 +237,7 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
 .pj:hover{background:rgba(255,255,255,.03)}
 .pj.on{border-color:var(--sel);background:rgba(77,124,255,.08)}
 .pj .th{width:40px;height:30px;border-radius:4px;background:#222 center/cover;border:1px solid var(--line)}
-.pj .tt{min-width:0}.pj .tt b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.pj .tt span{font:500 9.5px/1.3 var(--mono);color:var(--tx3);letter-spacing:.06em;text-transform:uppercase}
+.pj .tt{min-width:0}.pj .tt b{display:block;font:900 15px/1.05 var(--disp);font-variation-settings:'wdth' 80;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.pj .tt span{font:500 9.5px/1.3 var(--mono);color:var(--tx3);letter-spacing:.06em;text-transform:uppercase}
 .pj .acts{display:flex}
 .pj .acts button{width:24px;height:24px;display:grid;place-items:center;color:var(--tx3);border-radius:4px}.pj .acts button:hover{color:var(--tx);background:var(--raise2)}
 .pj .acts button.on{color:var(--acc)}
@@ -321,7 +322,7 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
 <body>
 <div id="ed">
   <header id="top">
-    <div class="brand"><b>✳</b>PRAXIS<span>/ EDITOR</span></div>
+    <div class="brand"><b></b>PRAXIS<span>/ STUDIO</span></div>
     <button class="ib" id="b-menu" title="File & project menu" aria-haspopup="menu"><svg class="i"><use href="#i-menu"/></svg><span class="hide-phone">File</span></button>
     <button class="ib tab-only" id="b-left" title="Layers panel"><svg class="i"><use href="#i-layers"/></svg></button>
     <div class="tg">
@@ -495,7 +496,7 @@ const BPS = ['desktop', 'tablet', 'mobile'];
 const DEV = { desktop: [1440, 900], tablet: [834, 1112], mobile: [390, 844] };
 const CONTAINERS = new Set(['page', 'section', 'container', 'nav']);
 const TEXTISH = { text: 'text', button: 'label', link: 'label', logo: 'text', marquee: 'text' };
-const TYPE_ICON = { page: 'section', section: 'section', container: 'box', nav: 'nav', text: 'text', image: 'image', video: 'video', button: 'button', link: 'link', icon: 'icon', logo: 'logo', divider: 'divider', marquee: 'marquee', generative: 'gen', readout: 'readout', themetoggle: 'theme', projects: 'projects' };
+const TYPE_ICON = { page: 'section', section: 'section', container: 'box', nav: 'nav', text: 'text', image: 'image', video: 'video', button: 'button', link: 'link', icon: 'icon', logo: 'logo', divider: 'divider', marquee: 'marquee', generative: 'gen', readout: 'readout', themetoggle: 'theme', projects: 'projects', printword: 'logo' };
 const KNOWN_TYPES = Object.keys(TYPE_ICON);
 const frame = $('#frame'), ed = $('#ed'), canvas = $('#canvas'), stage = $('#stage');
 const coarse = matchMedia('(pointer: coarse)').matches;
@@ -838,6 +839,7 @@ const FACTORY = {
   projects: () => mk('projects', 'Projects', { filter: 'all', layout: 'grid', ratio: '4/3' }, ST({ 'grid-template-columns': 'repeat(3,minmax(0,1fr))' }, { 'grid-template-columns': 'repeat(2,minmax(0,1fr))' }, { 'grid-template-columns': '1fr' })),
   readout: () => mk('readout', 'Readout', { mode: 'clock' }, { 'font-size': '11px', 'letter-spacing': '.14em' }),
   themetoggle: () => mk('themetoggle', 'Theme toggle', {}),
+  printword: () => mk('printword', 'Print word', { text: 'PRAXIS', dot: 7, misreg: 1, size: 100 }, { 'min-height': '40svh' }),
   spacer: () => mk('container', 'Spacer', {}, ST({ height: '96px' }, {}, { height: '48px' }))
 };
 
@@ -905,7 +907,7 @@ function updateStatus() {
   st.classList.toggle('dirty', dirty());
   $('#status-t').textContent = dirty() ? `${n || 'Unsaved'} change${n === 1 ? '' : 's'} not exported` + (S.draftAt ? ` · draft ${fmtTime(S.draftAt)}` : '') : (S.exportedAt ? 'Exported ' + fmtTime(S.exportedAt) : 'In sync with content.json');
   st.title = dirty() ? 'Your edits are kept as a local draft in this browser. Export (or publish) content.json to put them on the live site.' : 'No changes since the last load / export.';
-  document.title = (dirty() ? '● ' : '') + 'PRAXIS · Editor';
+  document.title = (dirty() ? '● ' : '') + 'PRAXIS · Studio';
 }
 const scheduleDraft = debounce(saveDraft, 1200);
 async function saveDraft() { if (!C || !DB.db) return; try { await DB.set('draft', { content: C, savedAt: Date.now(), dirty: dirty() }); S.draftAt = Date.now(); updateStatus(); } catch (e) { toast('Could not save the local draft: ' + e.message, 'err'); } }
@@ -1218,7 +1220,7 @@ PANES.insert = pane => {
     h('div', { class: 'sec-t', text: 'Sections' }), h('div', { class: 'ins' }, tile('section-silent', 'Silent section', 'section'), tile('section-complex', 'Complex section', 'section')),
     h('div', { class: 'sec-t', text: 'Layout' }), h('div', { class: 'ins' }, tile('stack', 'Vertical stack', 'col'), tile('row', 'Horizontal row', 'row'), tile('grid', 'Grid of cards', 'grid'), tile('card', 'Card', 'box'), tile('panel', 'Glass panel', 'stack'), tile('spacer', 'Spacer', 'divider')),
     h('div', { class: 'sec-t', text: 'Content' }), h('div', { class: 'ins' }, tile('heading', 'Heading', 'text'), tile('paragraph', 'Paragraph', 'text'), tile('label', 'Label', 'text'), tile('image', 'Image', 'image'), tile('video', 'Video', 'video'), tile('button', 'Button', 'button'), tile('link', 'Link', 'link'), tile('icon', 'Icon', 'icon'), tile('logo', 'Logo', 'logo'), tile('divider', 'Divider', 'divider')),
-    h('div', { class: 'sec-t', text: 'Experimental' }), h('div', { class: 'ins' }, tile('generative', 'Generative canvas', 'gen'), tile('marquee', 'Marquee', 'marquee'), tile('readout', 'Live readout', 'readout'), tile('projects', 'Project grid', 'projects'), tile('themetoggle', 'Theme toggle', 'theme')));
+    h('div', { class: 'sec-t', text: 'Experimental' }), h('div', { class: 'ins' }, tile('printword', 'Print word', 'logo'), tile('generative', 'Generative canvas', 'gen'), tile('marquee', 'Marquee', 'marquee'), tile('readout', 'Live readout', 'readout'), tile('projects', 'Project grid', 'projects'), tile('themetoggle', 'Theme toggle', 'theme')));
   const comps = Object.entries(C.components);
   b.append(h('div', { class: 'sec-t', text: 'Your components' }));
   if (!comps.length) b.append(h('div', { class: 'hint', text: 'Select any element and use Inspector → Styles → "Save as component" to reuse it here.' }));
@@ -1280,7 +1282,9 @@ PANES.inspect = pane => {
     content.push(fSelect('Text style', P('textStyle'), Object.keys(C.typography).map(k => [k, k]), { rebuild: false }));
     content.push(fSelect('HTML tag', P('tag'), ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'blockquote', 'div', 'small']));
     content.push(fText('Link (optional)', P('href'), { ph: 'https:// · #anchor · mailto:', wide: true }));
+    content.push(fToggle('Fit width', P('fit'), { text: 'Shrink to fit one line' }), fToggle('Outline', P('outline'), { text: 'Outline print' }));
   }
+  if (t === 'printword') { content.push(fText('Word', bPath(() => npath(id).concat('props', 'text'), 'Print word'), { ph: 'PRAXIS' })); content.push(fRange('Halftone dot', P('dot'), { min: 3, max: 20, step: 1, number: true, def: 7, unit: '' })); content.push(fRange('Misregistration', P('misreg'), { min: 0, max: 3, step: .1, number: true, def: 1 })); content.push(fRange('Size %', P('size'), { min: 40, max: 100, step: 5, number: true, def: 100 })); content.push(fSeg('Tall screens', P('lines'), [['auto', 'Stack lines'], ['one', 'One line']], { toggle: false, wide: true })); content.push(fToggle('Dimensions', P('dims'), { text: 'Show size line', on: true, off: false, wide: true })); content.push(h('div', { class: 'hint', text: 'Three plates — solid, red halftone and outline — strike into register on load and drift with the cursor.' })); }
   if (t === 'button' || t === 'link') {
     content.push(fText('Label', bPath(() => npath(id).concat('props', 'label'), 'Edit label', { keepEmpty: true }), { onEl: el => { el.id = 'insp-text'; } }));
     content.push(fText('Link', P('href'), { ph: 'https:// · #anchor · mailto:' }));
@@ -1319,13 +1323,13 @@ PANES.inspect = pane => {
     if (t === 'container') { content.push(fText('Link (whole box)', P('href'), { ph: 'Optional — makes the box a link' })); content.push(fSelect('HTML tag', P('tag'), ['div', 'article', 'aside', 'header', 'footer', 'nav', 'ul', 'li', 'figure', 'address'])); content.push(fSelect('Role', P('role'), [['', 'Normal'], ['menu', 'Navigation menu (collapses on mobile)']])); content.push(fText('Cursor label', P('cursor'), { ph: 'e.g. VIEW', wide: false })); }
     if (t === 'nav') { content.push(fSeg('Colour', P('env'), [['auto', 'Auto (follows section)'], ['complex', 'Complex'], ['silent', 'Silent']], { toggle: false, wide: true })); content.push(fSeg('Burger menu from', P('burgerAt'), [['mobile', 'Smartphone'], ['tablet', 'Tablet']], { toggle: false, wide: true })); content.push(h('div', { class: 'hint', text: 'Links inside the "Menu" container collapse into a full-screen menu on small screens. Add, remove or reorder links in Layers.' })); }
   }
-  if (t === 'marquee') { content.push(fText('Text', bPath(() => npath(id).concat('props', 'text'), 'Marquee text'))); content.push(fText('Separator', P('separator'), { wide: false })); content.push(fLen('Speed (s / loop)', P('speed'), { step: 1, wide: false })); content.push(fLen('Repeat', P('repeat'), { step: 1 })); content.push(fSeg('Direction', P('direction'), [['left', '←'], ['right', '→']], { toggle: false })); }
+  if (t === 'marquee') { content.push(fSeg('Source', P('source'), [['', 'Text'], ['projects', 'Project titles']], { toggle: false, wide: true, rebuild: true })); content.push(fText('Text', bPath(() => npath(id).concat('props', 'text'), 'Marquee text'))); content.push(fText('Separator', P('separator'), { wide: false })); content.push(fLen('Speed (s / loop)', P('speed'), { step: 1, wide: false })); content.push(fLen('Repeat', P('repeat'), { step: 1 })); content.push(fSeg('Direction', P('direction'), [['left', '←'], ['right', '→']], { toggle: false })); }
   if (t === 'generative') { content.push(fSeg('Mode', P('mode'), [['field', 'Field'], ['lattice', 'Lattice'], ['orbit', 'Orbit'], ['noise', 'Signal']], { toggle: false, wide: true })); content.push(fRange('Density', P('density'), { min: .2, max: 3, step: .1, number: true, def: 1 })); content.push(fRange('Speed', P('speed'), { min: 0, max: 3, step: .1, number: true, def: 1 })); content.push(fToggle('Pointer', P('interactive'), { text: 'Reacts to cursor', on: true, off: false })); content.push(h('div', { class: 'hint', text: 'Line colour = Text colour (Appearance). Background follows the section.' })); }
-  if (t === 'readout') { content.push(fSelect('Shows', P('mode'), [['clock', 'Local clock'], ['coords', 'Cursor coordinates'], ['scroll', 'Scroll %'], ['viewport', 'Viewport size'], ['year', 'Copyright year']])); content.push(fText('Prefix', P('prefix'), { wide: false })); }
+  if (t === 'readout') { content.push(fSelect('Shows', P('mode'), [['clock', 'Local clock'], ['coords', 'Cursor coordinates'], ['scroll', 'Scroll %'], ['exposure', 'Exposure / density'], ['works', 'Works · departments'], ['flip', 'Flipping words'], ['viewport', 'Viewport size'], ['year', 'Copyright year']], { rebuild: true })); if (p.mode === 'flip') { content.push(fText('Words (one per line)', P('words'), { area: true, rows: 4 })); content.push(fRange('Flip every (s)', P('every'), { min: 1.5, max: 20, step: .5, number: true, def: 3.2 })); } else content.push(fText('Prefix', P('prefix'), { wide: false })); }
   if (t === 'themetoggle') { ['system', 'dark', 'light'].forEach(m => content.push(fText('Label · ' + m, P('label_' + m), { wide: false, ph: m }))); }
   if (t === 'projects') {
     content.push(fSelect('Show', P('filter'), [['all', 'All projects'], ['featured', 'Featured only']].concat(C.categories.map(c => [c.id, 'Category: ' + c.label]))));
-    content.push(fSeg('Layout', P('layout'), [['grid', 'Grid'], ['feature', 'Feature'], ['index', 'Index'], ['strip', 'Strip']], { toggle: false, wide: true }));
+    content.push(fSelect('Layout', P('layout'), [['index', 'Index rows'], ['table', 'Light table'], ['feature', 'Magazine spreads'], ['strip', 'Film strips'], ['sheet', 'Contact sheet'], ['grid', 'Grid'], ['steps', 'Test strips']], { wide: true }));
     content.push(fLen('Limit', P('limit'), { step: 1, ph: 'all' })); content.push(fSelect('Card ratio', P('ratio'), RATIOS));
     content.push(fToggle('Filters', P('showFilters'), { text: 'Category filter chips' })); content.push(fToggle('Tags', P('showTags'), { text: 'Category tag on image', on: true, off: false }));
     content.push(h('button', { class: 'btn full', style: { gridColumn: '1/-1' }, onclick: () => { setLeftTab('projects'); if (isTablet()) openSheet('left:projects'); } }, ic('projects'), 'Edit projects'));
@@ -1582,19 +1586,20 @@ PANES.projects = pane => {
     h('button', { class: 'btn sm', onclick: () => { const cp = clone(pr); cp.id = pr.id + '-copy-' + Math.random().toString(36).slice(2, 5); cp.title += ' (copy)'; const arr = C.projects.slice(); arr.splice(i + 1, 0, cp); commit('Duplicate project', [{ path: ['projects'], value: arr }], { rebuild: true }); S.pj = cp.id; renderPane('projects'); } }, ic('dup'), 'Duplicate'),
     h('button', { class: 'btn sm warn', onclick: async () => { if (await confirmBox('Delete project?', `"${pr.title}" will be removed (you can undo).`, 'Delete', true)) { commit('Delete project', [{ path: ['projects'], value: C.projects.filter(p => p.id !== pr.id) }], { rebuild: true }); S.pj = null; renderPane('projects'); } } }, ic('trash'), 'Delete')));
   const idInp = h('input', { class: 'in', value: pr.id }); idInp.addEventListener('change', () => { const v = idInp.value.trim().toLowerCase().replace(/[^\w-]+/g, '-'); if (!v || C.projects.some(p => p.id === v)) { toast('Id must be unique and not empty.', 'warn'); idInp.value = pr.id; return; } commit('Project id', [{ path: ['projects', i, 'id'], value: v }]); S.pj = v; });
+  const IX = () => C.projects.findIndex(p => p.id === S.pj);
+  const tagsB = id => ({ kind: 'x', state: () => '', get: () => (C.projects[IX()].tags || []).includes(id) || C.projects[IX()].category === id, set: v => { const P = C.projects[IX()]; if (P.category === id) { toast('This is the main department — pick another main department first.', 'warn'); renderPane('projects'); return; } const t = new Set(P.tags || []); v ? t.add(id) : t.delete(id); commit('Departments', [{ path: ['projects', IX(), 'tags'], value: [...t] }]); } });
   const grid = h('div', { class: 'gb', style: { padding: 0 } },
-    fText('Title', PP('title')), h('div', { class: 'f' }, h('label', { class: 'fl', text: 'Id (URL)' }), idInp), fText('Year', PP('year'), { wide: false }),
-    fSelect('Category', PP('category'), C.categories.map(c => [c.id, c.label]), { wide: true }),
-    fToggle('Featured', PP('featured'), { text: 'Show in Selected works' }), fToggle('Hidden', PP('hidden'), { text: 'Hide from site' }),
-    fSeg('Case study style', PP('env'), [['silent', 'Silent'], ['complex', 'Complex']], { toggle: false, wide: true }),
-    fText('Summary', PP('summary'), { area: true, rows: 2 }), fText('Description', PP('description'), { area: true, rows: 7, ph: 'Separate paragraphs with a blank line' }),
-    fImage('Cover image', PP('cover')), fText('Cover alt text', PP('coverAlt')), fSelect('Cover ratio (case study)', PP('coverRatio'), RATIOS), fText('Cover focal point', PP('coverPos'), { wide: false, ph: '50% 50%' }),
-    fText('Video', PP('video'), { ph: 'YouTube / Vimeo URL or assets/film.mp4' }), fImage('Video poster', PP('videoPoster')),
-    fText('External link', PP('link'), { wide: false, ph: 'https://' }), fText('Link label', PP('linkLabel'), { wide: false, ph: 'Visit project ↗' }),
-    fText('Tools & techniques', { get: () => (C.projects[i].tools || []).join(', '), set: (v, o) => commit('Tools', [{ path: ['projects', i, 'tools'], value: v.split(',').map(x => x.trim()).filter(Boolean) }], o), state: () => '' }, { ph: 'Comma separated' }));
+    fText('Title', PP('title')), h('div', { class: 'f' }, h('label', { class: 'fl', text: 'Id (URL)' }), idInp), fText('Frame code', PP('code'), { wide: false, ph: '01' }),
+    fSelect('Main department', PP('category'), C.categories.map(c => [c.id, (c.no ? c.no + ' · ' : '') + (c.short || c.label)]), { wide: true, rebuild: true }),
+    h('div', { class: 'f w' }, h('label', { class: 'fl', text: 'Also appears in' }), h('div', { class: 'li-g' }, C.categories.filter(c => c.id !== pr.category).map(c => fToggle(c.no || '', tagsB(c.id), { text: c.short || c.label, wide: false })))),
+    fToggle('Selected print', PP('featured'), { text: 'On the light table' }), fToggle('Hidden', PP('hidden'), { text: 'Hide from site' }),
+    fSeg('Case study', PP('env'), [['complex', 'Darkroom'], ['silent', 'Paper']], { toggle: false, wide: true }),
+    fText('Classification', PP('summary'), { ph: 'Packaging · AI-assisted rendering' }), fText('Key piece', PP('piece'), { ph: 'The hero piece in one line' }),
+    ...[['intro', 'Project introduction'], ['direction', 'Creative direction'], ['exploration', 'Design exploration'], ['development', 'Visual development'], ['deliverables', 'Final deliverables']].map(([k, l]) => fText(l, PP(k), { area: true, rows: k === 'intro' ? 4 : 3, ph: k === 'intro' ? 'Shown large at the top of the project' : 'Leave empty to hide this section' })),
+    fText('Video', PP('video'), { ph: 'YouTube / Vimeo URL or work/film.mp4' }),
+    fText('External link', PP('link'), { wide: false, ph: 'https://' }), fText('Link label', PP('linkLabel'), { wide: false, ph: 'Visit project ↗' }));
   b.append(grid);
-  b.append(h('div', { class: 'sec-t', text: 'Gallery · custom arrangement' }), listEditor(['projects', i, 'gallery'], [['src', 'Image', 'img'], ['caption', 'Caption', 'text'], ['span', 'Width', 'sel', [['full', 'Full (12/12)'], ['twothirds', 'Two-thirds (8/12)'], ['half', 'Half (6/12)'], ['third', 'Third (4/12)'], ['quarter', 'Quarter (3/12)']]], ['ratio', 'Ratio', 'sel', RATIOS], ['pos', 'Focal point', 'text']], () => ({ src: 'ph://1600x1000/g-' + Math.random().toString(36).slice(2, 6) + '/Gallery', caption: '', span: 'half', ratio: '4/3' }), { upload: true }));
-  b.append(h('div', { class: 'sec-t', text: 'Credits' }), listEditor(['projects', i, 'credits'], [['role', 'Role', 'text'], ['name', 'Name', 'text']], () => ({ role: 'Role', name: 'Name' })));
+  b.append(h('div', { class: 'sec-t', text: 'Frames · the first one is the main visual' }), listEditor(['projects', i, 'gallery'], [['src', 'Image', 'img'], ['caption', 'Caption', 'text'], ['ratio', 'Frame shape', 'sel', RATIOS.concat([['21/9', '21 : 9']])], ['span', 'Width in case study', 'sel', [['full', 'Full (12/12)'], ['twothirds', 'Two-thirds'], ['half', 'Half'], ['third', 'Third'], ['quarter', 'Quarter']]], ['fit', 'Fit', 'sel', [['', 'Fill frame (crops)'], ['contain', 'Show whole image']]], ['pos', 'Focal point', 'text']], () => ({ src: 'ph://1600x1200/f-' + Math.random().toString(36).slice(2, 6) + '/' + (pr.title || 'Frame') + ' · Frame', caption: 'Frame', span: 'half', ratio: '4/3' }), { upload: true, recommend: true }));
   b.append(h('div', { class: 'sec-t', text: 'Metadata' }), listEditor(['projects', i, 'meta'], [['label', 'Label', 'text'], ['value', 'Value', 'text']], () => ({ label: 'Client', value: '' })));
 };
 function listEditor(path, schema, make, o = {}) {
@@ -1607,6 +1612,7 @@ function listEditor(path, schema, make, o = {}) {
       h('button', { title: 'Move down', disabled: j === arr.length - 1, onclick: () => { const a = clone(getAt(path)); [a[j + 1], a[j]] = [a[j], a[j + 1]]; commit('Reorder', [{ path, value: a }], { rebuild: true }); } }, ic('down')),
       h('button', { title: 'Remove', onclick: () => commit('Remove item', [{ path, value: getAt(path).filter((_, k) => k !== j) }], { rebuild: true }) }, ic('trash')));
     const g = h('div', { class: 'li-g' }, schema.map(([k, l, kind, opts]) => { const bb = bPath(() => p.concat(k), l); return kind === 'img' ? fImage(l, bb) : kind === 'sel' ? fSelect(l, bb, opts) : fText(l, bb, { wide: schema.length < 3 }); }));
+    if (o.recommend) { const r = String(it.ratio || '4/3').split('/').map(Number), k = r[0] / r[1], L = j === 0 ? 2400 : 1600, w = k >= 1 ? L : Math.round(L * k), hh = k >= 1 ? Math.round(L / k) : L; g.appendChild(h('div', { class: 'note', html: `Upload at <b>${w} × ${hh} px</b> · ${esc(String(it.ratio || '4/3').replace('/', ' : '))}${j === 0 ? ' · main visual' : ''} <button class="btn sm" style="margin-left:6px" type="button">Copy</button>` })); g.lastChild.querySelector('button').onclick = () => copyText(`${w}x${hh}`); }
     wrap.appendChild(h('div', { class: 'li' }, hd, g));
   });
   wrap.appendChild(h('div', { class: 'btns' }, h('button', { class: 'btn sm', onclick: () => commit('Add item', [{ path, value: (getAt(path) || []).concat(make()) }], { rebuild: true }) }, ic('plus'), 'Add'),
@@ -1867,7 +1873,7 @@ function renderCtx() {
   ed.classList.toggle('touchy', coarse || isTablet());
   if (!n) { bar.replaceChildren(); return; }
   const B = (icon, title, fn, on) => h('button', { class: 'ib' + (on ? ' on' : ''), title, 'aria-label': title, onclick: fn }, ic(icon));
-  bar.replaceChildren(
+  bar.replaceChildren(...[
     h('span', { class: 'ctx-name', text: n.name || n.type }),
     B('parent', 'Select parent', selectParent), B('stack', 'Next element underneath', cycleUnder),
     TEXTISH[n.type] ? B('edit', 'Edit text', () => startTextEdit(id)) : null,
@@ -1875,7 +1881,7 @@ function renderCtx() {
     B('move', S.moveMode ? 'Drag-to-move is on' : 'Drag-to-move is off', () => { S.moveMode = !S.moveMode; $('#b-move').setAttribute('aria-pressed', S.moveMode); sendState(); renderCtx(); toast(S.moveMode ? 'Drag on canvas moves the selection' : 'Drag on canvas scrolls the page'); }, S.moveMode),
     B('up', 'Move up', () => reorder(-1)), B('down', 'Move down', () => reorder(1)),
     B('dup', 'Duplicate', () => duplicate()), B('trash', 'Delete', () => removeNodes()),
-    B('close', 'Deselect', () => select([])));
+    B('close', 'Deselect', () => select([]))].filter(Boolean));
 }
 
 /* ── menus ─────────────────────────────────────────────── */
