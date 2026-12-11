@@ -284,6 +284,18 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
 .toast.warn i{background:var(--warn)}.toast.err i{background:var(--err)}
 @keyframes tin{from{opacity:0;transform:translateY(6px)}}
 
+/* ── simple / pro modes ── */
+#ed:not(.pro) .pro-only{display:none!important}
+#ed.pro .simple-only{display:none!important}
+.cf{grid-column:1/-1;display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cf:last-child{border-bottom:0}
+.cf .fl{color:var(--tx2)}
+.cf.on{box-shadow:inset 2px 0 0 var(--sel);padding-left:10px;margin-left:-12px;padding-right:2px}
+.secbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.modesw{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--line2);font:500 11px/1 var(--mono);color:var(--tx2);cursor:pointer;white-space:nowrap}
+.modesw input{appearance:none;-webkit-appearance:none;width:26px;height:16px;border-radius:9px;background:var(--raise2);border:1px solid var(--line2);position:relative;margin:0;cursor:pointer}
+.modesw input::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--tx2);transition:transform .2s}
+.modesw input:checked{background:var(--acc);border-color:var(--acc)}.modesw input:checked::after{transform:translateX(10px);background:#fff}
 /* ── tablet ── */
 @media (max-width:1180px){
   #ed{grid-template-columns:minmax(0,1fr)}
@@ -330,7 +342,7 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
       <button class="ib" id="b-redo" title="Redo (Ctrl/⌘ Shift Z)" disabled><svg class="i"><use href="#i-redo"/></svg></button>
       <button class="ib hide-phone" id="b-hist" title="History"><svg class="i"><use href="#i-history"/></svg></button>
     </div>
-    <div class="tg desk-only">
+    <div class="tg desk-only pro-only">
       <button class="ib" id="b-select" title="Select mode (V)" aria-pressed="true"><svg class="i"><use href="#i-cursor"/></svg></button>
       <button class="ib" id="b-interact" title="Interact mode — click links, scroll, hover (I)"><svg class="i"><use href="#i-hand"/></svg></button>
       <button class="ib" id="b-move" title="Drag to move selected element (M)"><svg class="i"><use href="#i-move"/></svg></button>
@@ -353,6 +365,7 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
       <button class="ib" data-th="light" title="Preview light theme">LIGHT</button>
     </div>
     <div class="sp"></div>
+    <label class="modesw" title="Pro mode: layers, layout, styles, motion and code"><input type="checkbox" id="b-pro"><span>Pro</span></label>
     <div class="status" id="status" title="Change status"><i></i><span id="status-t">Loading…</span></div>
     <button class="ib desk-only" id="b-present" title="Full-screen preview (P)"><svg class="i"><use href="#i-play"/></svg></button>
     <button class="ib acc label hide-phone" id="b-export" title="Export content.json (Ctrl/⌘ E)"><svg class="i"><use href="#i-download"/></svg>Export</button>
@@ -362,10 +375,12 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
   <aside id="left" class="panel" aria-label="Layers and content">
     <div class="sheet-h" data-sheet-handle><i></i></div>
     <div class="tabs" role="tablist">
-      <button class="tab" data-tab="layers" role="tab"><svg class="i"><use href="#i-layers"/></svg>Layers</button>
-      <button class="tab" data-tab="insert" role="tab"><svg class="i"><use href="#i-plus"/></svg>Insert</button>
+      <button class="tab simple-only" data-tab="content" role="tab"><svg class="i"><use href="#i-text"/></svg>Content</button>
+      <button class="tab pro-only" data-tab="layers" role="tab"><svg class="i"><use href="#i-layers"/></svg>Layers</button>
+      <button class="tab pro-only" data-tab="insert" role="tab"><svg class="i"><use href="#i-plus"/></svg>Insert</button>
       <button class="tab" data-tab="projects" role="tab"><svg class="i"><use href="#i-projects"/></svg>Projects</button>
     </div>
+    <div class="pane" data-pane="content"></div>
     <div class="pane" data-pane="layers"></div>
     <div class="pane" data-pane="insert"></div>
     <div class="pane" data-pane="projects"></div>
@@ -381,12 +396,12 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
     <div class="tabs" role="tablist">
       <button class="tab" data-tab="inspect" role="tab">Inspect</button>
       <button class="tab" data-tab="theme" role="tab">Theme</button>
-      <button class="tab" data-tab="type" role="tab">Type</button>
+      <button class="tab pro-only" data-tab="type" role="tab">Type</button>
       <button class="tab" data-tab="fonts" role="tab">Fonts</button>
-      <button class="tab" data-tab="motion" role="tab">Motion</button>
-      <button class="tab" data-tab="styles" role="tab">Styles</button>
-      <button class="tab" data-tab="site" role="tab">Site</button>
-      <button class="tab" data-tab="code" role="tab">Code</button>
+      <button class="tab pro-only" data-tab="motion" role="tab">Motion</button>
+      <button class="tab pro-only" data-tab="styles" role="tab">Styles</button>
+      <button class="tab pro-only" data-tab="site" role="tab">Site</button>
+      <button class="tab pro-only" data-tab="code" role="tab">Code</button>
       <button class="tab" data-tab="publish" role="tab">Publish</button>
     </div>
     <div class="pane" data-pane="inspect"></div>
@@ -402,8 +417,10 @@ details.grp>summary .cnt{margin-left:auto;font-weight:400;color:var(--tx3);lette
 
   <nav id="bot" aria-label="Editor sections">
     <button data-sheet="canvas"><svg class="i"><use href="#i-eye"/></svg>Canvas</button>
-    <button data-sheet="left:layers"><svg class="i"><use href="#i-layers"/></svg>Layers</button>
-    <button data-sheet="left:insert"><svg class="i"><use href="#i-plus"/></svg>Add</button>
+    <button data-sheet="left:content" class="simple-only"><svg class="i"><use href="#i-text"/></svg>Content</button>
+    <button data-sheet="left:projects" class="simple-only"><svg class="i"><use href="#i-projects"/></svg>Projects</button>
+    <button data-sheet="left:layers" class="pro-only"><svg class="i"><use href="#i-layers"/></svg>Layers</button>
+    <button data-sheet="left:insert" class="pro-only"><svg class="i"><use href="#i-plus"/></svg>Add</button>
     <button data-sheet="right:inspect"><svg class="i"><use href="#i-sliders"/></svg>Edit</button>
     <button data-sheet="right:theme"><svg class="i"><use href="#i-palette"/></svg>Design</button>
   </nav>
@@ -505,7 +522,7 @@ const S = {
   sel: [], hover: null, bp: 'desktop', zoom: 1, fit: true, selectMode: true, moveMode: !coarse, grid: false, animPreview: false,
   previewTheme: 'auto', leftTab: 'layers', rightTab: 'inspect', sheet: null, sheetTall: false, open: new Set(['root']), lastStack: [],
   measures: {}, frameReady: false, cleanId: 0, draftAt: null, exportedAt: null, pj: null, typePreset: 'h2', themeEdit: 'dark',
-  clip: null, styleClip: null, fontBlobs: {}, groups: {}, hash: ''
+  clip: null, styleClip: null, fontBlobs: {}, groups: {}, hash: '', pro: localStorage.getItem('praxis-ed-pro') === '1'
 };
 const H = { undo: [], redo: [], seq: 0 };
 
@@ -708,6 +725,7 @@ function select(ids, o = {}) {
   ids.forEach(id => ancestors(id).forEach(a => S.open.add(a.id)));
   ed.classList.toggle('has-sel', ids.length > 0);
   sendState(); renderLayers(true); renderCtx();
+  $$('.cf').forEach(x => x.classList.toggle('on', ids.includes(x.dataset.id)));
   if (S.rightTab === 'inspect' || o.inspect) renderPane('inspect');
   if (o.scroll !== false && ids[0]) post({ t: 'scrollTo', id: ids[0] });
   if (ids[0]) post({ t: 'measure' });
@@ -884,7 +902,7 @@ function openSheet(spec) {
 function setLeftTab(t) { S.leftTab = t; $$('#left .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); $$('#left .pane').forEach(p => p.classList.toggle('on', p.dataset.pane === t)); renderPane(t); }
 function setRightTab(t) { S.rightTab = t; $$('#right .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); $$('#right .pane').forEach(p => p.classList.toggle('on', p.dataset.pane === t)); renderPane(t); const tb = $(`#right .tab[data-tab="${t}"]`); tb && tb.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 function panelVisible(name) {
-  const left = ['layers', 'insert', 'projects'].includes(name);
+  const left = ['content', 'layers', 'insert', 'projects'].includes(name);
   if ((left ? S.leftTab : S.rightTab) !== name) return false;
   if (isTablet()) return ed.classList.contains(left ? 'show-left' : 'show-right');
   return true;
@@ -1212,6 +1230,51 @@ function startLayerDrag(e, id) {
 }
 PANES.layers = () => { const pane = $('.pane[data-pane="layers"]'); pane.replaceChildren(); renderLayers(true); };
 
+/* ── Content (simple mode) ───────────────────────────── */
+const SKIP_IN_CONTENT = new Set(['readout', 'themetoggle', 'generative', 'divider', 'icon']);
+function contentField(n) {
+  const wrap = h('div', { class: 'cf' + (S.sel[0] === n.id ? ' on' : '') }); wrap.dataset.id = n.id;
+  const P = k => bPath(() => npath(n.id).concat('props', k), (n.name || n.type) + ' ' + k, { keepEmpty: k === 'text' || k === 'label' });
+  if (n.type === 'image') {
+    wrap.append(fImage(n.name || 'Image', P('src')), fText('Description for screen readers', P('alt'), { ph: 'What the image shows' }));
+    const note = h('div', { class: 'hint' }); wrap.append(note);
+    reg(() => { const m = (S.measures[n.id] || {})[S.bp]; note.innerHTML = m ? `Upload at least <b style="color:var(--tx)">${Math.round(m.w * 2)} × ${Math.round(m.h * 2)} px</b> for sharp screens (${S.bp}).` : 'Tap the image field to measure the exact size it needs.'; });
+  } else if (n.type === 'projects') {
+    wrap.append(h('button', { class: 'btn full', onclick: () => isPhone() ? openSheet('left:projects') : setLeftTab('projects') }, ic('projects'), (n.name || 'Projects') + ' — edit projects'));
+  } else if (n.type === 'video') {
+    wrap.append(fText(n.name || 'Video', P('src'), { ph: 'YouTube / Vimeo URL or file path' }));
+  } else {
+    const key = TEXTISH[n.type] || 'text', val = String((n.props || {})[key] || '');
+    const long = val.length > 64 || ['body', 'lead', 'lede'].includes((n.props || {}).textStyle);
+    wrap.append(fText(n.name || n.type, P(key), { area: long, rows: long ? 4 : 2 }));
+    if (n.type === 'button' || n.type === 'link' || (n.props || {}).href != null) wrap.append(fText('Link', P('href'), { ph: 'https:// · mailto: · #section' }));
+  }
+  wrap.addEventListener('focusin', () => { if (S.sel[0] !== n.id) { select([n.id]); $$('.cf.on').forEach(x => x.classList.remove('on')); wrap.classList.add('on'); } });
+  return wrap;
+}
+PANES.content = pane => {
+  const b = body(pane);
+  b.append(h('div', { class: 'note', html: 'Edit every word and image here — changes appear on the page instantly. Tap a field to find it on the page. Need layout, layers or styling? Switch on <b>Pro</b> in the top bar.' }));
+  (C.tree.children || []).forEach((sec, si) => {
+    const fields = [];
+    walk(sec, n => { if (n === sec || SKIP_IN_CONTENT.has(n.type) || n.type === 'container' || n.type === 'section' || n.type === 'nav') return; if (n.type === 'logo' && (n.props || {}).mode && n.props.mode !== 'text') return; fields.push(n); });
+    const kids = (C.tree.children || []), i = kids.indexOf(sec);
+    const bar = h('div', { class: 'secbar' },
+      h('button', { class: 'btn sm', onclick: () => toggleFlag(sec.id, 'hidden') }, ic(sec.hidden ? 'eyeoff' : 'eye'), sec.hidden ? 'Hidden — show' : 'Shown'),
+      sec.type === 'section' ? h('button', { class: 'btn sm', disabled: i <= 1, onclick: () => { select([sec.id]); reorder(-1); } }, ic('up'), 'Move up') : null,
+      sec.type === 'section' ? h('button', { class: 'btn sm', disabled: i >= kids.length - 1, onclick: () => { select([sec.id]); reorder(1); } }, ic('down'), 'Move down') : null,
+      h('button', { class: 'btn sm', onclick: () => { select([sec.id]); openRight('inspect'); } }, ic('sliders'), 'Style'));
+    b.append(grp(sec.name || sec.type, [bar, ...fields.map(contentField)], { key: 'c-' + sec.id, open: si < 2, count: fields.length + ' items' }));
+  });
+  b.append(h('div', { class: 'btns', style: { padding: '14px 0' } }, h('button', { class: 'btn', onclick: () => { const t = FACTORY['section-silent'](); insertNode(t); renderPane('content'); } }, ic('plus'), 'Add a section'), h('button', { class: 'btn', onclick: () => { setPro(true); setLeftTab('insert'); } }, 'More blocks (Pro)')));
+};
+function setPro(on) {
+  S.pro = !!on; ed.classList.toggle('pro', S.pro); $('#b-pro').checked = S.pro;
+  try { localStorage.setItem('praxis-ed-pro', S.pro ? '1' : '0'); } catch (x) { }
+  if (!S.pro) { if (['layers', 'insert'].includes(S.leftTab)) setLeftTab('content'); if (['type', 'motion', 'styles', 'site', 'code'].includes(S.rightTab)) setRightTab('inspect'); if (!S.selectMode) setMode(true); }
+  else if (S.leftTab === 'content') setLeftTab('layers');
+}
+
 /* ── Insert ────────────────────────────────────────────── */
 PANES.insert = pane => {
   const tile = (key, label, icon) => h('button', { onclick: () => { insertNode(FACTORY[key]()); if (isPhone()) openSheet('canvas'); } }, ic(icon), label);
@@ -1329,7 +1392,7 @@ PANES.inspect = pane => {
   if (t === 'themetoggle') { ['system', 'dark', 'light'].forEach(m => content.push(fText('Label · ' + m, P('label_' + m), { wide: false, ph: m }))); }
   if (t === 'projects') {
     content.push(fSelect('Show', P('filter'), [['all', 'All projects'], ['featured', 'Featured only']].concat(C.categories.map(c => [c.id, 'Category: ' + c.label]))));
-    content.push(fSelect('Layout', P('layout'), [['index', 'Index rows'], ['table', 'Light table'], ['feature', 'Magazine spreads'], ['strip', 'Film strips'], ['sheet', 'Contact sheet'], ['grid', 'Grid'], ['steps', 'Test strips']], { wide: true }));
+    content.push(fSelect('Layout', P('layout'), [['showcase', 'Showcase (editorial)'], ['index', 'Index rows'], ['table', 'Light table'], ['feature', 'Magazine spreads'], ['strip', 'Film strips'], ['sheet', 'Contact sheet'], ['grid', 'Grid'], ['steps', 'Test strips']], { wide: true }));
     content.push(fLen('Limit', P('limit'), { step: 1, ph: 'all' })); content.push(fSelect('Card ratio', P('ratio'), RATIOS));
     content.push(fToggle('Filters', P('showFilters'), { text: 'Category filter chips' })); content.push(fToggle('Tags', P('showTags'), { text: 'Category tag on image', on: true, off: false }));
     content.push(h('button', { class: 'btn full', style: { gridColumn: '1/-1' }, onclick: () => { setLeftTab('projects'); if (isTablet()) openSheet('left:projects'); } }, ic('projects'), 'Edit projects'));
@@ -1955,7 +2018,8 @@ canvas.addEventListener('click', e => { if (e.target === canvas || e.target === 
 async function boot() {
   setBp(isPhone() ? 'mobile' : 'desktop'); setPreviewTheme('auto'); setMode(true);
   $('#b-move').setAttribute('aria-pressed', S.moveMode);
-  setLeftTab('layers'); setRightTab('inspect');
+  ed.classList.toggle('pro', S.pro); $('#b-pro').checked = S.pro; $('#b-pro').addEventListener('change', e => setPro(e.target.checked));
+  setLeftTab(S.pro ? 'layers' : 'content'); setRightTab('inspect');
   if (isPhone()) openSheet('canvas');
   await DB.open();
   let published = null, err = null;
