@@ -528,11 +528,18 @@
   :root[data-theme=dark] .gx-frost{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,linear-gradient(rgba(255,255,255,.025),rgba(255,255,255,.025))}
   :root[data-theme=dark] .gx-ready .gx-frost{opacity:.35}
   .opening .gx-frost{opacity:.55}
+  /* — reveal: one thing at a time, nothing heavy — */
+  html{scrollbar-gutter:stable}
+  .px-loader.gx.opening .gx-soft,.px-loader.gx.opening .gx-frost{opacity:0!important;transition:opacity .45s ease!important}
+  .px-loader.gx.opening .gx-rim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask:none!important;mask:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+  :root[data-theme=dark] .px-loader.gx.opening .gx-rim{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  .px-loader.gx.opening .gx-lens{box-shadow:none}
+  .px-loader.gx.opening{will-change:mask-image}
   /* focus words: blur + rise per word */
   [data-anim=focus]{transition:none}
   [data-anim=focus] .w{display:inline-block}
   [data-anim=focus] .wi{display:inline-block;transition:opacity var(--a-dur,.9s) var(--a-ease) calc(var(--a-delay,0s) + var(--i,0)*var(--a-step,60ms)),transform var(--a-dur,.9s) var(--a-ease) calc(var(--a-delay,0s) + var(--i,0)*var(--a-step,60ms)),filter var(--a-dur,.9s) var(--a-ease) calc(var(--a-delay,0s) + var(--i,0)*var(--a-step,60ms))}
-  [data-anim=focus]:not(.in) .wi{opacity:0;filter:blur(14px);transform:translate3d(0,.32em,0) scale(.97)}
+  [data-anim=focus]:not(.in) .wi{opacity:0;filter:blur(8px);transform:translate3d(0,.3em,0)}
 
   /* orbit instrument: inline SVG that draws itself */
   .deco-orbit-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
@@ -1550,10 +1557,10 @@ function glassIntro(L, finish) {
     const far = Math.hypot(Math.max(lx, innerWidth - lx), Math.max(ly, innerHeight - ly)) + 40;
     const sharpEl = doc.getElementById('gx-sharp'); ['--lx', '--ly', '--lr'].forEach(v => sharpEl.style.setProperty(v, L.style.getPropertyValue(v)));
     L.after(sharpEl); sharpEl.classList.add('gx-out');
-    sharpEl.animate([{ transform: 'scale(1)', opacity: 1, filter: 'blur(0px)' }, { opacity: 1, offset: .35 }, { transform: 'scale(1.18)', opacity: 0, filter: 'blur(6px)' }], { duration: 1300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    sharpEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
     L.classList.add('opening'); L.style.setProperty('--hole', r0 + 'px');
     const t0 = performance.now(), D = 1600;
-    setTimeout(finish, 380);
+    setTimeout(finish, 620);
     const step = now => {
       const k = clamp01((now - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       const hole = lerp(r0 * .96, far, e); L.style.setProperty('--hole', hole.toFixed(1) + 'px'); L.style.setProperty('--lr', (hole + 2).toFixed(1) + 'px'); sharpEl.style.setProperty('--lr', (hole + 2).toFixed(1) + 'px');
