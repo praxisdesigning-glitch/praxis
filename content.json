@@ -8,7 +8,7 @@
     "lang": "en",
     "favicon": "",
     "version": 1,
-    "updated": "2026-12-12T02:05:24.716Z"
+    "updated": "2026-12-12T04:20:18.417Z"
   },
   "site": {
     "person": "Vishal Singh Kahar",
@@ -81,7 +81,7 @@
       "mobile": 680
     },
     "theme": {
-      "mode": "system"
+      "mode": "dark"
     },
     "motion": {
       "enabled": true,
@@ -126,7 +126,7 @@
       "maxw": "1600px",
       "gutter": "clamp(16px, 3vw, 48px)",
       "col-gap": "clamp(12px,1.6vw,24px)",
-      "section-pad": "clamp(80px, 10vw, 152px)",
+      "section-pad": "clamp(72px, 8vw, 124px)",
       "ease": "cubic-bezier(.2,.7,.1,1)",
       "radius-btn": "999px",
       "card-gap": "32px",
@@ -136,53 +136,53 @@
     },
     "themes": {
       "light": {
-        "bg": "#121214",
-        "surface": "#1C1C1F",
-        "text": "#F4F2EE",
-        "muted": "#9C9A95",
-        "border": "rgba(244,242,238,.12)",
-        "deep": "#0A0A0B",
+        "bg": "#050509",
+        "surface": "#121220",
+        "text": "#F2F1F8",
+        "muted": "#9C9AB5",
+        "border": "rgba(242,241,248,.12)",
+        "deep": "#000000",
         "accent": "#FF6A3D",
         "accent-2": "#E04E22",
         "accentInk": "#FFFFFF",
         "accentStrong": "#FF6A3D",
-        "silentBg": "#EEECE7",
-        "silentSurface": "#E4E1DA",
-        "silentText": "#151517",
-        "silentMuted": "#6F6C66",
-        "silentBorder": "rgba(21,21,23,.1)",
-        "glass": "rgba(255,255,255,.52)",
-        "gradient": "linear-gradient(135deg,#EEECE7,#E4E1DA)",
-        "shadow": "0 30px 60px -34px rgba(48,36,24,.32)",
-        "selection": "#151517",
-        "selectionText": "#EEECE7",
-        "hover": "rgba(21,21,23,.04)",
-        "focus": "#FF6A3D",
+        "silentBg": "#F1F0F7",
+        "silentSurface": "#E6E4F0",
+        "silentText": "#15141C",
+        "silentMuted": "#6E6B80",
+        "silentBorder": "rgba(21,20,28,.1)",
+        "glass": "rgba(255,255,255,.6)",
+        "gradient": "linear-gradient(180deg,#F1F0F7,#E8E6F1)",
+        "shadow": "0 30px 60px -34px rgba(10,8,30,.35)",
+        "selection": "#15141C",
+        "selectionText": "#F1F0F7",
+        "hover": "rgba(21,20,28,.04)",
+        "focus": "#6A5CF0",
         "lime": "#DDF46A"
       },
       "dark": {
-        "bg": "#0B0B0C",
-        "surface": "#161618",
-        "text": "#F2F0EC",
-        "muted": "#9A9893",
-        "border": "rgba(242,240,236,.12)",
+        "bg": "#050509",
+        "surface": "#121220",
+        "text": "#F2F1F8",
+        "muted": "#9A98B3",
+        "border": "rgba(242,241,248,.12)",
         "deep": "#000000",
         "accent": "#FF7A4F",
         "accent-2": "#FF6A3D",
         "accentInk": "#FFFFFF",
         "accentStrong": "#FF7A4F",
-        "silentBg": "#111113",
-        "silentSurface": "#19191C",
-        "silentText": "#F2F0EC",
-        "silentMuted": "#9A9893",
-        "silentBorder": "rgba(242,240,236,.1)",
-        "glass": "rgba(38,38,41,.55)",
-        "gradient": "linear-gradient(135deg,#111113,#19191C)",
-        "shadow": "0 30px 60px -30px rgba(0,0,0,.7)",
-        "selection": "#F2F0EC",
-        "selectionText": "#111113",
-        "hover": "rgba(242,240,236,.05)",
-        "focus": "#FF7A4F",
+        "silentBg": "#08080F",
+        "silentSurface": "#13121F",
+        "silentText": "#F2F1F8",
+        "silentMuted": "#9A98B3",
+        "silentBorder": "rgba(242,241,248,.1)",
+        "glass": "rgba(26,25,46,.62)",
+        "gradient": "linear-gradient(180deg,#06060C,#0E0D26)",
+        "shadow": "0 30px 60px -30px rgba(0,0,0,.8)",
+        "selection": "#F2F1F8",
+        "selectionText": "#08080F",
+        "hover": "rgba(242,241,248,.05)",
+        "focus": "#9D94FF",
         "lime": "#DDF46A"
       }
     }
@@ -191,9 +191,9 @@
     "display": {
       "desktop": {
         "font-family": "var(--font-display)",
-        "font-size": "92px",
+        "font-size": "88px",
         "font-weight": "500",
-        "line-height": ".98",
+        "line-height": "1",
         "letter-spacing": "-.035em",
         "word-spacing": ".06em",
         "text-wrap": "balance"
@@ -1045,7 +1045,7 @@
         "name": "Navigation",
         "props": {
           "env": "silent",
-          "burgerAt": "mobile",
+          "burgerAt": "dock",
           "menuLabel": "Menu"
         },
         "style": {
@@ -1156,7 +1156,8 @@
                 "props": {
                   "label": "Start a project",
                   "href": "#contact",
-                  "variant": "solid"
+                  "variant": "solid",
+                  "icon": "arrow-ne"
                 },
                 "style": {
                   "desktop": {
@@ -1181,14 +1182,13 @@
           "env": "silent",
           "anchor": "top",
           "decor": {
-            "dots": true,
-            "aurora": true
+            "rulers": true
           }
         },
         "style": {
           "desktop": {
-            "padding-top": "clamp(132px,13vw,184px)",
-            "padding-bottom": "clamp(64px,8vw,112px)"
+            "padding-bottom": "clamp(56px,7vw,100px)",
+            "background-image": "var(--hero-grad)"
           },
           "tablet": {},
           "mobile": {}
@@ -1197,67 +1197,72 @@
           {
             "id": "hero-wrap",
             "type": "container",
-            "name": "Intro wrapper",
+            "name": "Intro",
             "props": {},
             "style": {
               "desktop": {
-                "display": "grid",
-                "grid-template-columns": "repeat(12,minmax(0,1fr))",
-                "column-gap": "var(--col-gap)",
+                "display": "flex",
+                "flex-direction": "column",
+                "align-items": "center",
+                "text-align": "center",
+                "min-height": "calc(100svh - 24px)",
+                "justify-content": "space-between",
+                "gap": "48px",
                 "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)",
-                "row-gap": "28px",
-                "align-items": "end"
+                "padding-right": "var(--gutter)"
               },
               "tablet": {},
               "mobile": {
-                "row-gap": "22px"
+                "gap": "36px"
               }
             },
             "children": [
               {
-                "id": "hero-left",
+                "id": "hero-text",
                 "type": "container",
                 "name": "Intro text",
                 "props": {},
                 "style": {
                   "desktop": {
-                    "grid-column": "1 / span 7",
                     "display": "grid",
-                    "gap": "28px",
-                    "align-content": "end"
+                    "justify-items": "center",
+                    "gap": "24px",
+                    "padding-top": "clamp(120px,17vh,190px)",
+                    "max-width": "1000px"
                   },
-                  "tablet": {
-                    "grid-column": "1 / -1"
-                  },
+                  "tablet": {},
                   "mobile": {
-                    "grid-column": "1 / -1",
-                    "gap": "22px"
+                    "padding-top": "110px",
+                    "gap": "18px"
                   }
                 },
                 "children": [
                   {
                     "id": "hero-kicker",
                     "type": "text",
-                    "name": "Kicker chip",
+                    "name": "Kicker",
                     "props": {
-                      "text": "● Vishal Singh Kahar — Art Director & Photographer",
-                      "tag": "span",
-                      "textStyle": "chip",
-                      "surface": "chip"
+                      "text": "Vishal Singh Kahar — Art Director & Photographer",
+                      "tag": "p",
+                      "textStyle": "label"
                     },
                     "style": {
-                      "desktop": {},
+                      "desktop": {
+                        "text-transform": "uppercase",
+                        "letter-spacing": ".16em",
+                        "font-size": "11.5px",
+                        "color": "var(--e-text)",
+                        "opacity": ".72"
+                      },
                       "tablet": {},
                       "mobile": {}
                     },
                     "children": [],
                     "anim": {
-                      "preset": "blur",
+                      "preset": "fade",
                       "trigger": "load",
                       "delay": 0,
-                      "duration": 900,
-                      "intensity": 0.6
+                      "duration": 900
                     }
                   },
                   {
@@ -1265,13 +1270,16 @@
                     "type": "text",
                     "name": "Headline",
                     "props": {
-                      "text": "Brand identity, packaging & imagery for ambitious brands.",
+                      "text": "Brand identity, packaging & imagery.",
                       "tag": "h1",
                       "textStyle": "display"
                     },
                     "style": {
                       "desktop": {
-                        "max-width": "15ch"
+                        "max-width": "13ch",
+                        "text-align": "center",
+                        "margin-left": "auto",
+                        "margin-right": "auto"
                       },
                       "tablet": {},
                       "mobile": {}
@@ -1286,379 +1294,184 @@
                     }
                   },
                   {
-                    "id": "hero-lead",
+                    "id": "hero-pill",
                     "type": "text",
-                    "name": "Intro paragraph",
+                    "name": "Availability pill",
                     "props": {
-                      "text": "I'm an independent art director and photographer — 6+ years, 40+ brands, one person from the first sketch of an identity to the final product shoot.",
-                      "tag": "p",
-                      "textStyle": "lead"
+                      "text": "↗  Booking new projects — [month]",
+                      "tag": "span",
+                      "textStyle": "chip",
+                      "surface": "chip"
                     },
                     "style": {
-                      "desktop": {},
+                      "desktop": {
+                        "background-color": "rgba(255,255,255,.1)",
+                        "border-color": "rgba(255,255,255,.22)"
+                      },
                       "tablet": {},
                       "mobile": {}
                     },
                     "children": [],
                     "anim": {
-                      "preset": "rise",
+                      "preset": "fade",
                       "trigger": "load",
-                      "delay": 650,
-                      "intensity": 0.4
-                    }
-                  },
-                  {
-                    "id": "hero-ctas",
-                    "type": "container",
-                    "name": "Intro buttons",
-                    "props": {},
-                    "style": {
-                      "desktop": {
-                        "display": "flex",
-                        "flex-wrap": "wrap",
-                        "gap": "10px",
-                        "align-items": "center"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [
-                      {
-                        "id": "hero-b1",
-                        "type": "button",
-                        "name": "Button · View work",
-                        "props": {
-                          "label": "View selected work",
-                          "href": "#work",
-                          "variant": "solid",
-                          "icon": "arrow-down"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "hero-b2",
-                        "type": "button",
-                        "name": "Button · Start a project",
-                        "props": {
-                          "label": "Start a project",
-                          "href": "#contact",
-                          "variant": "glass"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      }
-                    ],
-                    "anim": {
-                      "preset": "rise",
-                      "trigger": "load",
-                      "delay": 820,
-                      "intensity": 0.3
+                      "delay": 700
                     }
                   }
                 ]
               },
               {
-                "id": "hero-card",
+                "id": "hero-dash",
                 "type": "container",
-                "name": "Instrument card",
-                "props": {
-                  "tint": "amber",
-                  "deco": "orbit"
-                },
+                "name": "Featured dashboard",
+                "props": {},
                 "style": {
                   "desktop": {
-                    "grid-column": "8 / span 5",
-                    "aspect-ratio": "4/5",
-                    "padding": "26px",
-                    "display": "flex",
-                    "flex-direction": "column",
-                    "justify-content": "space-between"
+                    "width": "min(860px,100%)",
+                    "display": "grid",
+                    "justify-items": "center"
                   },
-                  "tablet": {
-                    "grid-column": "1 / -1",
-                    "aspect-ratio": "5/4",
-                    "max-width": "640px"
-                  },
-                  "mobile": {
-                    "grid-column": "1 / -1",
-                    "aspect-ratio": "4/5",
-                    "padding": "20px"
-                  }
+                  "tablet": {},
+                  "mobile": {}
                 },
                 "children": [
                   {
-                    "id": "hc-top",
+                    "id": "hero-gauge",
                     "type": "container",
-                    "name": "Card header",
-                    "props": {},
+                    "name": "Dial",
+                    "props": {
+                      "deco": "gauge"
+                    },
                     "style": {
                       "desktop": {
-                        "display": "flex",
-                        "justify-content": "space-between",
-                        "align-items": "flex-start",
-                        "gap": "12px"
+                        "width": "100%",
+                        "height": "62px",
+                        "margin-bottom": "-62px",
+                        "position": "relative",
+                        "z-index": "2",
+                        "color": "var(--e-text)"
                       },
                       "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [
-                      {
-                        "id": "hc-title",
-                        "type": "text",
-                        "name": "Card title",
-                        "props": {
-                          "text": "What I do",
-                          "tag": "p",
-                          "textStyle": "h3"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "hero-time",
-                        "type": "readout",
-                        "name": "Local time",
-                        "props": {
-                          "mode": "tz",
-                          "tz": "Asia/Kolkata",
-                          "tzLabel": "IST",
-                          "prefix": ""
-                        },
-                        "style": {
-                          "desktop": {
-                            "font-family": "var(--font-mono)",
-                            "font-size": "12.5px",
-                            "color": "var(--e-muted)"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
+                      "mobile": {
+                        "height": "44px",
+                        "margin-bottom": "-44px"
                       }
-                    ]
+                    },
+                    "children": [],
+                    "anim": {
+                      "preset": "fade",
+                      "trigger": "load",
+                      "delay": 500,
+                      "duration": 1400
+                    }
                   },
                   {
-                    "id": "hc-chips",
+                    "id": "hero-card",
                     "type": "container",
-                    "name": "Disciplines",
-                    "props": {},
-                    "style": {
-                      "desktop": {
-                        "position": "absolute",
-                        "inset": "0"
-                      },
-                      "tablet": {},
-                      "mobile": {}
+                    "name": "Featured card",
+                    "props": {
+                      "surface": "notch",
+                      "tint": "violet"
                     },
-                    "children": [
-                      {
-                        "id": "hc-c0",
-                        "type": "text",
-                        "name": "Discipline · Brand identity",
-                        "props": {
-                          "text": "Brand identity",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {
-                            "position": "absolute",
-                            "left": "6%",
-                            "top": "31%",
-                            "background-color": "rgba(255,255,255,.14)",
-                            "border-color": "rgba(255,255,255,.22)",
-                            "color": "#fff"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "font-size": "12px",
-                            "padding": "7px 12px"
-                          }
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "hc-c1",
-                        "type": "text",
-                        "name": "Discipline · Packaging",
-                        "props": {
-                          "text": "Packaging",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {
-                            "position": "absolute",
-                            "left": "44%",
-                            "top": "40%",
-                            "background-color": "rgba(255,255,255,.14)",
-                            "border-color": "rgba(255,255,255,.22)",
-                            "color": "#fff"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "font-size": "12px",
-                            "padding": "7px 12px"
-                          }
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "hc-c2",
-                        "type": "text",
-                        "name": "Discipline · Photography",
-                        "props": {
-                          "text": "Photography",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {
-                            "position": "absolute",
-                            "left": "70%",
-                            "top": "30%",
-                            "background-color": "rgba(255,255,255,.14)",
-                            "border-color": "rgba(255,255,255,.22)",
-                            "color": "#fff"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "font-size": "12px",
-                            "padding": "7px 12px"
-                          }
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "hc-c3",
-                        "type": "text",
-                        "name": "Discipline · Film & motion",
-                        "props": {
-                          "text": "Film & motion",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {
-                            "position": "absolute",
-                            "left": "18%",
-                            "top": "60%",
-                            "background-color": "rgba(255,255,255,.14)",
-                            "border-color": "rgba(255,255,255,.22)",
-                            "color": "#fff"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "font-size": "12px",
-                            "padding": "7px 12px"
-                          }
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "hc-c4",
-                        "type": "text",
-                        "name": "Discipline · Campaigns",
-                        "props": {
-                          "text": "Campaigns",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {
-                            "position": "absolute",
-                            "left": "60%",
-                            "top": "62%",
-                            "background-color": "rgba(255,255,255,.14)",
-                            "border-color": "rgba(255,255,255,.22)",
-                            "color": "#fff"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "font-size": "12px",
-                            "padding": "7px 12px"
-                          }
-                        },
-                        "children": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "hc-stats",
-                    "type": "container",
-                    "name": "Stats",
-                    "props": {},
                     "style": {
                       "desktop": {
+                        "width": "100%",
+                        "padding-left": "clamp(22px,3.2vw,40px)",
+                        "padding-right": "clamp(22px,3.2vw,40px)",
+                        "padding-bottom": "30px",
                         "display": "grid",
-                        "grid-template-columns": "repeat(3,minmax(0,1fr))",
-                        "gap": "10px",
-                        "padding-top": "18px"
+                        "gap": "22px",
+                        "text-align": "left"
                       },
                       "tablet": {},
-                      "mobile": {}
+                      "mobile": {
+                        "padding-left": "18px",
+                        "padding-right": "18px",
+                        "padding-bottom": "22px",
+                        "gap": "16px"
+                      }
                     },
                     "children": [
                       {
-                        "id": "hc-s0",
+                        "id": "hc-head",
                         "type": "container",
-                        "name": "Stat · years",
+                        "name": "Card header",
                         "props": {},
                         "style": {
                           "desktop": {
-                            "display": "grid",
-                            "gap": "6px"
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "flex-end",
+                            "gap": "10px 18px",
+                            "flex-wrap": "wrap"
                           },
                           "tablet": {},
                           "mobile": {}
                         },
                         "children": [
                           {
-                            "id": "hc-s0-v",
-                            "type": "text",
-                            "name": "Number",
-                            "props": {
-                              "text": "6+",
-                              "tag": "p",
-                              "textStyle": "dot"
-                            },
+                            "id": "hc-t",
+                            "type": "container",
+                            "name": "Title",
+                            "props": {},
                             "style": {
                               "desktop": {
-                                "font-size": "40px"
+                                "display": "grid",
+                                "gap": "10px"
                               },
                               "tablet": {},
-                              "mobile": {
-                                "font-size": "30px"
-                              }
+                              "mobile": {}
                             },
-                            "children": []
+                            "children": [
+                              {
+                                "id": "hc-k",
+                                "type": "text",
+                                "name": "Label",
+                                "props": {
+                                  "text": "Featured work",
+                                  "tag": "p",
+                                  "textStyle": "label"
+                                },
+                                "style": {
+                                  "desktop": {
+                                    "text-transform": "uppercase",
+                                    "letter-spacing": ".14em"
+                                  },
+                                  "tablet": {},
+                                  "mobile": {}
+                                },
+                                "children": []
+                              },
+                              {
+                                "id": "hc-title",
+                                "type": "text",
+                                "name": "Project title",
+                                "props": {
+                                  "text": "See on Screen",
+                                  "tag": "p",
+                                  "textStyle": "h3"
+                                },
+                                "style": {
+                                  "desktop": {
+                                    "font-size": "30px"
+                                  },
+                                  "tablet": {},
+                                  "mobile": {
+                                    "font-size": "23px"
+                                  }
+                                },
+                                "children": []
+                              }
+                            ]
                           },
                           {
-                            "id": "hc-s0-l",
+                            "id": "hc-sum",
                             "type": "text",
-                            "name": "Caption",
+                            "name": "Project summary",
                             "props": {
-                              "text": "years",
+                              "text": "Colour grading · Mobile presentation",
                               "tag": "p",
-                              "textStyle": "label"
+                              "textStyle": "small"
                             },
                             "style": {
                               "desktop": {
@@ -1672,106 +1485,269 @@
                         ]
                       },
                       {
-                        "id": "hc-s1",
+                        "id": "hc-stats",
                         "type": "container",
-                        "name": "Stat · brands",
+                        "name": "Stats",
                         "props": {},
                         "style": {
                           "desktop": {
                             "display": "grid",
-                            "gap": "6px"
+                            "grid-template-columns": "repeat(3,minmax(0,1fr))",
+                            "gap": "8px"
                           },
                           "tablet": {},
                           "mobile": {}
                         },
                         "children": [
                           {
-                            "id": "hc-s1-v",
-                            "type": "text",
-                            "name": "Number",
+                            "id": "hc-s0",
+                            "type": "container",
+                            "name": "Stat · Years",
                             "props": {
-                              "text": "40+",
-                              "tag": "p",
-                              "textStyle": "dot"
+                              "deco": "rings"
                             },
                             "style": {
                               "desktop": {
-                                "font-size": "40px"
+                                "position": "relative",
+                                "display": "grid",
+                                "justify-items": "center",
+                                "gap": "10px",
+                                "padding": "18px 0"
                               },
                               "tablet": {},
                               "mobile": {
-                                "font-size": "30px"
+                                "padding": "10px 0",
+                                "gap": "6px"
                               }
                             },
-                            "children": []
+                            "children": [
+                              {
+                                "id": "hc-s0-v",
+                                "type": "text",
+                                "name": "Number",
+                                "props": {
+                                  "text": "6+",
+                                  "tag": "p",
+                                  "textStyle": "dot"
+                                },
+                                "style": {
+                                  "desktop": {
+                                    "font-size": "52px"
+                                  },
+                                  "tablet": {},
+                                  "mobile": {
+                                    "font-size": "34px"
+                                  }
+                                },
+                                "children": []
+                              },
+                              {
+                                "id": "hc-s0-l",
+                                "type": "text",
+                                "name": "Caption",
+                                "props": {
+                                  "text": "Years",
+                                  "tag": "p",
+                                  "textStyle": "small"
+                                },
+                                "style": {
+                                  "desktop": {
+                                    "color": "var(--e-muted)"
+                                  },
+                                  "tablet": {},
+                                  "mobile": {}
+                                },
+                                "children": []
+                              }
+                            ]
                           },
                           {
-                            "id": "hc-s1-l",
-                            "type": "text",
-                            "name": "Caption",
+                            "id": "hc-s1",
+                            "type": "container",
+                            "name": "Stat · Brands",
                             "props": {
-                              "text": "brands",
-                              "tag": "p",
-                              "textStyle": "label"
+                              "deco": "rings"
                             },
                             "style": {
                               "desktop": {
-                                "color": "var(--e-muted)"
+                                "position": "relative",
+                                "display": "grid",
+                                "justify-items": "center",
+                                "gap": "10px",
+                                "padding": "18px 0"
                               },
                               "tablet": {},
-                              "mobile": {}
+                              "mobile": {
+                                "padding": "10px 0",
+                                "gap": "6px"
+                              }
                             },
-                            "children": []
+                            "children": [
+                              {
+                                "id": "hc-s1-v",
+                                "type": "text",
+                                "name": "Number",
+                                "props": {
+                                  "text": "40+",
+                                  "tag": "p",
+                                  "textStyle": "dot"
+                                },
+                                "style": {
+                                  "desktop": {
+                                    "font-size": "52px"
+                                  },
+                                  "tablet": {},
+                                  "mobile": {
+                                    "font-size": "34px"
+                                  }
+                                },
+                                "children": []
+                              },
+                              {
+                                "id": "hc-s1-l",
+                                "type": "text",
+                                "name": "Caption",
+                                "props": {
+                                  "text": "Brands",
+                                  "tag": "p",
+                                  "textStyle": "small"
+                                },
+                                "style": {
+                                  "desktop": {
+                                    "color": "var(--e-muted)"
+                                  },
+                                  "tablet": {},
+                                  "mobile": {}
+                                },
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "id": "hc-s2",
+                            "type": "container",
+                            "name": "Stat · Projects",
+                            "props": {
+                              "deco": "rings"
+                            },
+                            "style": {
+                              "desktop": {
+                                "position": "relative",
+                                "display": "grid",
+                                "justify-items": "center",
+                                "gap": "10px",
+                                "padding": "18px 0"
+                              },
+                              "tablet": {},
+                              "mobile": {
+                                "padding": "10px 0",
+                                "gap": "6px"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "hc-s2-v",
+                                "type": "text",
+                                "name": "Number",
+                                "props": {
+                                  "text": "10",
+                                  "tag": "p",
+                                  "textStyle": "dot"
+                                },
+                                "style": {
+                                  "desktop": {
+                                    "font-size": "52px"
+                                  },
+                                  "tablet": {},
+                                  "mobile": {
+                                    "font-size": "34px"
+                                  }
+                                },
+                                "children": []
+                              },
+                              {
+                                "id": "hc-s2-l",
+                                "type": "text",
+                                "name": "Caption",
+                                "props": {
+                                  "text": "Projects",
+                                  "tag": "p",
+                                  "textStyle": "small"
+                                },
+                                "style": {
+                                  "desktop": {
+                                    "color": "var(--e-muted)"
+                                  },
+                                  "tablet": {},
+                                  "mobile": {}
+                                },
+                                "children": []
+                              }
+                            ]
                           }
                         ]
                       },
                       {
-                        "id": "hc-s2",
+                        "id": "hc-track",
                         "type": "container",
-                        "name": "Stat · projects",
+                        "name": "Progress track",
+                        "props": {
+                          "deco": "track"
+                        },
+                        "style": {
+                          "desktop": {
+                            "position": "relative",
+                            "height": "58px"
+                          },
+                          "tablet": {},
+                          "mobile": {}
+                        },
+                        "children": []
+                      },
+                      {
+                        "id": "hc-foot",
+                        "type": "container",
+                        "name": "Card footer",
                         "props": {},
                         "style": {
                           "desktop": {
-                            "display": "grid",
-                            "gap": "6px"
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "gap": "12px"
                           },
                           "tablet": {},
                           "mobile": {}
                         },
                         "children": [
                           {
-                            "id": "hc-s2-v",
+                            "id": "hc-count",
                             "type": "text",
-                            "name": "Number",
+                            "name": "Counter",
                             "props": {
-                              "text": "10",
-                              "tag": "p",
-                              "textStyle": "dot"
-                            },
-                            "style": {
-                              "desktop": {
-                                "font-size": "40px"
-                              },
-                              "tablet": {},
-                              "mobile": {
-                                "font-size": "30px"
-                              }
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "hc-s2-l",
-                            "type": "text",
-                            "name": "Caption",
-                            "props": {
-                              "text": "projects",
+                              "text": "01 / 10  Projects",
                               "tag": "p",
                               "textStyle": "label"
                             },
                             "style": {
-                              "desktop": {
-                                "color": "var(--e-muted)"
-                              },
+                              "desktop": {},
+                              "tablet": {},
+                              "mobile": {}
+                            },
+                            "children": []
+                          },
+                          {
+                            "id": "hc-go",
+                            "type": "button",
+                            "name": "Button · Open project",
+                            "props": {
+                              "label": "View project",
+                              "href": "#/work/see-on-screen",
+                              "variant": "lime",
+                              "icon": "arrow-ne"
+                            },
+                            "style": {
+                              "desktop": {},
                               "tablet": {},
                               "mobile": {}
                             },
@@ -1779,16 +1755,16 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "anim": {
+                      "preset": "rise",
+                      "trigger": "load",
+                      "delay": 350,
+                      "duration": 1100,
+                      "intensity": 0.5
+                    }
                   }
-                ],
-                "anim": {
-                  "preset": "scale",
-                  "trigger": "load",
-                  "delay": 200,
-                  "duration": 1300,
-                  "intensity": 0.6
-                }
+                ]
               }
             ]
           }
@@ -1906,7 +1882,7 @@
               "filter": "featured",
               "layout": "folders",
               "showSummary": true,
-              "tints": "amber,fog,rose,sage,coral,ink"
+              "tints": "violet,rose,fog,sage,coral,amber"
             },
             "style": {
               "desktop": {
@@ -2041,7 +2017,9 @@
                         "color": "var(--e-muted)"
                       },
                       "tablet": {},
-                      "mobile": {}
+                      "mobile": {
+                        "font-size": "15px"
+                      }
                     },
                     "children": []
                   }
@@ -3442,14 +3420,13 @@
           "env": "complex",
           "anchor": "contact",
           "decor": {
-            "dots": true,
-            "glow": true
+            "rulers": true
           }
         },
         "style": {
           "desktop": {
-            "padding-top": "clamp(96px,11vw,168px)",
-            "padding-bottom": "32px"
+            "padding-top": "clamp(110px,13vw,190px)",
+            "padding-bottom": "28px"
           },
           "tablet": {},
           "mobile": {}
@@ -3462,45 +3439,135 @@
             "props": {},
             "style": {
               "desktop": {
-                "display": "grid",
-                "grid-template-columns": "repeat(12,minmax(0,1fr))",
-                "column-gap": "var(--col-gap)",
+                "display": "flex",
+                "flex-direction": "column",
+                "align-items": "center",
+                "text-align": "center",
+                "gap": "26px",
                 "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)",
-                "row-gap": "32px",
-                "align-items": "end"
+                "padding-right": "var(--gutter)"
               },
               "tablet": {},
-              "mobile": {}
+              "mobile": {
+                "gap": "20px"
+              }
             },
             "children": [
               {
-                "id": "ct-left",
+                "id": "ct-orb",
                 "type": "container",
-                "name": "Contact text",
+                "name": "Orb",
+                "props": {
+                  "deco": "orb"
+                },
+                "style": {
+                  "desktop": {
+                    "position": "relative",
+                    "width": "min(240px,52vw)",
+                    "aspect-ratio": "1",
+                    "margin-bottom": "18px"
+                  },
+                  "tablet": {},
+                  "mobile": {}
+                },
+                "children": [],
+                "anim": {
+                  "preset": "scale",
+                  "trigger": "scroll",
+                  "intensity": 0.6,
+                  "duration": 1400
+                }
+              },
+              {
+                "id": "ct-k",
+                "type": "text",
+                "name": "Greeting",
+                "props": {
+                  "text": "Hello — let’s make something",
+                  "tag": "p",
+                  "textStyle": "small"
+                },
+                "style": {
+                  "desktop": {
+                    "color": "var(--e-muted)",
+                    "font-size": "17px"
+                  },
+                  "tablet": {},
+                  "mobile": {}
+                },
+                "children": []
+              },
+              {
+                "id": "ct-title",
+                "type": "text",
+                "name": "Heading",
+                "props": {
+                  "text": "Have a project in mind?",
+                  "tag": "h2",
+                  "textStyle": "display"
+                },
+                "style": {
+                  "desktop": {
+                    "max-width": "12ch",
+                    "text-align": "center",
+                    "margin-left": "auto",
+                    "margin-right": "auto"
+                  },
+                  "tablet": {},
+                  "mobile": {}
+                },
+                "children": [],
+                "anim": {
+                  "preset": "focus",
+                  "trigger": "scroll",
+                  "duration": 1000
+                }
+              },
+              {
+                "id": "ct-mail",
+                "type": "button",
+                "name": "Email pill",
+                "props": {
+                  "label": "Write to praxis.designing@gmail.com",
+                  "href": "mailto:praxis.designing@gmail.com",
+                  "variant": "field",
+                  "icon": "arrow-ne"
+                },
+                "style": {
+                  "desktop": {
+                    "margin-top": "10px"
+                  },
+                  "tablet": {},
+                  "mobile": {}
+                },
+                "children": []
+              },
+              {
+                "id": "ct-links",
+                "type": "container",
+                "name": "Contact buttons",
                 "props": {},
                 "style": {
                   "desktop": {
-                    "grid-column": "1 / span 7",
-                    "display": "grid",
-                    "gap": "30px"
+                    "display": "flex",
+                    "flex-wrap": "wrap",
+                    "gap": "10px",
+                    "justify-content": "center"
                   },
-                  "tablet": {
-                    "grid-column": "1 / -1"
-                  },
-                  "mobile": {
-                    "grid-column": "1 / -1"
-                  }
+                  "tablet": {},
+                  "mobile": {}
                 },
                 "children": [
                   {
-                    "id": "ct-k",
-                    "type": "text",
-                    "name": "Label",
+                    "id": "ct-wa",
+                    "type": "button",
+                    "name": "Button · WhatsApp",
                     "props": {
-                      "text": "(05) Contact",
-                      "tag": "p",
-                      "textStyle": "label"
+                      "label": "WhatsApp",
+                      "href": "https://wa.me/919243824709",
+                      "variant": "lime",
+                      "target": "_blank",
+                      "icon": "arrow-ne"
                     },
                     "style": {
                       "desktop": {},
@@ -3510,37 +3577,14 @@
                     "children": []
                   },
                   {
-                    "id": "ct-title",
-                    "type": "text",
-                    "name": "Heading",
+                    "id": "ct-ig",
+                    "type": "button",
+                    "name": "Button · Instagram",
                     "props": {
-                      "text": "Have a project in mind?",
-                      "tag": "h2",
-                      "textStyle": "display"
-                    },
-                    "style": {
-                      "desktop": {
-                        "max-width": "12ch"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [],
-                    "anim": {
-                      "preset": "rise",
-                      "trigger": "scroll",
-                      "intensity": 0.5
-                    }
-                  },
-                  {
-                    "id": "ct-mail",
-                    "type": "text",
-                    "name": "Email",
-                    "props": {
-                      "text": "praxis.designing@gmail.com",
-                      "tag": "p",
-                      "textStyle": "contact",
-                      "href": "mailto:praxis.designing@gmail.com"
+                      "label": "Instagram [@your-handle]",
+                      "href": "#",
+                      "variant": "glass",
+                      "target": "_blank"
                     },
                     "style": {
                       "desktop": {},
@@ -3550,260 +3594,98 @@
                     "children": []
                   },
                   {
-                    "id": "ct-links",
-                    "type": "container",
-                    "name": "Contact buttons",
-                    "props": {},
+                    "id": "ct-li",
+                    "type": "button",
+                    "name": "Button · LinkedIn",
+                    "props": {
+                      "label": "LinkedIn [your profile]",
+                      "href": "#",
+                      "variant": "glass",
+                      "target": "_blank"
+                    },
                     "style": {
-                      "desktop": {
-                        "display": "flex",
-                        "flex-wrap": "wrap",
-                        "gap": "10px"
-                      },
+                      "desktop": {},
                       "tablet": {},
                       "mobile": {}
                     },
-                    "children": [
-                      {
-                        "id": "ct-wa",
-                        "type": "button",
-                        "name": "Button · WhatsApp",
-                        "props": {
-                          "label": "WhatsApp +91 9243824709",
-                          "href": "https://wa.me/919243824709",
-                          "variant": "lime",
-                          "target": "_blank",
-                          "icon": "arrow-ne"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "ct-ig",
-                        "type": "button",
-                        "name": "Button · Instagram",
-                        "props": {
-                          "label": "Instagram [@your-handle]",
-                          "href": "#",
-                          "variant": "glass",
-                          "target": "_blank"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "ct-li",
-                        "type": "button",
-                        "name": "Button · LinkedIn",
-                        "props": {
-                          "label": "LinkedIn [your profile]",
-                          "href": "#",
-                          "variant": "glass",
-                          "target": "_blank"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      }
-                    ]
+                    "children": []
                   }
                 ]
               },
               {
-                "id": "ct-card",
+                "id": "ct-status",
                 "type": "container",
-                "name": "Status card",
-                "props": {
-                  "surface": "folder",
-                  "tab": "Status · live"
-                },
+                "name": "Status",
+                "props": {},
                 "style": {
                   "desktop": {
-                    "grid-column": "9 / span 4",
-                    "padding-left": "22px",
-                    "padding-right": "22px",
-                    "padding-bottom": "22px",
-                    "display": "grid",
-                    "gap": "18px",
-                    "background-color": "rgba(255,255,255,.06)"
+                    "display": "flex",
+                    "gap": "10px 22px",
+                    "flex-wrap": "wrap",
+                    "justify-content": "center",
+                    "margin-top": "8px",
+                    "font-family": "var(--font-mono)",
+                    "font-size": "12.5px",
+                    "color": "var(--e-muted)"
                   },
-                  "tablet": {
-                    "grid-column": "1 / span 8"
-                  },
-                  "mobile": {
-                    "grid-column": "1 / -1"
-                  }
+                  "tablet": {},
+                  "mobile": {}
                 },
                 "children": [
                   {
-                    "id": "ct-r0",
-                    "type": "container",
-                    "name": "Row · Local time",
-                    "props": {},
+                    "id": "ct-time",
+                    "type": "readout",
+                    "name": "Local time",
+                    "props": {
+                      "mode": "tz",
+                      "tz": "Asia/Kolkata",
+                      "tzLabel": "IST"
+                    },
                     "style": {
-                      "desktop": {
-                        "display": "grid",
-                        "gap": "6px",
-                        "padding-bottom": "14px",
-                        "border-bottom": "1px solid var(--e-border)"
-                      },
+                      "desktop": {},
                       "tablet": {},
                       "mobile": {}
                     },
-                    "children": [
-                      {
-                        "id": "ct-r0-k",
-                        "type": "text",
-                        "name": "Label",
-                        "props": {
-                          "text": "Local time",
-                          "tag": "p",
-                          "textStyle": "label"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "ct-time",
-                        "type": "readout",
-                        "name": "Local time",
-                        "props": {
-                          "mode": "tz",
-                          "tz": "Asia/Kolkata",
-                          "tzLabel": "IST"
-                        },
-                        "style": {
-                          "desktop": {
-                            "font-family": "var(--font-dot)",
-                            "font-size": "30px",
-                            "font-weight": "800"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      }
-                    ]
+                    "children": []
                   },
                   {
-                    "id": "ct-r1",
-                    "type": "container",
-                    "name": "Row · Availability",
-                    "props": {},
+                    "id": "ct-avail",
+                    "type": "text",
+                    "name": "Availability",
+                    "props": {
+                      "text": "● [Booking from — month]",
+                      "tag": "span",
+                      "textStyle": "small"
+                    },
                     "style": {
                       "desktop": {
-                        "display": "grid",
-                        "gap": "6px",
-                        "padding-bottom": "14px",
-                        "border-bottom": "1px solid var(--e-border)"
+                        "color": "var(--lime)",
+                        "font-family": "var(--font-mono)",
+                        "font-size": "12.5px"
                       },
                       "tablet": {},
                       "mobile": {}
                     },
-                    "children": [
-                      {
-                        "id": "ct-r1-k",
-                        "type": "text",
-                        "name": "Label",
-                        "props": {
-                          "text": "Availability",
-                          "tag": "p",
-                          "textStyle": "label"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "ct-avail",
-                        "type": "text",
-                        "name": "Availability",
-                        "props": {
-                          "text": "● [Booking from — month]",
-                          "tag": "p",
-                          "textStyle": "small"
-                        },
-                        "style": {
-                          "desktop": {
-                            "color": "var(--lime)",
-                            "font-family": "var(--font-mono)"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      }
-                    ]
+                    "children": []
                   },
                   {
-                    "id": "ct-r2",
-                    "type": "container",
-                    "name": "Row · Based in",
-                    "props": {},
+                    "id": "ct-where",
+                    "type": "text",
+                    "name": "Location",
+                    "props": {
+                      "text": "India · Working worldwide",
+                      "tag": "span",
+                      "textStyle": "small"
+                    },
                     "style": {
                       "desktop": {
-                        "display": "grid",
-                        "gap": "6px",
-                        "padding-bottom": "14px",
-                        "border-bottom": "0"
+                        "font-family": "var(--font-mono)",
+                        "font-size": "12.5px"
                       },
                       "tablet": {},
                       "mobile": {}
                     },
-                    "children": [
-                      {
-                        "id": "ct-r2-k",
-                        "type": "text",
-                        "name": "Label",
-                        "props": {
-                          "text": "Based in",
-                          "tag": "p",
-                          "textStyle": "label"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "ct-where",
-                        "type": "text",
-                        "name": "Location",
-                        "props": {
-                          "text": "India · Working worldwide",
-                          "tag": "p",
-                          "textStyle": "small"
-                        },
-                        "style": {
-                          "desktop": {
-                            "font-family": "var(--font-mono)"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      }
-                    ]
+                    "children": []
                   }
                 ]
               },
@@ -3814,12 +3696,12 @@
                 "props": {},
                 "style": {
                   "desktop": {
-                    "grid-column": "1 / -1",
+                    "width": "100%",
                     "display": "flex",
                     "justify-content": "space-between",
                     "flex-wrap": "wrap",
                     "gap": "12px",
-                    "margin-top": "clamp(40px,7vw,100px)",
+                    "margin-top": "clamp(56px,8vw,110px)",
                     "padding-top": "20px",
                     "border-top": "1px solid var(--e-border)"
                   },

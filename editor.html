@@ -1354,7 +1354,7 @@ PANES.inspect = pane => {
     content.push(fText('Label', bPath(() => npath(id).concat('props', 'label'), 'Edit label', { keepEmpty: true }), { onEl: el => { el.id = 'insp-text'; } }));
     content.push(fText('Link', P('href'), { ph: 'https:// · #anchor · mailto:' }));
     content.push(fSelect('Open in', P('target'), [['', 'Same tab'], ['_blank', 'New tab']]));
-    if (t === 'button') { content.push(fSeg('Variant', P('variant'), [['solid', 'Solid'], ['lime', 'Lime'], ['glass', 'Glass'], ['outline', 'Outline'], ['ghost', 'Ghost']], { toggle: false })); content.push(fSelect('Icon', P('icon'), [['', 'None'], 'arrow-ne', 'arrow-right', 'arrow-down', 'plus', 'asterisk', 'play', 'mail', 'spark'])); }
+    if (t === 'button') { content.push(fSeg('Variant', P('variant'), [['solid', 'Solid'], ['lime', 'Lime'], ['glass', 'Glass'], ['field', 'Glass field (wide)'], ['outline', 'Outline'], ['ghost', 'Ghost']], { toggle: false })); content.push(fSelect('Icon', P('icon'), [['', 'None'], 'arrow-ne', 'arrow-right', 'arrow-down', 'plus', 'asterisk', 'play', 'mail', 'spark'])); }
   }
   if (t === 'logo') {
     content.push(fSeg('Mode', P('mode'), [['text', 'Text'], ['image', 'Image'], ['svg', 'SVG']], { toggle: false, rebuild: true, wide: true }));
@@ -1381,13 +1381,13 @@ PANES.inspect = pane => {
     const D = k => bPath(() => npath(id).concat('props', 'decor', k), 'Decoration ' + k);
     content.push(fToggle('Grid lines', D('grid'), { text: 'Architectural grid' })); content.push(fToggle('Noise', D('noise'), { text: 'Film noise' }));
     content.push(fToggle('Scanlines', D('scan'), { text: 'Scanlines' })); content.push(fToggle('Glow', D('glow'), { text: 'Accent glow' }));
-    content.push(fToggle('Dot grid', D('dots'), { text: 'Dot grid' })); content.push(fToggle('Aurora', D('aurora'), { text: 'Moving colour glow' })); content.push(fToggle('Orbits', D('orbits'), { text: 'Dotted orbits' }));
+    content.push(fToggle('Dot grid', D('dots'), { text: 'Dot grid' })); content.push(fToggle('Aurora', D('aurora'), { text: 'Moving colour glow' })); content.push(fToggle('Rulers', D('rulers'), { text: 'Tick rulers at the edges' })); content.push(fToggle('Orbits', D('orbits'), { text: 'Dotted orbits' }));
     content.push(fToggle('Corners', D('corners'), { text: 'Corner annotations', wide: true }));
     content.push(fText('Annotations', P('code'), { ph: 'top-left|top-right|bottom-left|bottom-right' }));
   }
   if (t === 'container' || t === 'nav') {
     if (t === 'container') { content.push(fText('Link (whole box)', P('href'), { ph: 'Optional — makes the box a link' })); content.push(fSelect('HTML tag', P('tag'), ['div', 'article', 'aside', 'header', 'footer', 'nav', 'ul', 'li', 'figure', 'address'])); content.push(fSelect('Role', P('role'), [['', 'Normal'], ['menu', 'Navigation menu (collapses on mobile)']])); content.push(fText('Cursor label', P('cursor'), { ph: 'e.g. VIEW', wide: false })); }
-    if (t === 'nav') { content.push(fSeg('Colour', P('env'), [['auto', 'Auto (follows section)'], ['complex', 'Complex'], ['silent', 'Silent']], { toggle: false, wide: true })); content.push(fSeg('Burger menu from', P('burgerAt'), [['mobile', 'Smartphone'], ['tablet', 'Tablet']], { toggle: false, wide: true })); content.push(h('div', { class: 'hint', text: 'Links inside the "Menu" container collapse into a full-screen menu on small screens. Add, remove or reorder links in Layers.' })); }
+    if (t === 'nav') { content.push(fSeg('Colour', P('env'), [['auto', 'Auto (follows section)'], ['complex', 'Complex'], ['silent', 'Silent']], { toggle: false, wide: true })); content.push(fSeg('Burger menu from', P('burgerAt'), [['dock', 'Phone dock'], ['mobile', 'Smartphone'], ['tablet', 'Tablet']], { toggle: false, wide: true })); content.push(h('div', { class: 'hint', text: 'Links inside the "Menu" container collapse into a full-screen menu on small screens. Add, remove or reorder links in Layers.' })); }
   }
   if (t === 'marquee') { content.push(fSeg('Source', P('source'), [['', 'Text'], ['projects', 'Project titles']], { toggle: false, wide: true, rebuild: true })); content.push(fText('Text', bPath(() => npath(id).concat('props', 'text'), 'Marquee text'))); content.push(fText('Separator', P('separator'), { wide: false })); content.push(fLen('Speed (s / loop)', P('speed'), { step: 1, wide: false })); content.push(fLen('Repeat', P('repeat'), { step: 1 })); content.push(fSeg('Direction', P('direction'), [['left', '←'], ['right', '→']], { toggle: false })); }
   if (t === 'generative') { content.push(fSeg('Mode', P('mode'), [['field', 'Field'], ['lattice', 'Lattice'], ['orbit', 'Orbit'], ['noise', 'Signal']], { toggle: false, wide: true })); content.push(fRange('Density', P('density'), { min: .2, max: 3, step: .1, number: true, def: 1 })); content.push(fRange('Speed', P('speed'), { min: 0, max: 3, step: .1, number: true, def: 1 })); content.push(fToggle('Pointer', P('interactive'), { text: 'Reacts to cursor', on: true, off: false })); content.push(h('div', { class: 'hint', text: 'Line colour = Text colour (Appearance). Background follows the section.' })); }
@@ -1403,10 +1403,10 @@ PANES.inspect = pane => {
   }
   if (content.length) G.push(grp('Content', content));
   if (['section', 'container', 'image', 'text', 'button', 'video'].includes(t)) {
-    const look = [fSelect('Surface', P('surface'), [['', 'None'], ['glass', 'Frosted glass'], ['folder', 'Folder (tab + curve)'], ['chip', 'Chip / pill'], ['panel', 'Rounded panel']], { rebuild: true }),
-      fSelect('Colour', P('tint'), [['', 'None'], ['amber', 'Amber glow'], ['fog', 'Fog'], ['rose', 'Rose'], ['sage', 'Sage'], ['coral', 'Coral'], ['lime', 'Lime'], ['ink', 'Ink (dark)'], ['glass', 'Light glass']])];
+    const look = [fSelect('Surface', P('surface'), [['', 'None'], ['glass', 'Frosted glass'], ['folder', 'Folder (tab + curve)'], ['notch', 'Card with curved notch'], ['chip', 'Chip / pill'], ['panel', 'Rounded panel']], { rebuild: true }),
+      fSelect('Colour', P('tint'), [['', 'None'], ['violet', 'Violet glow'], ['amber', 'Amber glow'], ['fog', 'Blue glow'], ['rose', 'Rose glow'], ['sage', 'Sage glow'], ['coral', 'Coral glow'], ['lime', 'Lime glow'], ['ink', 'Ink (dark)'], ['glass', 'Light glass']])];
     if (p.surface === 'folder') look.push(fText('Folder tab text', P('tab'), { ph: 'e.g. Portrait · 2026' }));
-    if (t === 'container') look.push(fSelect('Decoration', P('deco'), [['', 'None'], ['orbit', 'Orbit instrument'], ['dots', 'Dot grid'], ['scale', 'Tick scale']]));
+    if (t === 'container') look.push(fSelect('Decoration', P('deco'), [['', 'None'], ['gauge', 'Dial (fits a notch)'], ['rings', 'Rings behind content'], ['track', 'Progress track'], ['orb', 'Glowing orb'], ['dots', 'Dot grid'], ['scale', 'Tick scale'], ['orbit', 'Orbit instrument']]));
     G.push(grp('Surface', look, { key: 'surface', open: !!(p.surface || p.tint) }));
   }
   // FRAME + IMAGE
