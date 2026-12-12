@@ -1239,6 +1239,8 @@ function contentField(n) {
     wrap.append(fImage(n.name || 'Image', P('src')), fText('Description for screen readers', P('alt'), { ph: 'What the image shows' }));
     const note = h('div', { class: 'hint' }); wrap.append(note);
     reg(() => { const m = (S.measures[n.id] || {})[S.bp]; note.innerHTML = m ? `Upload at least <b style="color:var(--tx)">${Math.round(m.w * 2)} × ${Math.round(m.h * 2)} px</b> for sharp screens (${S.bp}).` : 'Tap the image field to measure the exact size it needs.'; });
+  } else if (n.type === 'container') {
+    wrap.append(fText((n.name || 'Folder') + ' · tab', P('tab')));
   } else if (n.type === 'projects') {
     wrap.append(h('button', { class: 'btn full', onclick: () => isPhone() ? openSheet('left:projects') : setLeftTab('projects') }, ic('projects'), (n.name || 'Projects') + ' — edit projects'));
   } else if (n.type === 'video') {
@@ -1257,7 +1259,7 @@ PANES.content = pane => {
   b.append(h('div', { class: 'note', html: 'Edit every word and image here — changes appear on the page instantly. Tap a field to find it on the page. Need layout, layers or styling? Switch on <b>Pro</b> in the top bar.' }));
   (C.tree.children || []).forEach((sec, si) => {
     const fields = [];
-    walk(sec, n => { if (n === sec || SKIP_IN_CONTENT.has(n.type) || n.type === 'container' || n.type === 'section' || n.type === 'nav') return; if (n.type === 'logo' && (n.props || {}).mode && n.props.mode !== 'text') return; fields.push(n); });
+    walk(sec, n => { if (n === sec || SKIP_IN_CONTENT.has(n.type) || (n.type === 'container' && !(n.props || {}).tab) || n.type === 'section' || n.type === 'nav') return; if (n.type === 'logo' && (n.props || {}).mode && n.props.mode !== 'text') return; fields.push(n); });
     const kids = (C.tree.children || []), i = kids.indexOf(sec);
     const bar = h('div', { class: 'secbar' },
       h('button', { class: 'btn sm', onclick: () => toggleFlag(sec.id, 'hidden') }, ic(sec.hidden ? 'eyeoff' : 'eye'), sec.hidden ? 'Hidden — show' : 'Shown'),
@@ -1292,7 +1294,7 @@ PANES.insert = pane => {
 };
 
 /* ── Inspector ─────────────────────────────────────────── */
-const ANIMS = [['none', 'None'], ['fade', 'Fade'], ['rise', 'Rise'], ['mask', 'Mask reveal'], ['blur', 'Blur in'], ['scale', 'Scale in'], ['split', 'Split words (text)'], ['scramble', 'Scramble (text)'], ['line', 'Line draw']];
+const ANIMS = [['none', 'None'], ['fade', 'Fade'], ['rise', 'Rise'], ['mask', 'Mask reveal'], ['blur', 'Blur in'], ['scale', 'Scale in'], ['split', 'Split words (text)'], ['focus', 'Focus words — blur in (text)'], ['scramble', 'Scramble (text)'], ['line', 'Line draw']];
 const EASES = [['expo', 'Expo out'], ['quart', 'Quart out'], ['inout', 'In-out'], ['back', 'Back out'], ['ease', 'Ease'], ['linear', 'Linear']];
 const HOVERS = [['none', 'None'], ['lift', 'Lift'], ['glow', 'Accent glow'], ['invert', 'Invert'], ['zoom', 'Image zoom'], ['dim', 'Dim'], ['track', 'Tracking'], ['tilt', '3D tilt']];
 const MASKS = [['', 'None'], ['circle(50% at 50% 50%)', 'Circle'], ['ellipse(50% 42% at 50% 50%)', 'Ellipse'], ['inset(0 round 24px)', 'Rounded'], ['inset(0 round 999px 999px 0 0)', 'Arch'], ['polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)', 'Chamfer'], ['polygon(0 0,100% 0,100% 86%,0 100%)', 'Diagonal'], ['polygon(50% 0,100% 50%,50% 100%,0 50%)', 'Diamond']];
@@ -1352,7 +1354,7 @@ PANES.inspect = pane => {
     content.push(fText('Label', bPath(() => npath(id).concat('props', 'label'), 'Edit label', { keepEmpty: true }), { onEl: el => { el.id = 'insp-text'; } }));
     content.push(fText('Link', P('href'), { ph: 'https:// · #anchor · mailto:' }));
     content.push(fSelect('Open in', P('target'), [['', 'Same tab'], ['_blank', 'New tab']]));
-    if (t === 'button') { content.push(fSeg('Variant', P('variant'), [['solid', 'Solid'], ['outline', 'Outline'], ['ghost', 'Ghost']], { toggle: false })); content.push(fSelect('Icon', P('icon'), [['', 'None'], 'arrow-ne', 'arrow-right', 'arrow-down', 'plus', 'asterisk', 'play', 'mail', 'spark'])); }
+    if (t === 'button') { content.push(fSeg('Variant', P('variant'), [['solid', 'Solid'], ['lime', 'Lime'], ['glass', 'Glass'], ['outline', 'Outline'], ['ghost', 'Ghost']], { toggle: false })); content.push(fSelect('Icon', P('icon'), [['', 'None'], 'arrow-ne', 'arrow-right', 'arrow-down', 'plus', 'asterisk', 'play', 'mail', 'spark'])); }
   }
   if (t === 'logo') {
     content.push(fSeg('Mode', P('mode'), [['text', 'Text'], ['image', 'Image'], ['svg', 'SVG']], { toggle: false, rebuild: true, wide: true }));
@@ -1379,6 +1381,7 @@ PANES.inspect = pane => {
     const D = k => bPath(() => npath(id).concat('props', 'decor', k), 'Decoration ' + k);
     content.push(fToggle('Grid lines', D('grid'), { text: 'Architectural grid' })); content.push(fToggle('Noise', D('noise'), { text: 'Film noise' }));
     content.push(fToggle('Scanlines', D('scan'), { text: 'Scanlines' })); content.push(fToggle('Glow', D('glow'), { text: 'Accent glow' }));
+    content.push(fToggle('Dot grid', D('dots'), { text: 'Dot grid' })); content.push(fToggle('Aurora', D('aurora'), { text: 'Moving colour glow' })); content.push(fToggle('Orbits', D('orbits'), { text: 'Dotted orbits' }));
     content.push(fToggle('Corners', D('corners'), { text: 'Corner annotations', wide: true }));
     content.push(fText('Annotations', P('code'), { ph: 'top-left|top-right|bottom-left|bottom-right' }));
   }
@@ -1388,16 +1391,24 @@ PANES.inspect = pane => {
   }
   if (t === 'marquee') { content.push(fSeg('Source', P('source'), [['', 'Text'], ['projects', 'Project titles']], { toggle: false, wide: true, rebuild: true })); content.push(fText('Text', bPath(() => npath(id).concat('props', 'text'), 'Marquee text'))); content.push(fText('Separator', P('separator'), { wide: false })); content.push(fLen('Speed (s / loop)', P('speed'), { step: 1, wide: false })); content.push(fLen('Repeat', P('repeat'), { step: 1 })); content.push(fSeg('Direction', P('direction'), [['left', '←'], ['right', '→']], { toggle: false })); }
   if (t === 'generative') { content.push(fSeg('Mode', P('mode'), [['field', 'Field'], ['lattice', 'Lattice'], ['orbit', 'Orbit'], ['noise', 'Signal']], { toggle: false, wide: true })); content.push(fRange('Density', P('density'), { min: .2, max: 3, step: .1, number: true, def: 1 })); content.push(fRange('Speed', P('speed'), { min: 0, max: 3, step: .1, number: true, def: 1 })); content.push(fToggle('Pointer', P('interactive'), { text: 'Reacts to cursor', on: true, off: false })); content.push(h('div', { class: 'hint', text: 'Line colour = Text colour (Appearance). Background follows the section.' })); }
-  if (t === 'readout') { content.push(fSelect('Shows', P('mode'), [['clock', 'Local clock'], ['coords', 'Cursor coordinates'], ['scroll', 'Scroll %'], ['exposure', 'Exposure / density'], ['works', 'Works · departments'], ['flip', 'Flipping words'], ['viewport', 'Viewport size'], ['year', 'Copyright year']], { rebuild: true })); if (p.mode === 'flip') { content.push(fText('Words (one per line)', P('words'), { area: true, rows: 4 })); content.push(fRange('Flip every (s)', P('every'), { min: 1.5, max: 20, step: .5, number: true, def: 3.2 })); } else content.push(fText('Prefix', P('prefix'), { wide: false })); }
+  if (t === 'readout') { content.push(fSelect('Shows', P('mode'), [['clock', 'Local clock'], ['coords', 'Cursor coordinates'], ['scroll', 'Scroll %'], ['exposure', 'Exposure / density'], ['works', 'Works · departments'], ['flip', 'Flipping words'], ['viewport', 'Viewport size'], ['year', 'Copyright year'], ['tz', 'Time in a city (time zone)']], { rebuild: true })); if (p.mode === 'tz') { content.push(fText('Time zone', P('tz'), { ph: 'Asia/Kolkata' })); content.push(fText('Label after time', P('tzLabel'), { ph: 'IST' })); } if (p.mode === 'flip') { content.push(fText('Words (one per line)', P('words'), { area: true, rows: 4 })); content.push(fRange('Flip every (s)', P('every'), { min: 1.5, max: 20, step: .5, number: true, def: 3.2 })); } else content.push(fText('Prefix', P('prefix'), { wide: false })); }
   if (t === 'themetoggle') { ['system', 'dark', 'light'].forEach(m => content.push(fText('Label · ' + m, P('label_' + m), { wide: false, ph: m }))); }
   if (t === 'projects') {
     content.push(fSelect('Show', P('filter'), [['all', 'All projects'], ['featured', 'Featured only']].concat(C.categories.map(c => [c.id, 'Category: ' + c.label]))));
-    content.push(fSelect('Layout', P('layout'), [['showcase', 'Showcase (editorial)'], ['index', 'Index rows'], ['table', 'Light table'], ['feature', 'Magazine spreads'], ['strip', 'Film strips'], ['sheet', 'Contact sheet'], ['grid', 'Grid'], ['steps', 'Test strips']], { wide: true }));
+    content.push(fSelect('Layout', P('layout'), [['folders', 'Folders (glass)'], ['showcase', 'Showcase (editorial)'], ['index', 'Index rows'], ['table', 'Light table'], ['feature', 'Magazine spreads'], ['strip', 'Film strips'], ['sheet', 'Contact sheet'], ['grid', 'Grid'], ['steps', 'Test strips']], { wide: true }));
+    if (p.layout === 'folders') content.push(fText('Folder colours (in order)', P('tints'), { ph: 'amber,fog,rose,sage,coral,ink' }));
     content.push(fLen('Limit', P('limit'), { step: 1, ph: 'all' })); content.push(fSelect('Card ratio', P('ratio'), RATIOS));
     content.push(fToggle('Filters', P('showFilters'), { text: 'Category filter chips' })); content.push(fToggle('Tags', P('showTags'), { text: 'Category tag on image', on: true, off: false }));
     content.push(h('button', { class: 'btn full', style: { gridColumn: '1/-1' }, onclick: () => { setLeftTab('projects'); if (isTablet()) openSheet('left:projects'); } }, ic('projects'), 'Edit projects'));
   }
   if (content.length) G.push(grp('Content', content));
+  if (['section', 'container', 'image', 'text', 'button', 'video'].includes(t)) {
+    const look = [fSelect('Surface', P('surface'), [['', 'None'], ['glass', 'Frosted glass'], ['folder', 'Folder (tab + curve)'], ['chip', 'Chip / pill'], ['panel', 'Rounded panel']], { rebuild: true }),
+      fSelect('Colour', P('tint'), [['', 'None'], ['amber', 'Amber glow'], ['fog', 'Fog'], ['rose', 'Rose'], ['sage', 'Sage'], ['coral', 'Coral'], ['lime', 'Lime'], ['ink', 'Ink (dark)'], ['glass', 'Light glass']])];
+    if (p.surface === 'folder') look.push(fText('Folder tab text', P('tab'), { ph: 'e.g. Portrait · 2026' }));
+    if (t === 'container') look.push(fSelect('Decoration', P('deco'), [['', 'None'], ['orbit', 'Orbit instrument'], ['dots', 'Dot grid'], ['scale', 'Tick scale']]));
+    G.push(grp('Surface', look, { key: 'surface', open: !!(p.surface || p.tint) }));
+  }
   // FRAME + IMAGE
   if (t === 'image') {
     G.push(grp('Image frame', [h('div', { class: 'frame', id: 'frame-insp' })], { key: 'frame' }));
@@ -1692,6 +1703,14 @@ PANES.theme = pane => {
   const th = S.themeEdit, T = C.tokens.themes[th] || {};
   const b = body(pane);
   b.append(grp('Site theme', [fSeg('Visitors see', bPath(() => ['settings', 'theme', 'mode'], 'Site theme mode'), [['system', 'System'], ['dark', 'Dark'], ['light', 'Light']], { toggle: false, wide: true }), h('div', { class: 'hint', text: '"System" follows each visitor\'s device (prefers-color-scheme). The toggle on the site lets visitors override it; their choice wins.' })], { key: 'th-site' }));
+  { const LDp = k => bPath(() => ['settings', 'loader', k], 'Intro ' + k), FX = k => bPath(() => ['settings', 'fx', k], 'Effects ' + k);
+    b.append(grp('Intro & effects', [
+      fToggle('Intro', LDp('enabled'), { text: 'Play the glass intro when the site opens', wide: true }),
+      fText('Folder label', LDp('word'), { ph: 'PRAXIS' }), fRange('Length (ms)', LDp('duration'), { min: 800, max: 4000, step: 100, number: true, def: 2400 }),
+      fText('Floating words (one per line)', { get: () => (C.settings.loader.lines || []).join('\n'), set: (v, o) => commit('Intro words', [{ path: ['settings', 'loader', 'lines'], value: v.split('\n') }], o), state: () => '' }, { area: true, rows: 4, wide: true }),
+      fToggle('Interactive glass', FX('interactive'), { text: 'Light, tilt and magnetic buttons that follow the cursor', on: true, off: false, wide: true }),
+      h('div', { class: 'hint', text: 'The intro plays in full once per visit, then shortens. Visitors who ask their device for reduced motion skip it automatically. Preview it with the ▶ button in the top bar.' })
+    ], { key: 'th-intro' })); }
   const seg = h('div', { class: 'seg' }, ['dark', 'light'].map(x => h('button', { class: x === th ? 'on' : '', onclick: () => { S.themeEdit = x; setPreviewTheme(x); renderPane('theme'); } }, 'Edit ' + x)));
   b.append(h('div', { style: { padding: '12px' } }, seg, h('div', { class: 'swatches', style: { marginTop: '10px' } }, ['bg', 'surface', 'text', 'muted', 'accent', 'accent-2', 'silentBg', 'silentText'].map(k => h('i', { style: { background: T[k] || 'transparent' }, title: k })))));
   const known = new Set(THEME_GROUPS.flatMap(g => g[1]));
