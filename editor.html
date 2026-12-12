@@ -1706,10 +1706,10 @@ PANES.theme = pane => {
   { const LDp = k => bPath(() => ['settings', 'loader', k], 'Intro ' + k), FX = k => bPath(() => ['settings', 'fx', k], 'Effects ' + k);
     b.append(grp('Intro & effects', [
       fToggle('Intro', LDp('enabled'), { text: 'Play the glass intro when the site opens', wide: true }),
-      fText('Folder label', LDp('word'), { ph: 'PRAXIS' }), fRange('Length (ms)', LDp('duration'), { min: 800, max: 4000, step: 100, number: true, def: 2400 }),
-      fText('Floating words (one per line)', { get: () => (C.settings.loader.lines || []).join('\n'), set: (v, o) => commit('Intro words', [{ path: ['settings', 'loader', 'lines'], value: v.split('\n') }], o), state: () => '' }, { area: true, rows: 4, wide: true }),
+      fText('Name', LDp('word'), { ph: 'PRAXIS' }), fRange('Length (ms)', LDp('duration'), { min: 2600, max: 7000, step: 100, number: true, def: 4300 }),
+      fText('Words that cycle under the name (one per line)', { get: () => (C.settings.loader.lines || []).join('\n'), set: (v, o) => commit('Intro words', [{ path: ['settings', 'loader', 'lines'], value: v.split('\n') }], o), state: () => '' }, { area: true, rows: 4, wide: true }),
       fToggle('Interactive glass', FX('interactive'), { text: 'Light, tilt and magnetic buttons that follow the cursor', on: true, off: false, wide: true }),
-      h('div', { class: 'hint', text: 'The intro plays in full once per visit, then shortens. Visitors who ask their device for reduced motion skip it automatically. Preview it with the ▶ button in the top bar.' })
+      h('div', { class: 'hint', text: 'Glass shapes build the name PRAXIS·, hold, then the view flies into the glass. Any other name is shown as glass lettering. Full length once per visit, about 2.4 s after that. Visitors who ask for reduced motion skip it.' })
     ], { key: 'th-intro' })); }
   const seg = h('div', { class: 'seg' }, ['dark', 'light'].map(x => h('button', { class: x === th ? 'on' : '', onclick: () => { S.themeEdit = x; setPreviewTheme(x); renderPane('theme'); } }, 'Edit ' + x)));
   b.append(h('div', { style: { padding: '12px' } }, seg, h('div', { class: 'swatches', style: { marginTop: '10px' } }, ['bg', 'surface', 'text', 'muted', 'accent', 'accent-2', 'silentBg', 'silentText'].map(k => h('i', { style: { background: T[k] || 'transparent' }, title: k })))));

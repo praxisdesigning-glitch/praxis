@@ -8,7 +8,7 @@
     "lang": "en",
     "favicon": "",
     "version": 1,
-    "updated": "2026-12-12T01:35:08.346Z"
+    "updated": "2026-12-12T02:05:24.716Z"
   },
   "site": {
     "person": "Vishal Singh Kahar",
@@ -91,7 +91,7 @@
     },
     "loader": {
       "enabled": true,
-      "duration": 2400,
+      "duration": 5000,
       "word": "PRAXIS",
       "tz": "Asia/Kolkata",
       "tzLabel": "IST",
@@ -117,7 +117,7 @@
   },
   "tokens": {
     "fonts": {
-      "display": "Urbanist",
+      "display": "\"Power Grotesk\",\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif",
       "body": "Inter",
       "mono": "JetBrains Mono",
       "dot": "Doto"
@@ -191,47 +191,50 @@
     "display": {
       "desktop": {
         "font-family": "var(--font-display)",
-        "font-size": "96px",
+        "font-size": "92px",
         "font-weight": "500",
         "line-height": ".98",
-        "letter-spacing": "-.045em",
+        "letter-spacing": "-.035em",
+        "word-spacing": ".06em",
         "text-wrap": "balance"
       },
       "tablet": {
-        "font-size": "68px"
+        "font-size": "64px"
       },
       "mobile": {
-        "font-size": "44px",
-        "letter-spacing": "-.04em"
+        "font-size": "38px",
+        "letter-spacing": "-.03em"
       }
     },
     "h2": {
       "desktop": {
         "font-family": "var(--font-display)",
-        "font-size": "56px",
+        "font-size": "54px",
         "font-weight": "500",
-        "line-height": "1.02",
-        "letter-spacing": "-.04em",
+        "line-height": "1.04",
+        "letter-spacing": "-.03em",
+        "word-spacing": ".05em",
         "text-wrap": "balance"
       },
       "tablet": {
-        "font-size": "44px"
+        "font-size": "42px"
       },
       "mobile": {
-        "font-size": "34px"
+        "font-size": "30px"
       }
     },
     "h3": {
       "desktop": {
         "font-family": "var(--font-display)",
-        "font-size": "22px",
-        "font-weight": "600",
+        "font-size": "21px",
+        "font-weight": "500",
         "line-height": "1.2",
-        "letter-spacing": "-.02em"
+        "letter-spacing": "-.01em",
+        "word-spacing": ".04em"
       },
       "tablet": {},
       "mobile": {
-        "font-size": "19px"
+        "font-size": "18px"
       }
     },
     "client": {
@@ -251,14 +254,14 @@
         "font-size": "52px",
         "font-weight": "500",
         "line-height": "1.05",
-        "letter-spacing": "-.035em",
+        "letter-spacing": "-.025em",
         "overflow-wrap": "anywhere"
       },
       "tablet": {
-        "font-size": "42px"
+        "font-size": "40px"
       },
       "mobile": {
-        "font-size": "26px"
+        "font-size": "23px"
       }
     },
     "lead": {
@@ -337,10 +340,116 @@
   },
   "fonts": [
     {
-      "id": "font-urbanist",
-      "family": "Urbanist",
+      "id": "font-power-200",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-UltraLight.woff2",
+      "weight": "200"
+    },
+    {
+      "id": "font-power-200i",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-UltraLightItalic.woff2",
+      "weight": "200",
+      "style": "italic"
+    },
+    {
+      "id": "font-power-300",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-Light.woff2",
+      "weight": "300"
+    },
+    {
+      "id": "font-power-300i",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-LightItalic.woff2",
+      "weight": "300",
+      "style": "italic"
+    },
+    {
+      "id": "font-power-400",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-Regular.woff2",
+      "weight": "400"
+    },
+    {
+      "id": "font-power-400i",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-Italic.woff2",
+      "weight": "400",
+      "style": "italic"
+    },
+    {
+      "id": "font-power-500",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-Medium.woff2",
+      "weight": "500"
+    },
+    {
+      "id": "font-power-500i",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-MediumItalic.woff2",
+      "weight": "500",
+      "style": "italic"
+    },
+    {
+      "id": "font-power-700",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-UltraBold.woff2",
+      "weight": "700"
+    },
+    {
+      "id": "font-power-700i",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-UltraBoldItalic.woff2",
+      "weight": "700",
+      "style": "italic"
+    },
+    {
+      "id": "font-power-800",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-Heavy.woff2",
+      "weight": "800"
+    },
+    {
+      "id": "font-power-800i",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-HeavyItalic.woff2",
+      "weight": "800",
+      "style": "italic"
+    },
+    {
+      "id": "font-power-900",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-Black.woff2",
+      "weight": "900"
+    },
+    {
+      "id": "font-power-900i",
+      "family": "Power Grotesk",
+      "source": "file",
+      "src": "fonts/PowerGrotesk-BlackItalic.woff2",
+      "weight": "900",
+      "style": "italic"
+    },
+    {
+      "id": "font-bricolage",
+      "family": "Bricolage Grotesque",
       "source": "google",
-      "weights": "400;500;600;700"
+      "axes": "opsz,wdth,wght@12..96,75..100,200..800",
+      "note": "Free fallback while Power Grotesk is not uploaded."
     },
     {
       "id": "font-inter",

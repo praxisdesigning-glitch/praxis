@@ -7,6 +7,7 @@
 <meta name="description" content="PRAXIS — visual artist and creative technologist.">
 <meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<style>@font-face{font-family:"Power Grotesk";src:url("fonts/PowerGrotesk-Medium.woff2") format("woff2");font-weight:500;font-display:swap}</style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var m;try{m=localStorage.getItem("praxis-theme")}catch(e){}if(!m||m==="system")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=m})()</script>
 <style id="praxis-base">
@@ -343,6 +344,7 @@
   @media (prefers-reduced-motion:reduce){html.rm-respect .mq-track{animation:none}}
 }
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@500&family=Doto:wght@800&display=swap" onload="this.rel='stylesheet'">
 <style id="praxis-glass">
 /* ═════ GLASS LAB — surfaces, tints, folders, instrument details ═════ */
 @layer base {
@@ -389,7 +391,7 @@
   .t-dot,.p-readout.t-dot{font-family:var(--font-dot);font-variant-numeric:tabular-nums}
   /* nav: floating glass capsule */
   .p-nav{position:fixed;top:0;left:0;right:0;padding:14px var(--gutter);min-height:76px;border:0!important;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .p-nav .p-logo{font:600 18px/1 var(--font-display);letter-spacing:-.02em;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:var(--glass-fill);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-line);color:var(--silent-text)}
+  .p-nav .p-logo{font:500 17px/1 var(--font-display);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:var(--glass-fill);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-line);color:var(--silent-text)}
   .p-nav .p-menu{background:var(--glass-fill);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-line);border-radius:999px;padding:6px 6px 6px 24px;box-shadow:0 12px 30px -18px rgba(40,30,20,.35)}
   .p-nav .p-menu .p-link{color:var(--silent-text);font-size:14.5px}
   .p-nav .p-menu .p-button{min-height:42px}
@@ -419,7 +421,7 @@
   .fd .pj-media img{width:100%;height:100%;object-fit:cover!important;transition:transform 1.2s var(--ease)}
   .fd:hover .pj-media img{transform:scale(1.035)}
   .fd .pj-cap{display:none}
-  .fd .pj-title{font:500 clamp(24px,2.3vw,34px)/1.05 var(--font-display);letter-spacing:-.03em;margin:0}
+  .fd .pj-title{font:500 clamp(24px,2.3vw,34px)/1.05 var(--font-display);letter-spacing:-.02em;margin:0}
   .fd-sum{font:400 14.5px/1.45 var(--font-body);color:var(--e-muted);margin:6px 0 0}
   .fd-go{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--lime-ink);font:500 20px/1 var(--font-body);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);transition:transform .5s var(--ease)}
   .fd:hover .fd-go{transform:rotate(-45deg)}
@@ -447,44 +449,85 @@
 <style id="praxis-fx">
 /* ═════ INTRO + MOTION FX (glass edition) ═════ */
 @layer base {
-  html:has(.px-loader.gx:not(.done)){overflow:hidden}
-  .px-loader.gx{display:grid;place-items:center;align-content:center;padding:0;gap:0;background:#EEECE7;color:#151517;overflow:hidden;font:500 12.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:none;opacity:1;transition:transform 1.1s cubic-bezier(.76,0,.24,1),border-radius 1.1s cubic-bezier(.76,0,.24,1),visibility 0s 1.15s;--u:min(1px,.108vw)}
-  :root[data-theme=dark] .px-loader.gx{background:#0E0E10;color:#F2F0EC}
-  .px-loader.gx.done{opacity:1;transform:translate3d(0,-102%,0);border-radius:0 0 56px 56px;visibility:hidden}
-  .gx-blob{position:absolute;width:56vmax;height:56vmax;border-radius:50%;filter:blur(80px);opacity:.55;animation:gx-drift 9s ease-in-out infinite alternate;will-change:transform}
+  html:has(.px-loader.gx:not(.gone)){overflow:hidden}
+  .px-loader.gx{display:block;padding:0;--bgc:238 236 231;background:rgb(var(--bgc)/1);color:#151517;overflow:hidden;font:500 12.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:none;opacity:1;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:none}
+  :root[data-theme=dark] .px-loader.gx{--bgc:14 14 16;color:#F2F0EC}
+  .px-loader.gx.done{opacity:1;visibility:visible}
+  .px-loader.gx.enter{background:rgb(var(--bgc)/0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:background-color 1.3s cubic-bezier(.65,0,.35,1) .15s,backdrop-filter 1.5s cubic-bezier(.65,0,.35,1) .1s,-webkit-backdrop-filter 1.5s cubic-bezier(.65,0,.35,1) .1s}
+  .px-loader.gx.glass:not(.enter){-webkit-backdrop-filter:blur(34px) saturate(1.4);backdrop-filter:blur(34px) saturate(1.4)}
+  .gx-blob{position:absolute;width:56vmax;height:56vmax;border-radius:50%;filter:blur(80px);opacity:.55;animation:gx-drift 9s ease-in-out infinite alternate;will-change:transform;transition:opacity 1s,scale 1.6s cubic-bezier(.65,0,.35,1)}
   .gx-blob.b1{background:#E7B887;left:-14vmax;top:-20vmax}
   .gx-blob.b2{background:#DDF46A;right:-18vmax;bottom:-26vmax;opacity:.42;animation-duration:11s;animation-direction:alternate-reverse}
   .gx-blob.b3{background:#E69BC0;right:6vmax;top:-30vmax;opacity:.32;animation-duration:13s}
   :root[data-theme=dark] .gx-blob{opacity:.22}
+  .enter .gx-blob,.enter .gx-dots,.enter .gx-orbits,.enter .gx-meta,.enter .gx-skip{opacity:0!important;scale:1.5;transition:opacity .7s,scale 1.6s cubic-bezier(.65,0,.35,1)}
   @keyframes gx-drift{to{transform:translate3d(7vmax,5vmax,0) scale(1.14)}}
   .gx-dots{position:absolute;inset:0;background-image:radial-gradient(circle,currentColor .9px,transparent 1.3px);background-size:22px 22px;opacity:.12;-webkit-mask:radial-gradient(circle at 50% 50%,#000,transparent 70%);mask:radial-gradient(circle at 50% 50%,#000,transparent 70%)}
-  .gx-orbits{position:absolute;left:50%;top:50%;width:min(1180px,160vmin);transform:translate(-50%,-50%);opacity:.55;pointer-events:none;overflow:visible}
-  .gx-orbits .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:gx-draw 1.9s cubic-bezier(.65,0,.35,1) .2s forwards}
-  .gx-orbits .dt{transform-box:view-box;transform-origin:50% 50%;opacity:0;animation:gx-in 1.6s cubic-bezier(.16,1,.3,1) .35s forwards,gx-rot 80s linear 1.9s infinite}
+  .gx-orbits{position:absolute;left:50%;top:50%;width:min(1180px,160vmin);transform:translate(-50%,-50%);opacity:.22;pointer-events:none;overflow:visible}
+  .gx-orbits .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:gx-draw 2.4s cubic-bezier(.65,0,.35,1) .2s forwards}
+  .gx-orbits .dt{transform-box:view-box;transform-origin:50% 50%;opacity:0;animation:gx-in 2s cubic-bezier(.16,1,.3,1) .35s forwards,gx-rot 80s linear 2.3s infinite}
   @keyframes gx-draw{to{stroke-dashoffset:0}}
   @keyframes gx-in{from{opacity:0;transform:rotate(-40deg) scale(.86)}to{opacity:1;transform:none}}
   @keyframes gx-rot{to{transform:rotate(360deg)}}
-  .gx-card{position:relative;z-index:2;width:min(440px,86vw);padding:calc(var(--T) + 16px) 24px 24px !important;display:grid;gap:16px;animation:gx-pop 1s cubic-bezier(.16,1,.3,1) both;transition:transform 1.1s cubic-bezier(.76,0,.24,1),opacity .7s .15s}
-  .gx-card.sf-folder[data-tab]::after{color:rgba(255,253,248,.85)}
-  @keyframes gx-pop{from{opacity:0;transform:translate3d(0,40px,0) scale(.9);filter:blur(12px)}}
-  .done .gx-card{transform:translate3d(0,-26vh,0) scale(1.06);opacity:0}
-  .gx-row{display:flex;justify-content:space-between;gap:12px;color:rgba(255,253,248,.72)}
-  .gx-n{font:800 clamp(80px,17vw,136px)/.84 "Doto",ui-monospace,monospace;color:#FFFDF8;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:flex-start}
-  .gx-n small{font:500 13px/1 "JetBrains Mono",monospace;margin:.6em 0 0 10px;color:rgba(255,253,248,.7)}
-  .gx-bar{position:relative;height:24px;margin-top:4px}
-  .gx-bar::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:2px dotted rgba(255,255,255,.45)}
-  .gx-bar i{position:absolute;left:0;top:14px;height:3px;border-radius:3px;background:#F2D25E;width:calc(var(--p,0)*100%);box-shadow:0 0 12px rgba(242,210,94,.8)}
-  .gx-bar b{position:absolute;top:1px;left:calc(var(--p,0)*100%);transform:translateX(-50%);border:7px solid transparent;border-top:0;border-bottom:11px solid #FFFDF8}
-  .gx-chips{position:absolute;inset:0;pointer-events:none;z-index:3}
-  .gx-chip{position:absolute;left:calc(50% + var(--x)*var(--u));top:calc(50% + var(--y)*1px);translate:-50% -50%;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);color:#151517;font:500 13.5px/1 Inter,system-ui,sans-serif;white-space:nowrap;opacity:0;transform:scale(.6) translateY(10px);filter:blur(6px);transition:opacity .5s,transform .7s cubic-bezier(.34,1.56,.64,1),filter .5s;box-shadow:0 14px 30px -18px rgba(40,30,20,.4)}
-  :root[data-theme=dark] .gx-chip{background:rgba(40,40,44,.6);border-color:rgba(255,255,255,.14);color:#F2F0EC}
-  .gx-chip.on{opacity:1;transform:none;filter:none}
-  .gx-chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF6A3D;margin-right:8px;vertical-align:1px}
-  .gx-chip:nth-child(1){--x:-340;--y:-190}.gx-chip:nth-child(2){--x:330;--y:-230}.gx-chip:nth-child(3){--x:390;--y:70}.gx-chip:nth-child(4){--x:-380;--y:110}.gx-chip:nth-child(5){--x:60;--y:290}.gx-chip:nth-child(6){--x:-170;--y:-300}
-  @media (max-width:680px){.gx-chip{font-size:12px;padding:7px 12px}.gx-chip:nth-child(1){--x:-250;--y:-250}.gx-chip:nth-child(2){--x:250;--y:-300}.gx-chip:nth-child(3){--x:250;--y:220}.gx-chip:nth-child(4){--x:-250;--y:270}.gx-chip:nth-child(5){--x:0;--y:-350}.gx-chip:nth-child(6){--x:0;--y:340}}
-  .gx-card{--tw:236px}
-  .gx-skip{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:3;opacity:.55;font:500 11.5px/1 "JetBrains Mono",monospace;animation:gx-pop 1s 1s both}
+  .gx-name{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2;font:500 var(--fs,clamp(84px,18vw,290px))/1 "Power Grotesk","Bricolage Grotesque",ui-sans-serif,sans-serif;letter-spacing:-.03em;white-space:nowrap;color:#141416;opacity:0;transition:opacity 1s ease}
+  :root[data-theme=dark] .gx-name{color:#F4F2EE}
+  .gx-name span{display:block;transform:translateY(-.06em)}
+  .gx-ready .gx-name{opacity:1}
+  .gx-soft{filter:blur(14px) saturate(1.2)}
+  .gx-ready .gx-soft{opacity:.78}
+  :root[data-theme=dark] .gx-ready .gx-soft{opacity:.7}
+  .opening .gx-meta,.opening .gx-skip{opacity:0!important;transition:opacity .35s}
+  .gx-sharp{clip-path:circle(calc(var(--lr,0px) - 1px) at var(--lx,-50%) var(--ly,50%))}
+  .gx-sharp.gx-out{position:fixed;z-index:101;opacity:1;transition:none}
+  .gx-lens,.gx-rim{position:absolute;left:var(--lx,-50%);top:var(--ly,50%);width:calc(var(--lr,0px)*2);height:calc(var(--lr,0px)*2);translate:-50% -50%;border-radius:50%;pointer-events:none}
+  .gx-lens{z-index:1;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.42),rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 70%,rgba(221,244,106,.14) 100%);box-shadow:0 40px 80px -34px rgba(48,34,22,.3)}
+  :root[data-theme=dark] .gx-lens{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.04) 50%,rgba(221,244,106,.07) 100%);box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+  .gx-rim{z-index:3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 18px 30px -18px rgba(255,255,255,.9),inset 0 -24px 40px -24px rgba(48,34,22,.25)}
+  :root[data-theme=dark] .gx-rim{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 18px 30px -18px rgba(255,255,255,.35),inset 0 -24px 40px -24px rgba(0,0,0,.5)}
+  .gx-rim::before{content:"";position:absolute;inset:7%;border-radius:50%;border-top:1.5px solid rgba(255,255,255,.85);border-left:1.5px solid transparent;border-right:1.5px solid transparent;border-bottom:0;rotate:-28deg;opacity:.8;filter:blur(.3px)}
+  .gx-rim::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed currentColor;opacity:.18}
+  .px-loader.gx.opening{-webkit-mask:radial-gradient(circle at var(--lx) var(--ly),transparent calc(var(--hole,0px) - 1px),#000 var(--hole,0px));mask:radial-gradient(circle at var(--lx) var(--ly),transparent calc(var(--hole,0px) - 1px),#000 var(--hole,0px))}
+  .opening .gx-rim{-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 34px),#000 calc(100% - 3px),transparent 100%);mask:radial-gradient(closest-side,transparent calc(100% - 34px),#000 calc(100% - 3px),transparent 100%)}
+  .gx-meta{position:absolute;left:50%;top:calc(50% + var(--fs-px,120px)*.55 + 28px);width:min(760px,84vw);translate:-50% 0;display:grid;gap:12px;z-index:2;opacity:0;animation:gx-fade 1s .5s forwards}
+  @keyframes gx-fade{to{opacity:1}}
+  .gx-mrow{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .gx-cycle{opacity:.75;transition:opacity .25s}
+  .gx-cycle.sw{opacity:0}
+  .gx-n{font:800 20px/1 "Doto",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .gx-line{position:relative;height:2px;background:linear-gradient(90deg,currentColor 0 2px,transparent 2px 7px) 0 0/7px 2px repeat-x;opacity:.5}
+  .gx-line i{position:absolute;left:0;top:-1px;height:4px;border-radius:4px;background:#F2D25E;width:calc(var(--p,0)*100%);box-shadow:0 0 12px rgba(242,210,94,.9)}
+  .gx-skip{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:3;opacity:.5;font:500 11.5px/1 "JetBrains Mono",monospace;animation:gx-fade 1s 1.2s both;animation-name:none}
+  .gx-skip{opacity:0;animation:gx-fade .8s 1.4s forwards}
 
+  /* — natural, quiet intro — */
+  .px-loader.gx .gx-blob,.px-loader.gx .gx-dots,.px-loader.gx .gx-orbits,.px-loader.gx .gx-meta,.px-loader.gx .gx-skip{display:none}
+  .px-loader.gx{background-image:radial-gradient(120% 90% at 50% 38%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+  :root[data-theme=dark] .px-loader.gx{background-image:radial-gradient(120% 90% at 50% 38%,rgba(255,255,255,.05),rgba(255,255,255,0) 60%)}
+  .px-loader.gx .gx-soft{filter:blur(11px);opacity:0;transition:opacity 1.4s ease}
+  .px-loader.gx.gx-ready .gx-soft{opacity:.42}
+  :root[data-theme=dark] .px-loader.gx.gx-ready .gx-soft{opacity:.5}
+  .px-loader.gx .gx-sharp span{background:none;-webkit-text-fill-color:currentColor}
+  .px-loader.gx .gx-lens{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);box-shadow:0 22px 48px -22px rgba(30,24,18,.32),0 2px 8px rgba(30,24,18,.06);opacity:0;transition:opacity 1.2s ease .2s}
+  :root[data-theme=dark] .px-loader.gx .gx-lens{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.07),rgba(255,255,255,0) 55%);box-shadow:0 22px 50px -20px rgba(0,0,0,.7)}
+  .px-loader.gx .gx-rim{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 1.5px 2.5px 3px rgba(255,255,255,.55),inset -2px -3px 8px rgba(30,24,18,.08);opacity:0;transition:opacity 1.2s ease .2s}
+  :root[data-theme=dark] .px-loader.gx .gx-rim{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 1.5px 2.5px 3px rgba(255,255,255,.18),inset -2px -3px 8px rgba(0,0,0,.4)}
+  .px-loader.gx .gx-rim::before,.px-loader.gx .gx-rim::after{display:none}
+  .px-loader.gx.gx-ready .gx-lens,.px-loader.gx.gx-ready .gx-rim,.px-loader.gx.gx-ready .gx-sharp{opacity:1}
+  .px-loader.gx .gx-sharp{opacity:0;transition:opacity 1.2s ease .2s}
+  .px-loader.gx.opening .gx-rim{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 16px),#000 calc(100% - 2px),transparent 100%);mask:radial-gradient(closest-side,transparent calc(100% - 16px),#000 calc(100% - 2px),transparent 100%)}
+  /* — lens polish: true view inside, refraction at the rim, no milky fill — */
+  .px-loader.gx .gx-soft{-webkit-mask:radial-gradient(circle at var(--lx,-50%) var(--ly,50%),transparent calc(var(--lr,0px) - 1px),#000 calc(var(--lr,0px) + 1px));mask:radial-gradient(circle at var(--lx,-50%) var(--ly,50%),transparent calc(var(--lr,0px) - 1px),#000 calc(var(--lr,0px) + 1px))}
+  .px-loader.gx .gx-lens{background:none;box-shadow:0 14px 34px -16px rgba(30,24,18,.22),0 1px 2px rgba(30,24,18,.05)}
+  :root[data-theme=dark] .px-loader.gx .gx-lens{background:none;box-shadow:0 16px 40px -14px rgba(0,0,0,.6)}
+  .px-loader.gx:not(.opening) .gx-rim{-webkit-backdrop-filter:blur(2.2px) saturate(1.15);backdrop-filter:blur(2.2px) saturate(1.15);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 1.5px),transparent 100%);mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 1.5px),transparent 100%)}
+  .px-loader.gx .gx-rim{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 2px 3px 2px -1px rgba(255,255,255,.75),inset -2px -3px 4px -1px rgba(30,24,18,.10)}
+  :root[data-theme=dark] .px-loader.gx .gx-rim{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 2px 3px 2px -1px rgba(255,255,255,.22),inset -2px -3px 4px -1px rgba(0,0,0,.5)}
+  .gx-frost{position:absolute;inset:0;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2));opacity:0;transition:opacity 1.4s ease;mix-blend-mode:normal;-webkit-mask:radial-gradient(circle at var(--lx,-50%) var(--ly,50%),transparent calc(var(--lr,0px) - 1px),#000 calc(var(--lr,0px) + 1px));mask:radial-gradient(circle at var(--lx,-50%) var(--ly,50%),transparent calc(var(--lr,0px) - 1px),#000 calc(var(--lr,0px) + 1px))}
+  .gx-frost{background-blend-mode:soft-light,normal}
+  .gx-ready .gx-frost{opacity:.55}
+  :root[data-theme=dark] .gx-frost{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,linear-gradient(rgba(255,255,255,.025),rgba(255,255,255,.025))}
+  :root[data-theme=dark] .gx-ready .gx-frost{opacity:.35}
+  .opening .gx-frost{opacity:.55}
   /* focus words: blur + rise per word */
   [data-anim=focus]{transition:none}
   [data-anim=focus] .w{display:inline-block}
@@ -541,7 +584,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="praxis-root" id="root">
-  <div class="px-loader gx" id="px-loader" aria-hidden="true"><div class="gx-blob b1"></div><div class="gx-blob b2"></div><div class="gx-blob b3"></div><div class="gx-dots"></div><svg class="gx-orbits" viewBox="0 0 1000 1000" fill="none" stroke="currentColor" aria-hidden="true"><g class="dt" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 9"><circle cx="500" cy="500" r="300"/><circle cx="300" cy="420" r="150"/><circle cx="720" cy="560" r="170"/></g><g stroke-width="1.4"><path class="dr" pathLength="1" d="M500 120a380 380 0 1 1-268 112"/><path class="dr" pathLength="1" d="M760 300a250 250 0 1 1-470 120"/><path class="dr" pathLength="1" d="M120 500H880" stroke-dasharray="1" opacity=".5"/></g></svg><div class="gx-card sf-folder tn-amber" data-tab="PRAXIS · Portfolio"><div class="gx-row"><span id="ld-lines">Loading work</span><span id="ld-d">IST --:--</span></div><div class="gx-n"><span id="ld-n">000</span><small>%</small></div><div class="gx-bar" id="ld-bar"><i></i><b></b></div></div><div class="gx-chips" id="gx-chips"></div><div class="gx-skip">Tap to skip</div></div>
+  <div class="px-loader gx" id="px-loader" aria-hidden="true"><div class="gx-blob b1"></div><div class="gx-blob b2"></div><div class="gx-blob b3"></div><div class="gx-dots"></div><svg class="gx-orbits" viewBox="0 0 1000 1000" fill="none" stroke="currentColor" aria-hidden="true"><g class="dt" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 9"><circle cx="500" cy="500" r="300"/><circle cx="300" cy="420" r="150"/><circle cx="720" cy="560" r="170"/></g><g stroke-width="1.4"><path class="dr" pathLength="1" d="M500 120a380 380 0 1 1-268 112"/><path class="dr" pathLength="1" d="M760 300a250 250 0 1 1-470 120"/><path class="dr" pathLength="1" d="M120 500H880" stroke-dasharray="1" opacity=".5"/></g></svg><div class="gx-name gx-soft" id="gx-soft"><span>PRAXIS</span></div><div class="gx-frost"></div><div class="gx-lens"></div><div class="gx-name gx-sharp" id="gx-sharp"><span>PRAXIS</span></div><div class="gx-rim"></div><div class="gx-meta"><div class="gx-mrow"><span class="gx-cycle" id="ld-lines">Art direction</span><span id="ld-d">IST --:--</span></div><div class="gx-line"><i></i></div><div class="gx-mrow"><span style="opacity:.6">Loading portfolio</span><span class="gx-n" id="ld-n">000</span></div></div><div class="gx-skip">Tap to skip</div></div>
   <div id="app"></div>
   <div class="px-project" id="px-project" role="dialog" aria-modal="true" aria-label="Project" hidden></div>
   <div class="px-lb" id="px-lb" role="dialog" aria-label="Print viewer"><div><span id="lbK"></span><button type="button" id="lbX">Close ✕</button></div><div class="stage"><img id="lbImg" alt=""></div><div><button type="button" id="lbP">◂ Prev</button><button type="button" id="lbN">Next ▸</button></div></div>
@@ -1423,7 +1466,7 @@ function restyle() { genCSS(); applyTheme(); RT.gens.forEach(g => g.colors()); }
 function runLoader() {
   const L = doc.getElementById('px-loader');
   const finish = () => { RT.loaded = true; RT.pendingLoad.forEach(reveal); RT.pendingLoad = []; };
-  if (EDIT || !C.settings.loader.enabled || RMQ.matches && C.settings.motion.respectReduced !== false) { L.remove(); finish(); return; }
+  if (EDIT || !C.settings.loader.enabled || RMQ.matches && C.settings.motion.respectReduced !== false) { INTRO.done = true; L.remove(); finish(); return; }
   if (L.classList.contains('gx')) return glassIntro(L, finish);
   const lines = (C.settings.loader.lines || []).slice(0, 6), ll = doc.getElementById('ld-lines'), dd = doc.getElementById('ld-d');
   doc.getElementById('ld-n').textContent = String(C.settings.loader.word || C.meta.short || 'PRAXIS');
@@ -1434,30 +1477,84 @@ function runLoader() {
     if (k < 1) requestAnimationFrame(tick); else { L.classList.add('done'); setTimeout(finish, 200); setTimeout(() => L.remove(), 1000); } };
   requestAnimationFrame(tick);
 }
-function glassIntro(L, finish) {
-  const LD = C.settings.loader, word = String(LD.word || C.meta.short || 'PRAXIS');
-  const card = L.querySelector('.gx-card'); card.dataset.tab = word + ' · Portfolio';
-  let seen = false; try { seen = sessionStorage.getItem('praxis-intro') === '1'; } catch (e) { }
-  const D = seen ? 900 : Math.max(800, +LD.duration || 2400), n = doc.getElementById('ld-n'), ln = doc.getElementById('ld-lines');
-  const chips = (LD.lines || []).map(x => String(x).trim()).filter(Boolean).slice(0, 6), box = doc.getElementById('gx-chips');
-  box.replaceChildren(...chips.map(t => el('span', 'gx-chip', t)));
-  try { doc.getElementById('ld-d').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: LD.tz || 'Asia/Kolkata' }) + ' ' + (LD.tzLabel || 'IST'); } catch (e) { }
-  const steps = ['Loading work', 'Developing frames', 'Setting type', 'Ready'];
-  let t0 = performance.now(), ended = false;
-  const skip = () => { t0 = performance.now() - D; };
+/* ── glass intro: a lens glides over the name and brings it into focus, then opens into the site ── */
+const INTRO = { t0: 0, seen: false, plan: 5000, words: ['Art direction', 'Brand identity', 'Packaging', 'Photography', 'Film & motion', 'Campaigns'], raf: 0, done: false, ready: false, phase: 'focus' };
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, lerp = (a, b, t) => a + (b - a) * t, clamp01 = t => Math.max(0, Math.min(1, t));
+function introGeom() {
+  const L = doc.getElementById('px-loader'), sp = doc.querySelector('#gx-sharp span'); if (!L || !sp) return null;
+  const fs = parseFloat(getComputedStyle(sp).fontSize) || 120; L.style.setProperty('--fs-px', fs + 'px');
+  const r = sp.getBoundingClientRect();
+  if (!INTRO.cv) INTRO.cv = doc.createElement('canvas').getContext('2d');
+  const cs = getComputedStyle(sp), ctx = INTRO.cv; ctx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+  const m = ctx.measureText('H'), fa = m.fontBoundingBoxAscent || fs * .8, fd = m.fontBoundingBoxDescent || fs * .2, cap = m.actualBoundingBoxAscent || fs * .7;
+  const base = r.top + (r.height - (fa + fd)) / 2 + fa, cy = base - cap / 2;
+  let ax = (r.left + r.right) / 2; const tn = sp.firstChild;
+  if (tn && tn.nodeType === 3 && tn.length > 1) { const i = Math.floor((tn.length - 1) / 2), rg = doc.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1); const gr = rg.getBoundingClientRect(); if (gr.width) ax = gr.left + gr.width / 2 - (fs * .01); }
+  return { L, fs, x0: r.left, x1: r.right, cy, ax, R: Math.min(fs * .6, innerWidth * .3) };
+}
+function introAssemble() {
+  const L = doc.getElementById('px-loader'); if (!L || !L.classList.contains('gx')) return;
+  try { INTRO.seen = sessionStorage.getItem('praxis-intro') === '1'; } catch (e) { }
+  INTRO.plan = INTRO.seen ? 2600 : 5000;
+  const n = doc.getElementById('ld-n'), cy = doc.getElementById('ld-lines'); let wi = 0, lastSw = 0;
+  const go = () => {
+    if (INTRO.done) return;
+    INTRO.t0 = performance.now(); L.classList.add('gx-ready');
+    const tick = now => {
+      if (INTRO.done || INTRO.phase !== 'focus') return;
+      const g = introGeom(); if (!g) return;
+      const t = now - INTRO.t0, P = INTRO.plan, seen = INTRO.seen;
+      // a loupe in a steady hand: the target glides across the name, the lens follows it on a soft spring
+      const cx = g.ax, a = clamp01(t / (P * (seen ? .3 : .62)));
+      let tx = seen ? cx : (a < 1 ? lerp(g.x0 + g.R * .2, g.x1 - g.R * .4, ease(a)) : cx), ty = g.cy;
+      if (INTRO.ptr && now - INTRO.ptr.t < 1600) { tx = lerp(tx, INTRO.ptr.x, .85); ty = lerp(g.cy, INTRO.ptr.y, .35); }
+      if (INTRO.x == null) { INTRO.x = seen ? cx : g.x0 - g.R * .1; INTRO.y = g.cy; INTRO.vx = 0; INTRO.vy = 0; INTRO.lt = now; }
+      const dt = Math.min(.05, (now - INTRO.lt) / 1000) || .016; INTRO.lt = now;
+      const K = 26, Dm = 2 * Math.sqrt(K) * .92;
+      INTRO.vx += (K * (tx - INTRO.x) - Dm * INTRO.vx) * dt; INTRO.vy += (K * (ty - INTRO.y) - Dm * INTRO.vy) * dt;
+      INTRO.x += INTRO.vx * dt; INTRO.y += INTRO.vy * dt;
+      const x = INTRO.x, y = INTRO.y, rr = g.R;
+      L.style.setProperty('--lx', x.toFixed(1) + 'px'); L.style.setProperty('--ly', y.toFixed(1) + 'px'); L.style.setProperty('--lr', rr.toFixed(1) + 'px');
+      const p = clamp01(t / P); L.style.setProperty('--p', p.toFixed(4)); n.textContent = String(Math.floor(p * 100)).padStart(3, '0');
+      if (now - lastSw > 700 && t < P - 600) { lastSw = now; cy.classList.add('sw'); setTimeout(() => { cy.textContent = INTRO.words[wi++ % INTRO.words.length]; cy.classList.remove('sw'); }, 220); }
+      if (t >= P && INTRO.ready) { INTRO.phase = 'open'; INTRO.open(); return; }
+      INTRO.raf = requestAnimationFrame(tick);
+    };
+    INTRO.raf = requestAnimationFrame(tick);
+  };
+  const fl = doc.fonts && doc.fonts.load ? Promise.race([Promise.all([doc.fonts.load('500 120px "Power Grotesk"').catch(() => 0), doc.fonts.load('500 120px "Bricolage Grotesque"').catch(() => 0)]), new Promise(r => setTimeout(r, 1200))]) : Promise.resolve();
+  fl.then(go, go);
+  const skip = () => { INTRO.t0 = performance.now() - INTRO.plan; };
+  L.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') INTRO.ptr = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   L.addEventListener('pointerdown', skip); addEventListener('keydown', skip, { once: true });
-  const end = () => {
-    if (ended) return; ended = true; try { sessionStorage.setItem('praxis-intro', '1'); } catch (e) { }
-    setTimeout(() => { L.classList.add('done'); setTimeout(finish, 420); setTimeout(() => L.remove(), 1250); }, seen ? 80 : 260);
+}
+function glassIntro(L, finish) {
+  const LD = C.settings.loader, word = String(LD.word || 'PRAXIS').trim() || 'PRAXIS';
+  L.querySelectorAll('.gx-name span').forEach(s => { s.textContent = word; });
+  const words = (LD.lines || []).map(x => String(x).trim()).filter(Boolean); if (words.length) INTRO.words = words;
+  try { doc.getElementById('ld-d').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: LD.tz || 'Asia/Kolkata' }) + ' ' + (LD.tzLabel || 'IST'); } catch (e) { }
+  if (!INTRO.seen && +LD.duration) INTRO.plan = Math.max(3000, +LD.duration);
+  INTRO.open = () => {
+    try { sessionStorage.setItem('praxis-intro', '1'); } catch (e) { }
+    doc.getElementById('ld-n').textContent = '100'; L.style.setProperty('--p', 1);
+    const g = introGeom(), lx = parseFloat(L.style.getPropertyValue('--lx')), ly = parseFloat(L.style.getPropertyValue('--ly')), r0 = parseFloat(L.style.getPropertyValue('--lr'));
+    const far = Math.hypot(Math.max(lx, innerWidth - lx), Math.max(ly, innerHeight - ly)) + 40;
+    const sharpEl = doc.getElementById('gx-sharp'); ['--lx', '--ly', '--lr'].forEach(v => sharpEl.style.setProperty(v, L.style.getPropertyValue(v)));
+    L.after(sharpEl); sharpEl.classList.add('gx-out');
+    sharpEl.animate([{ transform: 'scale(1)', opacity: 1, filter: 'blur(0px)' }, { opacity: 1, offset: .35 }, { transform: 'scale(1.18)', opacity: 0, filter: 'blur(6px)' }], { duration: 1300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    L.classList.add('opening'); L.style.setProperty('--hole', r0 + 'px');
+    app.animate([{ transform: 'scale(1.04)', filter: 'blur(6px)' }, { transform: 'none', filter: 'blur(0px)' }], { duration: 1700, easing: 'cubic-bezier(.22,1,.36,1)' });
+    const t0 = performance.now(), D = 1600;
+    setTimeout(finish, 380);
+    const step = now => {
+      const k = clamp01((now - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      const hole = lerp(r0 * .96, far, e); L.style.setProperty('--hole', hole.toFixed(1) + 'px'); L.style.setProperty('--lr', (hole + 2).toFixed(1) + 'px'); sharpEl.style.setProperty('--lr', (hole + 2).toFixed(1) + 'px');
+      if (k < 1) requestAnimationFrame(step); else { INTRO.done = true; L.classList.add('gone'); L.remove(); sharpEl.remove(); }
+    };
+    requestAnimationFrame(step);
   };
-  const tick = now => {
-    const k = Math.min(1, (now - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-    L.style.setProperty('--p', e.toFixed(4)); n.textContent = String(Math.round(e * 100)).padStart(3, '0');
-    ln.textContent = steps[Math.min(steps.length - 1, Math.floor(e * (steps.length - 1) + .02))];
-    box.querySelectorAll('.gx-chip').forEach((c, i) => c.classList.toggle('on', e > (i + .6) / (chips.length + 1)));
-    if (k < 1) requestAnimationFrame(tick); else end();
-  };
-  requestAnimationFrame(tick);
+  INTRO.ready = true;
+  if (!INTRO.t0) { INTRO.done = false; }
 }
 function start(content) {
   C = normalize(content);
@@ -1473,6 +1570,7 @@ function fail(err) {
 }
 async function boot() {
   if (EDIT) { initEdit(); return; }
+  if (!(RMQ.matches)) { try { introAssemble(); } catch (e) { console.warn(e); } }
   try {
     const r = await fetch('content.json?v=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status + ' while requesting content.json');
