@@ -536,6 +536,15 @@
   .px-loader.gx.opening .gx-lens{box-shadow:none}
   /* — touch devices: GPU-light reveal (no filters, no per-frame repaints) — */
   @media (pointer:coarse){
+    *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+    :root{--glass-fill:rgba(255,255,255,.86)}
+    :root[data-theme=dark]{--glass-fill:rgba(32,32,35,.9)}
+    .fx-tilt{transform:none!important}
+    .fd,.fd:hover{filter:none!important;transform:none!important}
+    .fd-body{box-shadow:0 18px 30px -22px rgba(48,34,22,.35)}
+    .p-button{translate:none!important}
+    [data-anim=scale]:not(.in){transform:none!important}
+    .deco-dots{-webkit-mask:none!important;mask:none!important;opacity:.08}
     .deco-aurora i{animation:none!important}
     [data-anim=focus] .wi{filter:none!important}
     [data-anim=focus]:not(.in) .wi{filter:none!important;opacity:0;transform:translate3d(0,.28em,0)}
@@ -1287,7 +1296,7 @@ function genLoop(now) {
 /* ── runtime (observers, readouts, parallax, cursor) ───── */
 function setupGlassFX() {
   const fx = (C.settings.fx || {}), fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  app.querySelectorAll('.fd,.has-orbit').forEach(e => e.classList.toggle('fx-tilt', !EDIT && !RT.motionOff && fx.interactive !== false));
+  app.querySelectorAll('.fd,.has-orbit').forEach(e => e.classList.toggle('fx-tilt', fine && !EDIT && !RT.motionOff && fx.interactive !== false));
   if (EDIT || RT.motionOff || fx.interactive === false || !fine) return;
   const LIT = '[class*=" tn-"],.fd,.sf-glass,.sf-folder', TILT = '.fx-tilt', MAG = '.p-button';
   let lastTilt = null, lastMag = null, raf = 0, ev = null;
@@ -1568,7 +1577,7 @@ function glassIntro(L, finish) {
     const g = introGeom(), lx = parseFloat(L.style.getPropertyValue('--lx')), ly = parseFloat(L.style.getPropertyValue('--ly')), r0 = parseFloat(L.style.getPropertyValue('--lr'));
     const far = Math.hypot(Math.max(lx, innerWidth - lx), Math.max(ly, innerHeight - ly)) + 40;
     if (matchMedia('(pointer:coarse)').matches) {
-      L.classList.add('fade-out'); setTimeout(finish, 340);
+      L.classList.add('fade-out'); setTimeout(finish, 600);
       setTimeout(() => { INTRO.done = true; L.classList.add('gone'); L.remove(); }, 1000);
       return;
     }
