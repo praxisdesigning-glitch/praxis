@@ -449,8 +449,8 @@
 <style id="praxis-fx">
 /* ═════ INTRO + MOTION FX (glass edition) ═════ */
 @layer base {
-  html:has(.px-loader.gx:not(.gone)){overflow:hidden}
-  .px-loader.gx{display:block;padding:0;--bgc:238 236 231;background:rgb(var(--bgc)/1);color:#151517;overflow:hidden;font:500 12.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:none;opacity:1;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:none}
+  html:has(.px-loader.gx:not(.gone)){overflow:hidden;overscroll-behavior:none}
+  .px-loader.gx{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;display:block;padding:0;--bgc:238 236 231;background:rgb(var(--bgc)/1);color:#151517;overflow:hidden;font:500 12.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:none;opacity:1;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:none}
   :root[data-theme=dark] .px-loader.gx{--bgc:14 14 16;color:#F2F0EC}
   .px-loader.gx.done{opacity:1;visibility:visible}
   .px-loader.gx.enter{background:rgb(var(--bgc)/0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:background-color 1.3s cubic-bezier(.65,0,.35,1) .15s,backdrop-filter 1.5s cubic-bezier(.65,0,.35,1) .1s,-webkit-backdrop-filter 1.5s cubic-bezier(.65,0,.35,1) .1s}
@@ -1507,7 +1507,7 @@ function introAssemble() {
       // a loupe in a steady hand: the target glides across the name, the lens follows it on a soft spring
       const cx = g.ax, a = clamp01(t / (P * (seen ? .3 : .62)));
       let tx = seen ? cx : (a < 1 ? lerp(g.x0 + g.R * .2, g.x1 - g.R * .4, ease(a)) : cx), ty = g.cy;
-      if (INTRO.ptr && now - INTRO.ptr.t < 1600) { tx = lerp(tx, INTRO.ptr.x, .85); ty = lerp(g.cy, INTRO.ptr.y, .35); }
+      if (INTRO.ptr && (INTRO.ptr.drag || now - INTRO.ptr.t < 1600)) { const d = INTRO.ptr.drag; tx = lerp(tx, INTRO.ptr.x, d ? 1 : .85); ty = d ? Math.max(g.cy - g.R * 1.6, Math.min(g.cy + g.R * 1.6, INTRO.ptr.y - (INTRO.ptr.touch ? g.R * 1.15 : 0))) : lerp(g.cy, INTRO.ptr.y, .35); }
       if (INTRO.x == null) { INTRO.x = seen ? cx : g.x0 - g.R * .1; INTRO.y = g.cy; INTRO.vx = 0; INTRO.vy = 0; INTRO.lt = now; }
       const dt = Math.min(.05, (now - INTRO.lt) / 1000) || .016; INTRO.lt = now;
       const K = 26, Dm = 2 * Math.sqrt(K) * .92;
@@ -1517,16 +1517,25 @@ function introAssemble() {
       L.style.setProperty('--lx', x.toFixed(1) + 'px'); L.style.setProperty('--ly', y.toFixed(1) + 'px'); L.style.setProperty('--lr', rr.toFixed(1) + 'px');
       const p = clamp01(t / P); L.style.setProperty('--p', p.toFixed(4)); n.textContent = String(Math.floor(p * 100)).padStart(3, '0');
       if (now - lastSw > 700 && t < P - 600) { lastSw = now; cy.classList.add('sw'); setTimeout(() => { cy.textContent = INTRO.words[wi++ % INTRO.words.length]; cy.classList.remove('sw'); }, 220); }
-      if (t >= P && INTRO.ready) { INTRO.phase = 'open'; INTRO.open(); return; }
+      const settled = !INTRO.rel || (now - INTRO.rel > 650 && Math.abs(INTRO.vx) < 40);
+      if (t >= P && INTRO.ready && !(INTRO.ptr && INTRO.ptr.drag) && settled) { INTRO.phase = 'open'; INTRO.open(); return; }
       INTRO.raf = requestAnimationFrame(tick);
     };
     INTRO.raf = requestAnimationFrame(tick);
   };
   const fl = doc.fonts && doc.fonts.load ? Promise.race([Promise.all([doc.fonts.load('500 120px "Power Grotesk"').catch(() => 0), doc.fonts.load('500 120px "Bricolage Grotesque"').catch(() => 0)]), new Promise(r => setTimeout(r, 1200))]) : Promise.resolve();
   fl.then(go, go);
-  const skip = () => { INTRO.t0 = performance.now() - INTRO.plan; };
-  L.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') INTRO.ptr = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-  L.addEventListener('pointerdown', skip); addEventListener('keydown', skip, { once: true });
+  const skip = () => { if (INTRO.phase === 'focus') INTRO.t0 = performance.now() - INTRO.plan; };
+  let down = null;
+  L.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, moved: false }; try { L.setPointerCapture(e.pointerId); } catch (x) { } INTRO.ptr = { x: e.clientX, y: e.clientY, t: performance.now(), drag: true, touch: e.pointerType !== 'mouse' }; });
+  L.addEventListener('pointermove', e => {
+    if (down && e.pointerId === down.id) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10) down.moved = true; INTRO.ptr = { x: e.clientX, y: e.clientY, t: performance.now(), drag: true, touch: e.pointerType !== 'mouse' }; }
+    else if (e.pointerType === 'mouse') INTRO.ptr = { x: e.clientX, y: e.clientY, t: performance.now() };
+  });
+  const up = e => { if (!down || e.pointerId !== down.id) return; const tap = !down.moved && performance.now() - down.t < 350; down = null; if (INTRO.ptr && INTRO.ptr.drag) INTRO.rel = performance.now(); INTRO.ptr = null; if (tap && e.type === 'pointerup') { INTRO.rel = 0; skip(); } };
+  L.addEventListener('pointerup', up); L.addEventListener('pointercancel', up);
+  L.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  addEventListener('keydown', skip, { once: true });
 }
 function glassIntro(L, finish) {
   const LD = C.settings.loader, word = String(LD.word || 'PRAXIS').trim() || 'PRAXIS';
@@ -1543,7 +1552,6 @@ function glassIntro(L, finish) {
     L.after(sharpEl); sharpEl.classList.add('gx-out');
     sharpEl.animate([{ transform: 'scale(1)', opacity: 1, filter: 'blur(0px)' }, { opacity: 1, offset: .35 }, { transform: 'scale(1.18)', opacity: 0, filter: 'blur(6px)' }], { duration: 1300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
     L.classList.add('opening'); L.style.setProperty('--hole', r0 + 'px');
-    app.animate([{ transform: 'scale(1.04)', filter: 'blur(6px)' }, { transform: 'none', filter: 'blur(0px)' }], { duration: 1700, easing: 'cubic-bezier(.22,1,.36,1)' });
     const t0 = performance.now(), D = 1600;
     setTimeout(finish, 380);
     const step = now => {
